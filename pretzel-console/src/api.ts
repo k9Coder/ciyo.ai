@@ -8,6 +8,7 @@ import type {
   ChatSession, ChatMessage, AssistantChatResponse, AssistantApplyResponse,
   InvitePreview, InviteCreated,
   BillingStatus,
+  GuidedOnboardingPayload,
   OnboardingApplyResult,
   EnforcementSummary,
   Membership,
@@ -205,8 +206,10 @@ export const api = {
   onboarding: {
     applyTemplate: (profession: string, followUpAnswer: string) =>
       request<OnboardingApplyResult>('POST', '/v1/onboarding/apply-template', { profession, followUpAnswer }),
-    skip: () =>
-      request<OnboardingApplyResult>('POST', '/v1/onboarding/skip', {}),
+    applyGuided: (payload: GuidedOnboardingPayload) =>
+      request<OnboardingApplyResult>('POST', '/v1/onboarding/apply-guided', payload),
+    skip: (opts?: { applySafetyNet?: boolean; language?: string }) =>
+      request<OnboardingApplyResult>('POST', '/v1/onboarding/skip', opts ?? {}),
   },
   telemetry: {
     enforcementSummary: () =>

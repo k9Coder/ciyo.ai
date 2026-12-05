@@ -6,7 +6,11 @@ import { MemoryRouter, Routes, Route, Navigate } from 'react-router-dom'
 vi.mock('../src/hooks/useWireAuthToken', () => ({ useWireAuthToken: vi.fn() }))
 vi.mock('../src/api', () => ({
   api: {
-    onboarding: { applyTemplate: vi.fn(), skip: vi.fn() },
+    onboarding: {
+      applyTemplate: vi.fn(),
+      applyGuided: vi.fn(),
+      skip: vi.fn(),
+    },
     tenant: { get: vi.fn() },
   },
 }))
@@ -42,13 +46,8 @@ function renderAt(qc: QueryClient) {
 
 const newClient = () => new QueryClient({ defaultOptions: { queries: { retry: false } } })
 
-// The real flow: TenantBootstrap fetched the tenant (wizard not done) and then
-// redirected to /onboarding/profile, unmounting itself — so ['tenant'] sits in
-// the cache with no observers when the wizard mounts.
 async function renderFromRedirect() {
   const qc = newClient()
-  // Fetch through the real queryFn (as useTenant did) so the cached query can
-  // be refetched later; first response is the pre-wizard tenant.
   vi.mocked(api.tenant.get).mockResolvedValueOnce({ onboardingWizardCompleted: false } as any)
   await qc.fetchQuery({ queryKey: ['tenant'], queryFn: api.tenant.get })
   return renderAt(qc)
@@ -57,42 +56,108 @@ async function renderFromRedirect() {
 beforeEach(() => {
   vi.clearAllMocks()
   vi.mocked(useWireAuthToken).mockReturnValue({ isLoaded: true, isSignedIn: true })
-  vi.mocked(api.onboarding.applyTemplate).mockResolvedValue(undefined as any)
-  vi.mocked(api.onboarding.skip).mockResolvedValue(undefined as any)
+  vi.mocked(api.onboarding.applyGuided).mockResolvedValue({
+    policyId: 'pol-1',
+    wizardCompleted: true,
+    subjectCount: 4,
+    ruleCount: 18,
+  })
+  vi.mocked(api.onboarding.skip).mockResolvedValue({
+    policyId: null,
+    wizardCompleted: true,
+  })
   vi.mocked(api.tenant.get).mockResolvedValue({ onboardingWizardCompleted: true } as any)
 })
 
 describe('OnboardingProfilePage', () => {
-  it('lands on the dashboard after applying a template instead of bouncing back to onboarding', async () => {
+  it('walks through the guided wizard and lands on /dashboard with tailored payload', async () => {
     await renderFromRedirect()
-    fireEvent.click(screen.getByText('Accountant / Finance'))
-    fireEvent.click(screen.getByText('Internal bookkeeping only'))
-    fireEvent.click(screen.getByText('Use this policy →'))
+
+    // Step 1: Language & Region -> continue (default English / US)
+    expect(screen.getByText('What language & region do you work in?')).toBeInTheDocument()
+    fireEvent.click(screen.getByText('Continue →'))
+
+    // Step 2: Field & Team -> pick Finance, Accounting & Tax
+    expect(screen.getByText('What field do you work in?')).toBeInTheDocument()
+    fireEvent.click(screen.getByText('Finance, Accounting & Tax'))
+    fireEvent.click(screen.getByText('Continue →'))
+
+    // Step 3: Deep-dive tailored to Finance
+    expect(screen.getByText('Deep-dive: Finance, Accounting & Tax')).toBeInTheDocument()
+    fireEvent.click(screen.getByText('Continue →'))
+
+    // Step 4: Field-filtered packs — Finance sees Passwords & Portal Logins, NOT Dev Secrets by default
+    expect(screen.getByText('Recommended categories for Finance, Accounting & Tax')).toBeInTheDocument()
+    expect(screen.getAllByText('Passwords & Portal Logins').length).toBeGreaterThan(0)
+    expect(screen.queryByText('API Keys, Cloud & Dev Secrets')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByText('Continue →'))
+
+    // Step 5: Org customization
+    fireEvent.change(screen.getByLabelText('Protected company, client, or project names'), {
+      target: { value: 'Acme Holdings' },
+    })
+    fireEvent.click(screen.getByText('+ Add'))
+    fireEvent.click(screen.getByText('Review my policy →'))
+
+    // Step 6: Review & Activate
+    expect(screen.getByText('Review your tailored policy')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Activate policy/i }))
 
     expect(await screen.findByText('Dashboard')).toBeInTheDocument()
-    expect(api.onboarding.applyTemplate).toHaveBeenCalledWith('accountant', 'internal_only')
+    expect(api.onboarding.applyGuided).toHaveBeenCalledWith(
+      expect.objectContaining({
+        language: 'en',
+        region: 'us',
+        field: 'finance',
+        customTerms: ['Acme Holdings'],
+        selectedPacks: expect.arrayContaining(['payments', 'pii', 'finance_hr', 'passwords']),
+      }),
+    )
   })
 
-  it('lands on the dashboard after skipping', async () => {
+  it('switches the entire wizard UI and direction to Hebrew (RTL) when Hebrew is picked', async () => {
     await renderFromRedirect()
-    fireEvent.click(screen.getByText('Other'))
-    fireEvent.click(screen.getByText('Go to dashboard →'))
+
+    // Click Hebrew card in Step 1 (there is also a quick toggle in the header; click the Hebrew card button)
+    fireEvent.click(screen.getByText('Hebrew'))
+
+    expect(screen.getByText('באיזו שפה ואזור אתם עובדים?')).toBeInTheDocument()
+    fireEvent.click(screen.getByText('← המשך'))
+    expect(screen.getByText('באיזה תחום אתם עוסקים?')).toBeInTheDocument()
+    expect(screen.getByText('חשבונאות, מסים ופיננסים')).toBeInTheDocument()
+  })
+
+  it('offers Basic Safety Net or empty skip and lands on /dashboard', async () => {
+    await renderFromRedirect()
+
+    fireEvent.click(screen.getByText('Skip for now'))
+    fireEvent.click(screen.getByText('Start with Basic Safety Net (Recommended)'))
 
     expect(await screen.findByText('Dashboard')).toBeInTheDocument()
-    expect(api.onboarding.skip).toHaveBeenCalled()
+    expect(api.onboarding.skip).toHaveBeenCalledWith({ applySafetyNet: true, language: 'en' })
+  })
+
+  it('supports skipping with an empty policy', async () => {
+    await renderFromRedirect()
+
+    fireEvent.click(screen.getByText('Skip for now'))
+    fireEvent.click(screen.getByText('Skip with empty policy'))
+
+    expect(await screen.findByText('Dashboard')).toBeInTheDocument()
+    expect(api.onboarding.skip).toHaveBeenCalledWith(undefined)
   })
 
   describe('visited directly (typed-in URL)', () => {
     it('redirects to the dashboard when the wizard is already completed', async () => {
       renderAt(newClient())
       expect(await screen.findByText('Dashboard')).toBeInTheDocument()
-      expect(screen.queryByText('What best describes your work?')).not.toBeInTheDocument()
+      expect(screen.queryByText('What language & region do you work in?')).not.toBeInTheDocument()
     })
 
     it('shows the wizard when it is not completed yet', async () => {
       vi.mocked(api.tenant.get).mockResolvedValue({ onboardingWizardCompleted: false } as any)
       renderAt(newClient())
-      expect(await screen.findByText('What best describes your work?')).toBeInTheDocument()
+      expect(await screen.findByText('What language & region do you work in?')).toBeInTheDocument()
     })
 
     it('redirects to /login when signed out, without fetching the tenant', async () => {
