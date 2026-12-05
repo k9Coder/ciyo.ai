@@ -158,10 +158,39 @@ export interface Membership {
   role: string
 }
 
+export type OnboardingRegion   = 'il' | 'us' | 'eu' | 'uk' | 'global'
+export type OnboardingTeamSize = 'solo' | 'small' | 'company'
+export type OnboardingPosture  = 'balanced' | 'strict' | 'gentle'
+export type OnboardingFieldSlug =
+  | 'software' | 'finance' | 'legal' | 'healthcare' | 'hr' | 'sales'
+  | 'real_estate' | 'security' | 'ecommerce' | 'executive' | 'education' | 'other'
+export type OnboardingPackId =
+  | 'dev_secrets' | 'passwords' | 'payments' | 'pii' | 'code_infra'
+  | 'contracts' | 'phi' | 'finance_hr' | 'business'
+
+export interface GuidedOnboardingPayload {
+  language: string
+  alsoEnglish?: boolean
+  region: OnboardingRegion
+  teamSize: OnboardingTeamSize
+  field: OnboardingFieldSlug
+  otherDescription?: string
+  specialties: string[]
+  extraAnswer?: string
+  selectedPacks: OnboardingPackId[]
+  posture: OnboardingPosture
+  customTerms?: string[]
+  customNote?: string
+  disabledSubjects?: string[]
+  subjectActionOverrides?: Record<string, 'warn' | 'block'>
+}
+
 export interface OnboardingApplyResult {
   policyId: string | null
   wizardCompleted: boolean
   alreadyExisted?: boolean
+  subjectCount?: number
+  ruleCount?: number
 }
 
 export interface AnalyticsSummary {
