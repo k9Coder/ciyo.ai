@@ -76,6 +76,34 @@ describe("Exact dictionary matching", () => {
     const result = await detectPrompt("The cat sat on the mat.", policy, "chatgpt.com");
     expect(result.findings).toHaveLength(0);
   });
+
+  it("matches Hebrew keywords and common Hebrew single-letter prefixes", async () => {
+    const policy = policyWithDictionary(["סודי", "תלוש שכר", "ת.ז."]);
+
+    const exact = await detectPrompt("זהו מסמך סודי ביותר", policy, "chatgpt.com");
+    expect(exact.findings).toHaveLength(1);
+
+    const prefixed = await detectPrompt("בדוק את המסמך הסודי והתייחס לתלוש שכר", policy, "chatgpt.com");
+    expect(prefixed.findings).toHaveLength(2);
+
+    const punctuated = await detectPrompt("מספר ת.ז. 034829104", policy, "chatgpt.com");
+    expect(punctuated.findings).toHaveLength(1);
+  });
+
+  it("does not match unrelated Hebrew roots containing a keyword substring", async () => {
+    const policy = policyWithDictionary(["סודי"]);
+    const result = await detectPrompt("בית ספר יסודי בתל אביב", policy, "chatgpt.com");
+    expect(result.findings).toHaveLength(0);
+  });
+
+  it("matches Arabic and accented Latin keywords with Unicode boundaries", async () => {
+    const policy = policyWithDictionary(["سري", "confidentialité"]);
+    const ar = await detectPrompt("هذا مستند سري للغاية", policy, "chatgpt.com");
+    expect(ar.findings).toHaveLength(1);
+
+    const fr = await detectPrompt("Clause de confidentialité stricte.", policy, "chatgpt.com");
+    expect(fr.findings).toHaveLength(1);
+  });
 });
 
 describe("Fuzzy dictionary matching", () => {

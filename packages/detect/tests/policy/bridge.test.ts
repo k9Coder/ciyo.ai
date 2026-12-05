@@ -124,7 +124,6 @@ describe('bridgePolicy', () => {
       ['score', false],
     ])
   })
-
   it('a console pattern rule set to block actually blocks a matching prompt', async () => {
     const doc: PolicyDoc = {
       ...MINIMAL_DOC,
