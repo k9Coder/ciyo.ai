@@ -10,7 +10,11 @@ export function LogRocketInit() {
 
     const load = () => {
       import('logrocket').then(({ default: LogRocket }) => {
-        LogRocket.init(id)
+        try {
+          LogRocket.init(id)
+        } catch {
+          // Guard against malformed runtime IDs so session replay never breaks page execution.
+        }
       })
     }
 

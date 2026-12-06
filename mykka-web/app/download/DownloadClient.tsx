@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState, useSyncExternalStore } from 'react'
 import { Check, Copy, Globe, Monitor } from 'lucide-react'
 import { CHROME_EXTENSION_ID, CHROME_WEB_STORE_URL } from '@/lib/config'
@@ -196,7 +197,7 @@ export function DownloadClient({ downloads, desktopEnabled }: { downloads: Downl
             </div>
           </div>
 
-          <div className="flex flex-col gap-5">
+          <div id="enterprise" className="scroll-mt-24 flex flex-col gap-5">
             <h2 className="m-0 text-[clamp(26px,3vw,36px)] font-semibold leading-[1.1] tracking-[-0.03em]">
               Installing for everyone?
             </h2>
@@ -221,12 +222,12 @@ export function DownloadClient({ downloads, desktopEnabled }: { downloads: Downl
                 </button>
               </div>
             </div>
-            <a
-              href="https://docs.mykka.ai/enterprise"
+            <Link
+              href="/security"
               className="text-[16px] text-ink underline underline-offset-4"
             >
-              Deployment guide
-            </a>
+              Read our security architecture
+            </Link>
           </div>
         </div>
       </section>
