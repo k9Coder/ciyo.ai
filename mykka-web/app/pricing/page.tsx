@@ -1,25 +1,29 @@
 import type { Metadata } from 'next'
 import PricingClient from './PricingClient'
 import { IS_PILOT_MODE } from '@/lib/config'
+import { buildSocialMetadata } from '@/lib/metadata'
+import { PILOT_FAQ } from '@/lib/pricing-faq'
 
 export const metadata: Metadata = IS_PILOT_MODE
   ? {
       title: 'Pricing — Pretzel AI DLP | Free during early access',
-      description: 'Pretzel is free during early access. All features are included, and pricing will be announced with notice before anything changes.',
+      description: 'Pretzel is free during early access (up to 50 people, no cap on scans). Pricing will be announced with notice before anything changes.',
       alternates: { canonical: 'https://mykka.ai/pricing' },
-      openGraph: {
+      ...buildSocialMetadata({
         title: 'Pricing — Pretzel AI DLP | Free during early access',
-        description: 'All features free during early access. Pricing will be announced with notice before anything changes.',
-      },
+        description: 'All features free during early access (up to 50 people, no cap on scans). Pricing will be announced with notice before anything changes.',
+        path: '/pricing',
+      }),
     }
   : {
       title: 'Pricing — Pretzel AI DLP | Free to $15/user/mo',
-      description: 'Transparent pricing for AI prompt data loss prevention. Free tier for individuals, $49/mo flat for small teams, $15/user/mo for the full enterprise feature set.',
+      description: 'Transparent pricing for AI prompt data loss prevention. Free tier for individuals, $49/mo flat for small teams, $15/user/mo for full team protection.',
       alternates: { canonical: 'https://mykka.ai/pricing' },
-      openGraph: {
+      ...buildSocialMetadata({
         title: 'Pricing — Pretzel AI DLP | Free to $15/user/mo',
         description: 'Start free. Scale when you need it. No surprise invoices.',
-      },
+        path: '/pricing',
+      }),
     }
 
 const paidJsonLd = {
@@ -111,24 +115,11 @@ const pilotJsonLd = {
     {
       '@type': 'FAQPage',
       url: 'https://mykka.ai/pricing',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'How much does Pretzel AI DLP cost?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Pretzel is free during early access, with all features included. Pricing will be announced with notice before anything changes.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Does Pretzel store the contents of AI prompts?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'The full text of a prompt is never stored. Pretzel records which rule fired, which AI site, and which member triggered the event. For rules configured to report matched content, a short excerpt is stored in the audit log.',
-          },
-        },
-      ],
+      mainEntity: PILOT_FAQ.map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
     },
   ],
 }

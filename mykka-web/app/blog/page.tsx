@@ -2,15 +2,17 @@ import Link from 'next/link'
 import { getAllPosts } from '@/lib/posts'
 import { format } from 'date-fns'
 import type { Metadata } from 'next'
+import { buildSocialMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
   title: 'AI DLP Blog — Security Research & Guides',
   description: 'Practical guides, policy templates, and research on AI data loss prevention. Written for CISOs, security engineers, and compliance teams managing generative AI risk.',
   alternates: { canonical: 'https://mykka.ai/blog' },
-  openGraph: {
+  ...buildSocialMetadata({
     title: 'AI DLP Blog — Security Research & Guides | mykka.ai',
     description: 'Practical guides, policy templates, and research on AI data loss prevention for enterprise security teams.',
-  },
+    path: '/blog',
+  }),
 }
 
 const jsonLd = {

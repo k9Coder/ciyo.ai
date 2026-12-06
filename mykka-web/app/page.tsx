@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { IS_PILOT_MODE } from '@/lib/config'
+import { DESKTOP_DOWNLOADS_ENABLED, IS_PILOT_MODE } from '@/lib/config'
+import { buildSocialMetadata } from '@/lib/metadata'
 import { Hero } from '@/components/sections/Hero'
 import { FactsStrip } from '@/components/sections/FactsStrip'
 import { HowItWorks } from '@/components/sections/HowItWorks'
@@ -11,13 +12,14 @@ import { CTABanner } from '@/components/sections/CTABanner'
 export const metadata: Metadata = {
   title: 'Pretzel by mykka.ai — AI Data Loss Prevention for Enterprise',
   description: IS_PILOT_MODE
-    ? 'Pretzel checks every prompt to ChatGPT, Claude and Gemini before it is sent, and catches personal data, passwords and code. Chrome extension and desktop app, with detection on the device. Free during the pilot.'
-    : 'Pretzel checks every prompt to ChatGPT, Claude and Gemini before it is sent, and catches personal data, passwords and code. Chrome extension and desktop app, with detection on the device. Free for teams up to 3 users.',
+    ? `Pretzel checks every prompt to ChatGPT, Claude and Gemini before it is sent, and catches personal data, passwords and code. ${DESKTOP_DOWNLOADS_ENABLED ? 'Chrome extension and desktop app' : 'Chrome and Edge extension'}, with detection on the device. Free during the pilot.`
+    : `Pretzel checks every prompt to ChatGPT, Claude and Gemini before it is sent, and catches personal data, passwords and code. ${DESKTOP_DOWNLOADS_ENABLED ? 'Chrome extension and desktop app' : 'Chrome and Edge extension'}, with detection on the device. Free for teams up to 3 users.`,
   alternates: { canonical: 'https://mykka.ai/' },
-  openGraph: {
+  ...buildSocialMetadata({
     title: 'Pretzel — AI Data Loss Prevention by mykka.ai',
     description: 'Let your team use AI. Keep client data out of it. Pretzel checks every prompt before it\'s sent and offers to remove personal data, passwords and code. No network changes required.',
-  },
+    path: '/',
+  }),
 }
 
 const offers = IS_PILOT_MODE

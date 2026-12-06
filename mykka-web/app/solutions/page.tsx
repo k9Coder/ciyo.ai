@@ -1,14 +1,16 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import { buildSocialMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
   title: 'AI DLP Solutions by Industry — Healthcare, Legal, Fintech, Engineering',
   description: 'Starter policy templates plus a full custom rule engine and AI assistant, for healthcare, legal, fintech, and engineering teams. Activate a template in minutes, then configure exactly what to catch.',
   alternates: { canonical: 'https://mykka.ai/solutions' },
-  openGraph: {
+  ...buildSocialMetadata({
     title: 'AI DLP Solutions by Industry — Pretzel',
     description: 'Starter policy templates plus a custom rule engine and AI assistant, for healthcare, legal, fintech, and engineering teams.',
-  },
+    path: '/solutions',
+  }),
 }
 
 const INDUSTRIES = [
