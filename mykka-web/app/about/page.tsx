@@ -1,4 +1,6 @@
+import Link from 'next/link'
 import type { Metadata } from 'next'
+import { CHROME_WEB_STORE_URL } from '@/lib/config'
 import { buildSocialMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
@@ -43,9 +45,26 @@ export default function AboutPage() {
           <p>Pretzel started as a simple Chrome extension to block PII from leaving the browser. It&apos;s grown into a full policy platform that lets security teams configure, enforce, and audit AI usage across their entire organization.</p>
           <p>We&apos;re an independent team building the tool we wished existed.</p>
         </div>
-        <div className="mt-12 rounded-2xl border border-brand bg-brand-soft p-6">
+        <div className="mt-10 rounded-2xl border border-line bg-surface p-6">
+          <p className="text-[14px] font-semibold text-ink">How we verify our claims</p>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+            You can inspect the published extension on the{' '}
+            <a href={CHROME_WEB_STORE_URL} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2">
+              Chrome Web Store
+            </a>
+            , tour the product on{' '}
+            <Link href="/product" className="text-ink underline underline-offset-2">/product</Link>,
+            or read our plain-English data architecture and early-access status on{' '}
+            <Link href="/security" className="text-ink underline underline-offset-2">/security</Link>.
+          </p>
+        </div>
+        <div className="mt-6 rounded-2xl border border-brand bg-brand-soft p-6">
           <p className="text-[14px] font-semibold text-ink">Want to talk?</p>
-          <p className="mt-1 text-[13px] text-muted">hello@mykka.ai — we read every email and reply to most of them.</p>
+          <p className="mt-1 text-[13px] text-muted">
+            General: <a href="mailto:hello@mykka.ai" className="text-ink underline underline-offset-2">hello@mykka.ai</a> ·
+            Security: <a href="mailto:security@mykka.ai" className="text-ink underline underline-offset-2">security@mykka.ai</a> ·
+            Privacy: <a href="mailto:privacy@mykka.ai" className="text-ink underline underline-offset-2">privacy@mykka.ai</a>
+          </p>
         </div>
       </div>
     </div>

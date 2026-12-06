@@ -121,7 +121,7 @@ export default function ProductPage() {
           <span className={KICKER}>02 · Pretzel Desktop</span>
           <h2 className={H2_CLASS}>Covers the AI apps outside the browser.</h2>
           <p className="m-0 text-[17px] leading-[1.55] text-muted">
-            A small app for Windows and Mac. It sits in the tray, shows one clear status (protected or off), and opens the same block and warn window when a rule matches.
+            A small app for Windows and Mac covering the ChatGPT, Claude, and Gemini desktop apps. It sits in the tray, shows one clear status (protected or off), and opens the same block and warn window when a rule matches.
           </p>
           <div className="flex flex-wrap gap-[18px] text-[15px]">
             <span className="flex items-center gap-[7px]"><span className="size-2 rounded-full bg-brand" />Protected</span>

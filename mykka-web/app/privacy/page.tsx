@@ -1,8 +1,15 @@
 import type { Metadata } from 'next'
+import { buildSocialMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'How mykka.ai collects, uses, and protects data in the Pretzel AI DLP platform.',
+  alternates: { canonical: 'https://mykka.ai/privacy' },
+  ...buildSocialMetadata({
+    title: 'Privacy Policy | mykka.ai',
+    description: 'How mykka.ai collects, uses, and protects data in the Pretzel AI DLP platform.',
+    path: '/privacy',
+  }),
 }
 
 const LAST_UPDATED = 'December 2026'

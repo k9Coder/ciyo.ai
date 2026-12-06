@@ -18,8 +18,8 @@ export function ThemeToggle() {
       aria-label="Switch theme"
       className="flex cursor-pointer rounded-btn border-0 bg-fill p-[3px] text-[13px] text-ink"
     >
-      <span className="rounded-btn bg-surface px-[11px] py-[5px] [[data-theme=dark]_&]:bg-transparent">Light</span>
-      <span className="rounded-btn bg-transparent px-[11px] py-[5px] [[data-theme=dark]_&]:bg-surface">Dark</span>
+      <span className="pointer-events-none rounded-btn bg-surface px-[11px] py-[5px] [[data-theme=dark]_&]:bg-transparent">Light</span>
+      <span className="pointer-events-none rounded-btn bg-transparent px-[11px] py-[5px] [[data-theme=dark]_&]:bg-surface">Dark</span>
     </button>
   )
 }

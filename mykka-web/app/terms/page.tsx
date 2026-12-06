@@ -1,9 +1,15 @@
 import type { Metadata } from 'next'
+import { buildSocialMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
   description: 'Terms of Service for the mykka.ai Pretzel AI DLP platform.',
   alternates: { canonical: 'https://mykka.ai/terms' },
+  ...buildSocialMetadata({
+    title: 'Terms of Service | mykka.ai',
+    description: 'Terms of Service for the mykka.ai Pretzel AI DLP platform.',
+    path: '/terms',
+  }),
 }
 
 const LAST_UPDATED = 'December 2026'
