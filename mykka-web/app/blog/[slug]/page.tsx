@@ -4,7 +4,8 @@ import type { ReactNode } from 'react'
 import { getPost, getAllPosts } from '@/lib/posts'
 import { format } from 'date-fns'
 import type { Metadata } from 'next'
-import { APP_URL } from '@/lib/config'
+import { primaryCta } from '@/lib/cta'
+import { buildSocialMetadata } from '@/lib/metadata'
 
 export function generateStaticParams() {
   return getAllPosts().map(p => ({ slug: p.slug }))
@@ -18,7 +19,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: post.title,
     description: post.description,
     alternates: { canonical: `https://mykka.ai/blog/${post.slug}` },
-    openGraph: { title: post.title, description: post.description },
+    ...buildSocialMetadata({
+      title: post.title,
+      description: post.description,
+      path: `/blog/${post.slug}`,
+      type: 'article',
+    }),
   }
 }
 
@@ -129,6 +135,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const author = post.author ?? 'Megan O\'Brien'
   const postUrl = `https://mykka.ai/blog/${post.slug}`
+  const cta = primaryCta()
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -193,9 +200,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         <div className="mt-12 rounded-2xl border border-brand bg-brand-soft p-6">
           <p className="mb-3 text-[15px] font-semibold text-ink">Try Pretzel free — protect your team today</p>
-          <Link href={`${APP_URL}/onboarding`}
+          <Link href={cta.href}
             className="inline-block rounded-xl bg-btn px-6 py-2.5 text-[13px] font-bold text-btn-fg transition hover:opacity-90">
-            Start Free — No Credit Card
+            {cta.label}
           </Link>
         </div>
       </div>

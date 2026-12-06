@@ -1,12 +1,15 @@
 'use client'
 
 import { useEffect } from 'react'
+import { useCookieConsent } from '@/lib/consent'
 import { env } from '@/lib/env'
 
 export function LogRocketInit() {
+  const consent = useCookieConsent()
+
   useEffect(() => {
     const id = env.NEXT_PUBLIC_LOGROCKET_ID
-    if (!id) return
+    if (!id || consent !== 'accepted') return
 
     const load = () => {
       import('logrocket').then(({ default: LogRocket }) => {
@@ -26,7 +29,7 @@ export function LogRocketInit() {
     }
     const timer = setTimeout(load, 2000)
     return () => clearTimeout(timer)
-  }, [])
+  }, [consent])
 
   return null
 }

@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description: 'How mykka.ai collects, uses, and protects data in the Pretzel AI DLP platform.',
 }
 
-const LAST_UPDATED = 'September 2026'
+const LAST_UPDATED = 'December 2026'
 
 export default function PrivacyPage() {
   return (
@@ -40,11 +40,11 @@ export default function PrivacyPage() {
               </li>
               <li className="flex gap-3">
                 <span className="mt-1 flex size-5 shrink-0 items-center justify-center rounded text-[11px] text-brand">✓</span>
-                <span><strong className="text-ink">Scan event data (Chrome extension).</strong> When the Pretzel extension evaluates a prompt on a supported AI chat site, it may collect: <strong className="text-ink">personally identifiable information</strong> (your account email, see Account data above); <strong className="text-ink">authentication information</strong> (a matched excerpt when a rule detects an API key, access token, or similar credential); <strong className="text-ink">financial and payment information</strong> (a matched excerpt when a rule detects a credit card number or similar financial identifier); <strong className="text-ink">personal communications</strong> (a matched excerpt of your AI chat prompt — never the full prompt); <strong className="text-ink">web history</strong> (the hostname of the AI site used and a timestamp); and <strong className="text-ink">website content</strong> (the matched excerpt read from the page&apos;s composer). Each category is collected only when a configured policy rule matches, retained in our backend for the period described in Section 5 (Data Retention), and shared only with the sub-processors listed in Section 4 (Third-Party Processors). <strong className="text-ink">Full prompt text is never transmitted to or stored on our servers.</strong></span>
+                <span><strong className="text-ink">Scan event data (Chrome extension and Pretzel Desktop).</strong> When the Pretzel extension or Pretzel Desktop evaluates a prompt on a supported AI tool (ChatGPT, Claude, or Gemini), detection runs locally on your device — in the browser for the extension, or via a local loopback proxy for Pretzel Desktop inspecting only configured AI hosts. When a configured rule matches, Pretzel may collect: <strong className="text-ink">personally identifiable information</strong> (your account email, see Account data above); <strong className="text-ink">authentication information</strong> (a matched excerpt when a rule detects an API key, access token, or similar credential); <strong className="text-ink">financial and payment information</strong> (a matched excerpt when a rule detects a credit card number or similar financial identifier); <strong className="text-ink">personal communications</strong> (a matched excerpt of your AI chat prompt — never the full prompt); <strong className="text-ink">web history</strong> (the hostname of the AI site used and a timestamp); and <strong className="text-ink">website content</strong> (the matched excerpt read from the prompt). Each category is collected only when a configured policy rule matches, retained in our backend for the period described in Section 5 (Data Retention), and shared only with the sub-processors listed in Section 4 (Third-Party Processors). <strong className="text-ink">Full prompt text is never transmitted to or stored on our servers.</strong></span>
               </li>
               <li className="flex gap-3">
                 <span className="mt-1 flex size-5 shrink-0 items-center justify-center rounded text-[11px] text-brand">✓</span>
-                <span><strong className="text-ink">Billing data.</strong> Payment is processed by Stripe. We store only Stripe customer and subscription reference IDs — no raw card numbers, CVVs, or expiry dates are stored by mykka.ai.</span>
+                <span><strong className="text-ink">Billing data.</strong> Paid subscriptions are processed by PayPal (not active during the free pilot period). We store only PayPal subscription and payer reference IDs — no raw card numbers, CVVs, or expiry dates are stored by mykka.ai.</span>
               </li>
               <li className="flex gap-3">
                 <span className="mt-1 flex size-5 shrink-0 items-center justify-center rounded text-[11px] text-brand">✓</span>
@@ -117,9 +117,24 @@ export default function PrivacyPage() {
                     <td className="px-4 py-3">Error reports and diagnostic data</td>
                   </tr>
                   <tr>
-                    <td className="px-4 py-3 font-medium text-ink">Stripe</td>
+                    <td className="px-4 py-3 font-medium text-ink">PayPal</td>
                     <td className="px-4 py-3">Payment processing (paid plans only; not active during the pilot period)</td>
-                    <td className="px-4 py-3">Billing name, email, payment method (handled directly by Stripe)</td>
+                    <td className="px-4 py-3">Billing name, email, payment method (handled directly by PayPal)</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 font-medium text-ink">Google Analytics (GA4)</td>
+                    <td className="px-4 py-3">Marketing website analytics (opt-in via cookie banner only)</td>
+                    <td className="px-4 py-3">Page views, campaign attribution (UTM parameters), device/browser metadata</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 font-medium text-ink">Meta (Meta Pixel)</td>
+                    <td className="px-4 py-3">Marketing website campaign measurement (opt-in via cookie banner only)</td>
+                    <td className="px-4 py-3">Page views, referral/campaign events, browser metadata</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 font-medium text-ink">LogRocket</td>
+                    <td className="px-4 py-3">Marketing website session replay and diagnostics (opt-in via cookie banner only)</td>
+                    <td className="px-4 py-3">Marketing page interactions, console logs, browser metadata</td>
                   </tr>
                   <tr>
                     <td className="px-4 py-3 font-medium text-ink">Anthropic</td>
@@ -198,7 +213,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="mb-3 text-[20px] font-bold text-ink">9. Cookies</h2>
             <p>
-              The Pretzel marketing website (mykka.ai) uses functional cookies required for authentication and session management. We do not use third-party advertising or tracking cookies on the marketing website.
+              The Pretzel marketing website (mykka.ai) uses cookieless Vercel Analytics for aggregate traffic metrics and functional browser storage for theme and consent preferences. Optional third-party analytics and marketing cookies — Google Analytics (GA4), Meta Pixel, and LogRocket session replay — are only loaded if you click &quot;Accept&quot; on the cookie banner. You can decline them or revisit your choice at any time using the &quot;Cookie settings&quot; link in the footer.
               The Pretzel Chrome extension requests the browser&apos;s cookies permission solely to read the session cookie set by our sign-in page (pretzel-console.mykka.ai) so the extension can recognise that you are signed in. The extension does not set its own tracking cookies and does not read cookies from any site other than pretzel-console.mykka.ai.
             </p>
           </section>

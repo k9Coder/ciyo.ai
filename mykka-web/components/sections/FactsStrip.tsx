@@ -1,6 +1,10 @@
+import { DESKTOP_DOWNLOADS_ENABLED } from '@/lib/config'
+
 const FACTS = [
   { t: 'On-device detection', d: 'Prompts are checked before they leave' },
-  { t: 'Browser and desktop', d: 'Chrome extension and a Windows / Mac app' },
+  DESKTOP_DOWNLOADS_ENABLED
+    ? { t: 'Browser and desktop', d: 'Chrome extension and a Windows / Mac app' }
+    : { t: 'Chrome and Edge', d: 'Installs from the Chrome Web Store, no proxy needed' },
   { t: 'Rules per team', d: 'Different policies for Legal, Finance, Eng' },
   { t: 'The prompt stays private', d: 'Admins see the rule and site, not the text' },
 ]

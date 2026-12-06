@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { DESKTOP_DOWNLOADS_ENABLED } from '@/lib/config'
+import { buildSocialMetadata } from '@/lib/metadata'
 import { DownloadClient } from './DownloadClient'
 import { getDownloads, type Downloads } from './getDownloads'
 
@@ -18,10 +19,11 @@ export const metadata: Metadata = {
     ? 'Install the Pretzel Chrome extension for ChatGPT, Claude and Gemini, or Pretzel Desktop for AI apps outside the browser.'
     : 'Install the Pretzel Chrome extension for ChatGPT, Claude and Gemini.',
   alternates: { canonical: 'https://mykka.ai/download' },
-  openGraph: {
+  ...buildSocialMetadata({
     title: 'Download Pretzel',
     description: 'Install Pretzel, then sign in with your work email.',
-  },
+    path: '/download',
+  }),
 }
 
 export default async function DownloadPage() {

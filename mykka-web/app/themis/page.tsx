@@ -1,14 +1,16 @@
 import type { Metadata } from 'next'
+import { buildSocialMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
   title: 'Themis — an on-device judgment model | mykka.ai research',
   description:
     'Themis is a research spike: a 138.8MB on-device model that scores arbitrary natural-language policy rules against text, entirely locally. Not yet integrated into the Pretzel product.',
   alternates: { canonical: 'https://mykka.ai/themis' },
-  openGraph: {
+  ...buildSocialMetadata({
     title: 'Themis — an on-device judgment model',
     description: 'A 138.8MB model, running entirely on-device, for judging text against arbitrary natural-language rules.',
-  },
+    path: '/themis',
+  }),
 }
 
 const stats: { label: string; value: string; note?: string }[] = [
