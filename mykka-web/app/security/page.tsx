@@ -1,21 +1,23 @@
 import type { Metadata } from 'next'
 import { FAQ } from '@/components/sections/FAQ'
+import { buildSocialMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
   title: 'AI DLP Security Architecture — How Pretzel Handles Your Data',
-  description: 'Pretzel runs detection locally in the browser — full prompt text never reaches mykka.ai servers. Here is exactly what is stored, where, and what we have not done yet.',
+  description: 'Pretzel runs detection locally on the device — full prompt text never reaches mykka.ai servers. Here is exactly what is stored, where, and what we have not done yet.',
   alternates: { canonical: 'https://mykka.ai/security' },
-  openGraph: {
+  ...buildSocialMetadata({
     title: 'Security & Trust — How Pretzel Handles Your Data',
     description: 'Detection runs locally. Full prompt text is never transmitted to mykka.ai. See exactly what is stored and where.',
-  },
+    path: '/security',
+  }),
 }
 
 const POINTS = [
   {
     icon: '🔒',
     title: 'Full prompts are never sent to us',
-    body: 'Detection runs locally in the browser extension. When a rule matches, Pretzel records which rule fired, which AI site, and which member triggered it. If the rule is set to report matched content, a short excerpt of the matched text (for example the API key or card number that matched) is also sent and stored in your organisation’s audit log, where your admins can see it. Rules set to a lower report level send no excerpt. The full text of a prompt is never transmitted to or stored on our servers.',
+    body: 'Detection runs locally on the device — inside the browser extension for browser-based AI sites, and inside a local loopback proxy for Pretzel Desktop that only inspects traffic to configured AI hosts (ChatGPT, Claude, and Gemini). Non-AI traffic is passed through untouched. When a rule matches, Pretzel records which rule fired, which AI site, and which member triggered it. If the rule is set to report matched content, a short excerpt of the matched text (for example the API key or card number that matched) is also sent and stored in your organisation’s audit log, where your admins can see it. Rules set to a lower report level send no excerpt. The full text of a prompt is never transmitted to or stored on our servers.',
   },
   {
     icon: '🔐',
@@ -49,6 +51,10 @@ const FAQ_ITEMS: { question: string; answer: string }[] = [
   {
     question: 'Does Pretzel store or transmit the content of AI prompts?',
     answer: 'The full text of a prompt is never transmitted to or stored on mykka.ai servers; detection runs locally on the device. Pretzel records which rule fired, which AI site, and which member triggered the event. For rules configured to report matched content, a short excerpt of the matched text is also stored in the organisation’s audit log. What the admin sees depends on each rule’s report level: none, action and site only, who triggered it, or the matched term.',
+  },
+  {
+    question: 'How does Pretzel Desktop inspect AI apps?',
+    answer: 'Pretzel Desktop runs a local loopback proxy on the user’s machine that inspects only configured AI provider hosts (ChatGPT, Claude, and Gemini) and passes all other traffic straight through. Detection runs locally on the device using the same policy snapshot as the browser extension; full prompt text never leaves the machine to mykka.ai servers.',
   },
   {
     question: 'What happens if the extension fails?',

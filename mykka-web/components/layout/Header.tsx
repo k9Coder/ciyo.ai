@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { ChevronDown, Code, CreditCard, Download, Menu, Scale, Stethoscope, X, type LucideIcon } from 'lucide-react'
+import { APP_URL } from '@/lib/config'
 import { primaryCta } from '@/lib/cta'
 import { env } from '@/lib/env'
 import { MykkaLogo } from './MykkaLogo'
@@ -88,6 +89,10 @@ export function Header() {
             <Download size={16} aria-hidden="true" />
             Download
           </Link>
+          <a href={APP_URL}
+            className="hidden whitespace-nowrap px-2 py-1.5 text-[15px] text-muted transition-colors hover:text-ink md:inline">
+            Sign in
+          </a>
           <Link href={cta.href}
             className="whitespace-nowrap rounded-btn bg-btn px-4 py-[9px] text-[15px] font-medium text-btn-fg transition-opacity hover:opacity-90">
             {cta.label}
@@ -114,6 +119,10 @@ export function Header() {
               ))}
             </div>
           ))}
+          <a href={APP_URL} onClick={() => setOpen(false)}
+            className="mt-2 block border-t border-line pt-3 text-[15px] font-medium text-ink">
+            Sign in to Console
+          </a>
         </div>
       )}
     </header>

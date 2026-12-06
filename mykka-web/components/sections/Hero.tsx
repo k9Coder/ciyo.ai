@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { IS_PILOT_MODE } from '@/lib/config'
+import { DESKTOP_DOWNLOADS_ENABLED, IS_PILOT_MODE } from '@/lib/config'
 import { primaryCta, PILOT_TERMS } from '@/lib/cta'
 import { HeroDemo } from './HeroDemo'
 
@@ -10,7 +10,9 @@ export function Hero() {
       <div className="flex flex-col gap-[22px]">
         <div className="flex items-center gap-2 font-mono text-[13px] text-brand">
           <span className="size-[7px] rounded-full bg-brand" />
-          For ChatGPT, Claude and Gemini · browser and desktop
+          {DESKTOP_DOWNLOADS_ENABLED
+            ? 'For ChatGPT, Claude and Gemini · browser and desktop'
+            : 'For ChatGPT, Claude and Gemini · Chrome and Edge'}
         </div>
         <h1 className="m-0 text-balance text-[clamp(40px,5.4vw,64px)] font-semibold leading-[1.02] tracking-[-0.035em]">
           Let your team use AI. Keep client data out of it.
