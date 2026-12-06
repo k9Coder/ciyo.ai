@@ -14,7 +14,7 @@
 import { list, put, del } from '@vercel/blob'
 import { readFileSync, mkdtempSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { execSync } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
@@ -31,10 +31,18 @@ console.log(`Publishing pretzel-desktop ${version} (GitHub release ${releaseTag}
 const tmp = mkdtempSync(join(tmpdir(), 'pretzel-desktop-blob-'))
 
 try {
-  execSync(
-    `gh release download ${releaseTag} --repo ${REPO} --dir "${tmp}" --clobber ` +
-    `--pattern "Pretzel-Desktop-*.dmg" --pattern "Pretzel-Desktop-Setup-*.exe" --pattern "Pretzel-Desktop-*.AppImage"`,
-    { stdio: 'inherit' }
+  execFileSync(
+    'gh',
+    [
+      'release', 'download', releaseTag,
+      '--repo', REPO,
+      '--dir', tmp,
+      '--clobber',
+      '--pattern', 'Pretzel-Desktop-*.dmg',
+      '--pattern', 'Pretzel-Desktop-Setup-*.exe',
+      '--pattern', 'Pretzel-Desktop-*.AppImage',
+    ],
+    { stdio: 'inherit' },
   )
 
   const files = readdirSync(tmp)

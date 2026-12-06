@@ -50,4 +50,20 @@ describe('getDownloads', () => {
       linux: null,
     })
   })
+
+  it('picks the highest semver release when older blobs remain in the store', async () => {
+    mockList.mockResolvedValue({
+      blobs: [
+        { pathname: 'pretzel-desktop/Pretzel-1.9.0.exe', url: 'https://blob/old.exe', size: 40 },
+        { pathname: 'pretzel-desktop/Pretzel-1.10.2.exe', url: 'https://blob/new.exe', size: 55 },
+        { pathname: 'pretzel-desktop/Pretzel-1.10.2-arm64.dmg', url: 'https://blob/new-arm64.dmg', size: 90 },
+      ],
+    } as never)
+
+    const downloads = await getDownloads()
+
+    expect(downloads.version).toBe('1.10.2')
+    expect(downloads.windows?.url).toBe('https://blob/new.exe')
+    expect(downloads.macArm?.url).toBe('https://blob/new-arm64.dmg')
+  })
 })
