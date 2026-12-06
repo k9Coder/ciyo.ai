@@ -1,8 +1,42 @@
 import type { NextConfig } from "next";
 import { withSentryConfig } from "@sentry/nextjs";
 
+// Shared across Vercel and Docker standalone runtimes.
+// Note: `script-src 'unsafe-inline'` is retained so marketing pages remain statically prerendered
+// (nonce-based CSP requires dynamic middleware per request) while allowing Next.js hydration and
+// ThemeScript. All external origins are explicitly allowlisted.
+const CONTENT_SECURITY_POLICY =
+  "default-src 'self'; " +
+  "script-src 'self' 'unsafe-inline' https://*.logr-in.com https://va.vercel-scripts.com https://www.googletagmanager.com https://connect.facebook.net; " +
+  "connect-src 'self' https://*.logr-in.com https://vitals.vercel-insights.com https://*.ingest.de.sentry.io https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://connect.facebook.net https://www.facebook.com; " +
+  "img-src 'self' data: https://*.google-analytics.com https://www.facebook.com; " +
+  "style-src 'self' 'unsafe-inline'; " +
+  "font-src 'self'; " +
+  "object-src 'none'; " +
+  "base-uri 'self'; " +
+  "form-action 'self'; " +
+  "frame-ancestors 'none'";
+
+const SECURITY_HEADERS = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+  { key: "Content-Security-Policy", value: CONTENT_SECURITY_POLICY },
+];
+
 const nextConfig: NextConfig = {
   output: 'standalone',
+  poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: SECURITY_HEADERS,
+      },
+    ];
+  },
   async redirects() {
     return [
       {
