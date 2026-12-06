@@ -30,7 +30,7 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files — .env.staging is safe to commit (test keys only)
+# env files — .env.staging may contain public NEXT_PUBLIC_* test config only (never write tokens or secrets)
 .env
 .env.local
 .env.prod
