@@ -9,7 +9,7 @@ const TIERS = [
     name: 'Solo', monthly: 0, annual: 0, per: 'forever',
     desc: 'For individuals validating Pretzel before recommending it.',
     cta: 'Start free', href: `${APP_URL}/onboarding`, featured: false,
-    features: ['3 users', '1 subject, 5 rules', 'Keyword detection only', '500 scans / month', 'Basic Console access'],
+    features: ['3 users', '1 subject (policy group), 5 rules', 'Keyword detection only', '500 scans / month (pauses at limit)', 'Basic Console access'],
     missing: ['Analytics', 'Org hierarchy', 'Entropy/pattern detection', 'AI assistant'],
   },
   {

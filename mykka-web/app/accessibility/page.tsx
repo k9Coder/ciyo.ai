@@ -1,14 +1,25 @@
 import type { Metadata } from 'next'
+import { buildSocialMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
   title: 'הצהרת נגישות | Accessibility Statement',
-  description: 'הצהרת נגישות לנכים באתר mykka.ai',
+  description: 'הצהרת נגישות לנכים באתר mykka.ai — Accessibility statement for mykka.ai.',
   alternates: { canonical: 'https://mykka.ai/accessibility' },
+  ...buildSocialMetadata({
+    title: 'Accessibility Statement | mykka.ai',
+    description: 'Accessibility conformance statement (WCAG 2.1 AA and Israeli Standard 5568) for mykka.ai.',
+    path: '/accessibility',
+  }),
 }
 
 export default function AccessibilityPage() {
   return (
-    <main className="mx-auto max-w-3xl px-6 py-20 text-muted">
+    <div className="mx-auto max-w-3xl px-6 py-20 text-muted">
+      <div className="mb-8 flex justify-end">
+        <a href="#english" className="text-sm font-medium text-ink underline underline-offset-4">
+          Jump to English statement ↓
+        </a>
+      </div>
       {/* Hebrew */}
       <div dir="rtl" lang="he" className="mb-16">
         <h1 className="mb-2 text-3xl font-bold text-ink">הצהרת נגישות</h1>
@@ -62,7 +73,7 @@ export default function AccessibilityPage() {
       <hr className="mb-16 border-line" />
 
       {/* English */}
-      <div lang="en">
+      <div id="english" lang="en" className="scroll-mt-24">
         <h2 className="mb-2 text-2xl font-bold text-ink">Accessibility Statement</h2>
         <p className="mb-8 text-sm text-muted">Last updated: June 2026</p>
 
@@ -90,6 +101,6 @@ export default function AccessibilityPage() {
           . We respond within 5 business days.
         </p>
       </div>
-    </main>
+    </div>
   )
 }

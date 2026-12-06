@@ -20,6 +20,11 @@ export const metadata: Metadata = {
   title: { default: 'Pretzel by mykka.ai — AI Prompt Data Loss Prevention', template: '%s | Pretzel' },
   description: 'Stop your team from leaking sensitive data to ChatGPT, Claude, and Gemini. Pretzel intercepts AI prompts in real time — blocking PII, secrets, and IP before they leave the browser.',
   metadataBase: new URL('https://mykka.ai'),
+  alternates: {
+    types: {
+      'application/rss+xml': 'https://mykka.ai/feed.xml',
+    },
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',

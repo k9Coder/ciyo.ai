@@ -11,6 +11,18 @@ export const dynamic = 'force-dynamic'
 export async function GET() {
   const { version } = await getDownloads()
 
+  if (!version) {
+    return Response.json(
+      { latest: null },
+      {
+        status: 503,
+        headers: {
+          'Cache-Control': 'no-store',
+        },
+      },
+    )
+  }
+
   return Response.json(
     { latest: version },
     {
