@@ -1,37 +1,40 @@
 # mykka.ai
 
-> mykka.ai builds Pretzel — a Chrome browser extension that prevents employees from sending sensitive organizational data to AI tools like ChatGPT, Claude, and Gemini. Pretzel intercepts every AI prompt before submission, scanning for PII, source code, API keys, credentials, and other sensitive content. When a policy violation is detected, Pretzel blocks the prompt and shows the user exactly what was caught. Security administrators manage organization-wide policies through Pretzel Console, a centralized dashboard with rule management, publish/rollback, audit logs, and analytics. Detection runs locally in the browser — prompt text is never transmitted to mykka.ai servers.
+> mykka.ai builds Pretzel — on-device AI Data Loss Prevention (AI DLP) that prevents employees from sending sensitive organizational data to ChatGPT, Claude, and Gemini. Pretzel runs as a Chrome/Edge browser extension (with Pretzel Desktop for Windows and macOS outside the browser) and checks prompts before submission for PII, credentials, API keys, source code, and custom organizational terms. Security administrators configure, publish, and roll back organization-wide policies through Pretzel Console, including an optional AI Policy Assistant that proposes changes as reviewable diffs. Detection runs locally on the device — full prompt text is never transmitted to mykka.ai servers.
 
 ## Product
 
-- [Pretzel Extension](https://mykka.ai/product): Browser-native AI DLP Chrome extension. Works on ChatGPT, Claude, Gemini, and other AI sites. Real-time prompt scanning, entropy-based credential detection, PII blocking.
-- [Pretzel Console](https://mykka.ai): Admin dashboard for policy management, member management, audit logs, analytics, and publish/rollback of immutable policy snapshots.
-- [Download](https://mykka.ai/download): Install Pretzel from the Chrome Web Store.
-- [Pricing](https://mykka.ai/pricing): Free plan (3 users), Starter $49/mo (25 users), Business $15/user/mo (unlimited). Enterprise available.
+- [Pretzel Browser Extension](https://mykka.ai/product#extension): Browser-native AI DLP extension for Chrome and Edge. Checks prompts on ChatGPT (`chatgpt.com`), Claude (`claude.ai`), and Gemini (`gemini.google.com`) before submission, supporting block-and-redact or warn actions.
+- [Pretzel Desktop](https://mykka.ai/product#desktop): Lightweight desktop app for Windows and macOS that monitors supported AI hosts outside the browser using the same organization policy.
+- [Pretzel Console](https://mykka.ai/product#console): Centralized admin dashboard for policy management, division/team scoping, member management, audit logs, analytics, and immutable policy publish/rollback.
+- [AI Policy Assistant](https://mykka.ai/product#assistant): Natural-language policy authoring inside Pretzel Console — proposes additions to divisions, rules, and members as a diff for admin approval before publishing.
+- [Download](https://mykka.ai/download): Install Pretzel from the Chrome Web Store (and Pretzel Desktop when enabled).
+- [Pricing & Pilot](https://mykka.ai/pricing): Free during the pilot — up to 50 members per organization, no cap on scans, all rule kinds included. Pricing will be announced with notice before anything changes.
 
 ## Solutions by Industry
 
-- [Healthcare AI Security](https://mykka.ai/solutions/healthcare): Prevent patient PII, PHI, and HIPAA-regulated data from reaching AI tools.
-- [Legal AI Security](https://mykka.ai/solutions/legal): Protect privileged attorney-client communications and case data.
-- [Fintech AI Security](https://mykka.ai/solutions/fintech): Block financial account data, PCI-DSS regulated fields, and customer records.
-- [Engineering AI Security](https://mykka.ai/solutions/engineering): Stop source code, API keys, tokens, and credentials from leaking to AI coding assistants.
+- [Healthcare AI Security](https://mykka.ai/solutions/healthcare): Starter template for SSNs and common PHI keywords, extensible with custom rules or the AI assistant.
+- [Legal AI Security](https://mykka.ai/solutions/legal): Starter template for attorney-client privilege markers and SSNs, extensible for client names and matter numbers.
+- [Fintech AI Security](https://mykka.ai/solutions/fintech): Baseline Luhn-validated credit card detection, extensible with custom rules for IBAN, AML, and MNPI controls.
+- [Engineering AI Security](https://mykka.ai/solutions/engineering): High-entropy secret detection plus 16+ credential/API-key formats and custom project keyword rules.
 
-## Security & Compliance
+## Security, Privacy & Research
 
-- [Security](https://mykka.ai/security): Architecture overview, what is stored and where, and what has not been done yet (no third-party audit).
-- [Privacy Policy](https://mykka.ai/privacy): Data processing details and subprocessor list.
+- [Security](https://mykka.ai/security): Architecture overview, what is stored and where (Neon on AWS us-east-1), excerpt reporting levels, and honest early-access status (no third-party SOC 2 audit yet).
+- [Privacy Policy](https://mykka.ai/privacy): Data processing details, subprocessor list, and marketing-site cookie disclosures.
+- [Themis Research Preview](https://mykka.ai/themis): Internal research spike on a 138.8MB on-device DeBERTa-v3-small policy judgment model (not integrated into the shipped Pretzel product).
 
 ## Company
 
-- [About](https://mykka.ai/about): mykka.ai was founded after witnessing employees paste source code and API keys into ChatGPT at a prior company. The company is an independent team.
-- [Blog](https://mykka.ai/blog): Research on AI data leakage, enterprise AI governance, and security policy.
+- [About](https://mykka.ai/about): mykka.ai was founded by an independent team after witnessing employees paste source code and API keys into ChatGPT at prior companies.
+- [Blog](https://mykka.ai/blog): Research and practical guides on AI data leakage, enterprise AI governance, and security policy.
 
 ## Key Facts
 
-- Pretzel intercepts prompts on ChatGPT, Claude, and Gemini before the send button is pressed
-- Detection is local — the full prompt text is never transmitted to mykka.ai infrastructure; a short matched excerpt may be stored in the audit log if a rule is set to report it
+- Pretzel intercepts prompts on ChatGPT (`chatgpt.com`), Claude (`claude.ai`), and Gemini (`gemini.google.com`) before submission
+- Detection runs locally on the device — full prompt text is never transmitted to mykka.ai servers; a short matched excerpt may be stored in the organization audit log only for rules configured with rich reporting
 - Policy is managed centrally via Pretzel Console with immutable publish snapshots and rollback
 - Supports pattern, entropy, keyword/dictionary, and score-based detection rules
-- Organization structure, team-scoped policies, and member management supported
+- Organization hierarchy, team-scoped policies, and member management supported
 - Competitors: Nightfall AI, Cyberhaven, Microsoft Purview, Forcepoint
-- mykka.ai differentiator: browser-native interception at the point of input, before data is transmitted
+- mykka.ai differentiator: on-device interception at the point of input, with one-click redaction so employees keep working

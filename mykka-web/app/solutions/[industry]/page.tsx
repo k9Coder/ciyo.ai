@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { APP_URL } from '@/lib/config'
+import { primaryCta } from '@/lib/cta'
+import { buildSocialMetadata } from '@/lib/metadata'
 
 const INDUSTRIES = {
   healthcare: {
@@ -67,7 +68,7 @@ const INDUSTRY_META: Record<string, { title: string; description: string }> = {
   },
   engineering: {
     title: 'AI DLP for Engineering — Stop Credentials and Code Leaking to AI',
-    description: 'Entropy detection catches API keys, tokens, and database passwords before they reach ChatGPT or Copilot — even credentials not in your keyword list.',
+    description: 'Entropy detection catches API keys, tokens, and database passwords before they reach ChatGPT, Claude, or Gemini — even credentials not in your keyword list.',
   },
 }
 
@@ -82,7 +83,7 @@ export function generateMetadata({ params }: { params: Promise<{ industry: strin
       title,
       description,
       alternates: { canonical: `https://mykka.ai/solutions/${industry}` },
-      openGraph: { title, description },
+      ...buildSocialMetadata({ title, description, path: `/solutions/${industry}` }),
     }
   })
 }
@@ -91,6 +92,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ indus
   const { industry } = await params
   const data = INDUSTRIES[industry as Industry]
   if (!data) notFound()
+  const cta = primaryCta()
 
   const pageUrl = `https://mykka.ai/solutions/${industry}`
   const jsonLd = {
@@ -149,9 +151,9 @@ export default async function SolutionPage({ params }: { params: Promise<{ indus
         </ul>
 
         <div className="flex flex-wrap gap-3">
-          <Link href={`${APP_URL}/onboarding`}
+          <Link href={cta.href}
             className="rounded-xl bg-btn px-7 py-3 text-[14px] font-bold text-btn-fg transition hover:opacity-90">
-            Start Free — Pre-built {data.name} Template Included
+            {cta.label}
           </Link>
           <Link href={data.ctaHref}
             className="rounded-xl border border-line bg-fill px-7 py-3 text-[14px] font-semibold text-ink transition hover:bg-line">

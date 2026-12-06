@@ -1,13 +1,15 @@
 import type { Metadata } from 'next'
+import { buildSocialMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
   title: 'About mykka.ai — The Team Behind Pretzel AI DLP',
-  description: 'mykka.ai was founded to solve a problem its team lived firsthand: employees pasting source code and credentials into public AI tools with no guardrails in place. We build Pretzel — browser-native AI DLP for enterprise.',
+  description: 'mykka.ai was founded to solve a problem its team lived firsthand: employees pasting source code and credentials into public AI tools with no guardrails in place. We build Pretzel — browser-native AI DLP for teams.',
   alternates: { canonical: 'https://mykka.ai/about' },
-  openGraph: {
+  ...buildSocialMetadata({
     title: 'About mykka.ai — The Team Behind Pretzel',
-    description: 'A small, customer-funded team obsessed with making enterprise DLP tools people actually use.',
-  },
+    description: 'An independent team building practical on-device AI data loss prevention people actually use.',
+    path: '/about',
+  }),
 }
 
 const jsonLd = {

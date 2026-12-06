@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { CookieSettingsButton } from '@/components/CookieConsent'
 import { DESKTOP_DOWNLOADS_ENABLED, DISCORD_URL } from '@/lib/config'
 
 type FooterLink = readonly [label: string, href: string]
@@ -42,10 +43,11 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5 text-[13px] text-muted">
           <span>Pretzel by mykka.ai · © {new Date().getFullYear()}</span>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap items-center gap-5">
             <Link href="/privacy" className="hover:text-ink">Privacy</Link>
             <Link href="/terms" className="hover:text-ink">Terms</Link>
             <Link href="/accessibility" className="hover:text-ink">Accessibility</Link>
+            <CookieSettingsButton />
           </div>
         </div>
       </div>

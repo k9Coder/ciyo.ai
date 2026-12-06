@@ -1,7 +1,14 @@
+import { DESKTOP_DOWNLOADS_ENABLED } from '@/lib/config'
 import { H2 } from './H2'
 
 const STEPS = [
-  { n: '01', t: 'Install', d: 'Add the Chrome extension or push it with Chrome Enterprise. For desktop AI apps, install Pretzel Desktop. People sign in with their work account.' },
+  {
+    n: '01',
+    t: 'Install',
+    d: DESKTOP_DOWNLOADS_ENABLED
+      ? 'Add the Chrome extension or push it with Chrome Enterprise. For desktop AI apps, install Pretzel Desktop. People sign in with their work account.'
+      : 'Add the Chrome extension or push it with Chrome Enterprise. People sign in with their work account.',
+  },
   { n: '02', t: 'Choose what to protect', d: 'Start from a preset for your industry, or ask the assistant in plain words. Review every change before it goes live.' },
   { n: '03', t: 'Publish, then check in', d: 'Publishing sends the policy to every device within minutes. The overview shows coverage, catches and anything that needs you.' },
 ]

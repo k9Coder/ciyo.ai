@@ -8,6 +8,7 @@ import { ThemeScript } from '@/components/layout/ThemeScript'
 import { LogRocketInit } from '@/components/LogRocketInit'
 import { GoogleAnalytics } from '@/components/GoogleAnalytics'
 import { MetaPixel } from '@/components/MetaPixel'
+import { CookieConsent } from '@/components/CookieConsent'
 
 // Light theme = Familjen Grotesk + Geist Mono, dark theme = Public Sans + JetBrains Mono.
 const familjen = Familjen_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-familjen' })
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
     siteName: 'mykka.ai',
     images: [{ url: '/images/og-default.png', width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', creator: '@mykka_ai' },
+  twitter: { card: 'summary_large_image', creator: '@mykka_ai', images: ['/images/og-default.png'] },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Analytics />
         <GoogleAnalytics />
         <MetaPixel />
+        <CookieConsent />
       </body>
     </html>
   )

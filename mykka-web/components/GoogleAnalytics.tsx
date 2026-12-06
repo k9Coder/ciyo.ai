@@ -1,9 +1,14 @@
+'use client'
+
 import Script from 'next/script'
+import { useCookieConsent } from '@/lib/consent'
 import { env } from '@/lib/env'
 
 export function GoogleAnalytics() {
   const id = env.NEXT_PUBLIC_GA_MEASUREMENT_ID
-  if (!id) return null
+  const consent = useCookieConsent()
+
+  if (!id || consent !== 'accepted') return null
 
   return (
     <>

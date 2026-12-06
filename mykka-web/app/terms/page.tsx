@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://mykka.ai/terms' },
 }
 
-const LAST_UPDATED = 'June 2026'
+const LAST_UPDATED = 'December 2026'
 
 export default function TermsPage() {
   return (
@@ -21,7 +21,7 @@ export default function TermsPage() {
           <section>
             <h2 className="mb-3 text-[20px] font-bold text-ink">1. Acceptance of Terms</h2>
             <p>
-              By accessing or using the Pretzel AI data loss prevention platform, the mykka.ai website, or the Pretzel Chrome extension (collectively, the &quot;Service&quot;), you agree to be bound by these Terms of Service (&quot;Terms&quot;). If you are using the Service on behalf of an organisation, you represent that you have authority to bind that organisation to these Terms.
+              By accessing or using the Pretzel AI data loss prevention platform, the mykka.ai website, the Pretzel Chrome extension, or Pretzel Desktop (collectively, the &quot;Service&quot;), you agree to be bound by these Terms of Service (&quot;Terms&quot;). If you are using the Service on behalf of an organisation, you represent that you have authority to bind that organisation to these Terms.
             </p>
             <p className="mt-3">
               If you do not agree to these Terms, do not use the Service.
@@ -31,7 +31,7 @@ export default function TermsPage() {
           <section>
             <h2 className="mb-3 text-[20px] font-bold text-ink">2. Description of Service</h2>
             <p>
-              mykka.ai provides an AI prompt data loss prevention platform comprising: (a) the Pretzel Chrome browser extension that intercepts and evaluates AI prompts against administrator-configured policy rules; (b) the Pretzel Console, a web application for configuring DLP policies, managing members, and reviewing audit logs; and (c) the AI Policy Assistant, an AI-powered interface for managing policies through natural language.
+              mykka.ai provides an AI prompt data loss prevention platform comprising: (a) the Pretzel Chrome browser extension and optional Pretzel Desktop app that intercept and evaluate AI prompts locally against administrator-configured policy rules; (b) the Pretzel Console, a web application for configuring DLP policies, managing members, and reviewing audit logs; and (c) the AI Policy Assistant, an AI-powered interface for managing policies through natural language.
             </p>
           </section>
 
@@ -62,7 +62,7 @@ export default function TermsPage() {
             <ul className="space-y-2">
               <li>— The Service is offered on a subscription basis. Current pricing is available at <a href="/pricing" className="text-brand hover:underline">mykka.ai/pricing</a>.</li>
               <li>— Subscriptions renew automatically at the end of each billing period unless cancelled. You may cancel at any time from the Console Settings page. Cancellation takes effect at the end of the current billing period.</li>
-              <li>— Payments are processed by Stripe. By providing payment information, you authorise us to charge your payment method for the applicable subscription fees.</li>
+              <li>— Paid subscriptions are processed by PayPal (not active during the free pilot period). By providing payment information on a paid plan, you authorise us to charge your payment method for the applicable subscription fees.</li>
               <li>— All fees are non-refundable except as required by applicable law or as expressly stated in these Terms.</li>
               <li>— We reserve the right to modify pricing with 30 days&apos; advance notice to account administrators.</li>
             </ul>
