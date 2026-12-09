@@ -1,9 +1,12 @@
 ---
 status: active
 owner: mykka.ai marketing and legal
-verified_at: 2026-09-26
+verified_at: 2026-12-09
 sources:
   - app/page.tsx
+  - app/pretzel/page.tsx
+  - app/nora/page.tsx
+  - components/hub/WhatsAppMock.tsx
   - app/product/page.tsx
   - app/pricing/PricingClient.tsx
   - app/security/page.tsx
@@ -49,6 +52,19 @@ Do not publish a new quantitative, customer-count, certification, compliance, se
 | Site configuration accepts a domain, input selector, and send-button selector. | `pretzel-console/src/pages/SitesPage.tsx`, API client | Does not prove compatibility with every AI site. |
 | Policies can be published and rolled back through the console. | `pretzel-console/src/pages/PublishPage.tsx`, API client, E2E specs | Does not prove propagation time or delivery to every browser. |
 | Dashboard and audit UI consume analytics and event endpoints. | Console dashboard/audit pages, hooks, and API client | Does not prove accuracy, retention, or completeness of production data. |
+
+## Nora claims
+
+Nora's code lives in a separate repository (the Nora WhatsApp agent), so "code-backed" here means backed by that repository, not this one.
+
+| Claim | Locations | Evidence / limits |
+|---|---|---|
+| Answers customers on WhatsApp; books appointments into Google Calendar; answers from the owner's FAQ; quotes and lead capture; owner personal-assistant mode; Hebrew and English | `app/nora/page.tsx`, `app/page.tsx`, `public/llms.txt` | Code-backed in the Nora repo (tenant skills `calendar_booking`, `faq_knowledge`, `quote_generator`, `personal_assistant`; `he`/`en` i18n). Does not prove production availability. |
+| Offers only real free slots, no double bookings | `app/nora/page.tsx` | Code-backed in the Nora repo (deterministic availability engine and booking lock). |
+| Understands voice notes and images; steps back when the owner replies | `app/nora/page.tsx`, `app/page.tsx` | Code-backed in the Nora repo (voice/image webhook handling, human-takeover mute). |
+| "Even at 2am" / "any time of day" | `app/nora/page.tsx`, `app/page.tsx` | `time-sensitive`: depends on Nora's hosting staying awake. Re-check if Nora runs on a plan that sleeps. |
+| Weekly shipping cadence ("We ship every week", "learns new skills every week") | `app/page.tsx`, `app/nora/page.tsx` | `external evidence required`: owner to keep true or soften. |
+| Audiences (barbershops, beauty clinics, contractors) | `app/nora/page.tsx` | Matches Nora's seeded tenants; not customer claims. |
 
 ## External evidence required
 

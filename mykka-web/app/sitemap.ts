@@ -5,7 +5,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Static routes with approximate last-modified dates to avoid unnecessary recrawling.
   // Update the date here when a page's content changes significantly.
   const staticRoutes: Array<{ url: string; lastModified: Date }> = [
-    { url: 'https://mykka.ai/',                              lastModified: new Date('2026-12-06') },
+    { url: 'https://mykka.ai/',                              lastModified: new Date('2026-12-09') },
+    { url: 'https://mykka.ai/pretzel',                       lastModified: new Date('2026-12-09') },
+    { url: 'https://mykka.ai/nora',                          lastModified: new Date('2026-12-09') },
     { url: 'https://mykka.ai/product',                       lastModified: new Date('2026-12-06') },
     { url: 'https://mykka.ai/download',                      lastModified: new Date('2026-12-06') },
     { url: 'https://mykka.ai/pricing',                       lastModified: new Date('2026-12-06') },
