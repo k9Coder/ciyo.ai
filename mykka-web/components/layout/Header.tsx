@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { ChevronDown, Code, CreditCard, Download, Menu, Scale, Stethoscope, X, type LucideIcon } from 'lucide-react'
 import { APP_URL } from '@/lib/config'
-import { primaryCta } from '@/lib/cta'
+import { noraCta, primaryCta } from '@/lib/cta'
 import { env } from '@/lib/env'
 import { MykkaLogo } from './MykkaLogo'
 import { ThemeToggle } from './ThemeToggle'
@@ -16,7 +16,10 @@ const SOLUTIONS: Array<{ Icon: LucideIcon; name: string; blurb: string; href: st
   { Icon: Code, name: 'Engineering', blurb: 'Keys, tokens and source code', href: '/solutions/engineering' },
 ]
 
+// mykka.ai has two products. Pretzel's own pages (Product, Solutions, Pricing, Security) follow.
 const NAV = [
+  { href: '/pretzel',   label: 'Pretzel' },
+  { href: '/nora',      label: 'Nora' },
   { href: '/product',   label: 'Product' },
   { href: '/solutions', label: 'Solutions', menu: true },
   { href: '/pricing',   label: 'Pricing' },
@@ -32,7 +35,9 @@ export function Header() {
   const [open, setOpen] = useState(false)
   const [solOpen, setSolOpen] = useState(false)
   const pathname = usePathname()
-  const cta = primaryCta()
+  // On Nora's page the header points at Nora; everywhere else it keeps Pretzel's actions.
+  const onNora = isActive(pathname, '/nora')
+  const cta = onNora ? noraCta() : primaryCta()
 
   const linkClass = (href: string) =>
     `flex items-center gap-1.5 px-2.5 py-1.5 transition-colors hover:text-ink ${isActive(pathname, href) ? 'text-ink shadow-[inset_0_-2px_0_var(--ink)]' : 'text-muted'}`
@@ -84,6 +89,7 @@ export function Header() {
 
         <div className="ml-auto flex items-center gap-2.5 md:ml-0">
           <ThemeToggle />
+          {!onNora && (<>
           <Link href="/download"
             className={`flex items-center gap-1.5 whitespace-nowrap px-2 py-1.5 text-[15px] transition-colors hover:text-ink ${isActive(pathname, '/download') ? 'text-ink shadow-[inset_0_-2px_0_var(--ink)]' : 'text-muted'}`}>
             <Download size={16} aria-hidden="true" />
@@ -93,6 +99,7 @@ export function Header() {
             className="hidden whitespace-nowrap px-2 py-1.5 text-[15px] text-muted transition-colors hover:text-ink md:inline">
             Sign in
           </a>
+          </>)}
           <Link href={cta.href}
             className="whitespace-nowrap rounded-btn bg-btn px-4 py-[9px] text-[15px] font-medium text-btn-fg transition-opacity hover:opacity-90">
             {cta.label}
