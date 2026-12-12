@@ -18,7 +18,7 @@ export const DISCORD_URL = 'https://discord.gg/9NeFB5pA9'
 export const CHROME_EXTENSION_ID = 'kdbpjcacajffjaicggkbelmocbipimoc'
 export const CHROME_WEB_STORE_URL = `https://chromewebstore.google.com/detail/pretzel/${CHROME_EXTENSION_ID}`
 
-// Nora — mykka.ai's WhatsApp assistant for small businesses (separate app, separate repo).
+// Nora — mykka.ai's WhatsApp appointment, calendar and client management system (separate app, separate repo).
 // NORA_URL is where the Nora app will live. Until its DNS record exists, NORA_LIVE stays false and
 // Nora CTAs go to email instead of a dead link. Flip it once https://nora.mykka.ai responds.
 export const NORA_URL = 'https://nora.mykka.ai'
