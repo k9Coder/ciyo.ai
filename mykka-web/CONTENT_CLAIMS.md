@@ -1,7 +1,7 @@
 ---
 status: active
 owner: mykka.ai marketing and legal
-verified_at: 2026-12-09
+verified_at: 2026-12-12
 sources:
   - app/page.tsx
   - app/pretzel/page.tsx
@@ -64,6 +64,7 @@ Nora's code lives in a separate repository (the Nora WhatsApp agent), so "code-b
 | Understands voice notes and images; steps back when the owner replies | `app/nora/page.tsx`, `app/page.tsx` | Code-backed in the Nora repo (voice/image webhook handling, human-takeover mute). |
 | "Even at 2am" / "any time of day" | `app/nora/page.tsx`, `app/page.tsx` | `time-sensitive`: depends on Nora's hosting staying awake. Re-check if Nora runs on a plan that sleeps. |
 | Weekly shipping cadence ("We ship every week", "learns new skills every week") | `app/page.tsx`, `app/nora/page.tsx` | `external evidence required`: owner to keep true or soften. |
+| Promo video: first reply discloses an automated assistant; offers slots and books into Google Calendar; reminder the day before; owner asks for the schedule and moves a booking, and the customer is notified; hands over to the owner on request | `public/videos/nora-promo.mp4` | Code-backed in the Nora repo (disclosure, scheduler reminders, owner booking tools, human handoff). Messages outside WhatsApp's 24h window need Meta-approved templates. Illustrative conversation, not a real customer. Source: `marketing/package-videos/promo.en.html` there. |
 | Audiences (barbershops, beauty clinics, contractors) | `app/nora/page.tsx` | Matches Nora's seeded tenants; not customer claims. |
 
 ## External evidence required
