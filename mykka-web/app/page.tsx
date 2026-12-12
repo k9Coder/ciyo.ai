@@ -8,7 +8,7 @@ import { buildSocialMetadata } from '@/lib/metadata'
 import { ChatBubbles } from '@/components/hub/WhatsAppMock'
 
 const DESCRIPTION =
-  'mykka.ai builds focused AI products. Pretzel keeps company data out of AI tools like ChatGPT, Claude and Gemini. Nora answers your customers on WhatsApp and books them into your calendar.'
+  'mykka.ai builds focused AI products. Pretzel keeps company data out of AI tools like ChatGPT, Claude and Gemini. Nora manages appointments, calendar and clients on WhatsApp for service businesses.'
 
 export const metadata: Metadata = {
   title: { absolute: 'mykka.ai — Pretzel and Nora, AI products that take work off your plate' },
@@ -26,7 +26,7 @@ const jsonLd = {
       name: 'mykka.ai',
       url: 'https://mykka.ai',
       logo: { '@type': 'ImageObject', url: 'https://mykka.ai/images/logo.png', width: 512, height: 512 },
-      description: 'mykka.ai builds Pretzel, an AI data loss prevention platform that keeps sensitive data out of AI tools, and Nora, a WhatsApp assistant that answers customers and books appointments for small businesses.',
+      description: 'mykka.ai builds Pretzel, an AI data loss prevention platform that keeps sensitive data out of AI tools, and Nora, a WhatsApp appointment, calendar and client management system for service businesses.',
       foundingDate: '2024',
       sameAs: ['https://www.linkedin.com/company/mykka-ai', 'https://twitter.com/mykka_ai'],
     },
@@ -36,8 +36,8 @@ const jsonLd = {
 // Shipped features only (see CONTENT_CLAIMS.md). Newest first.
 const SHIPPING_LOG = [
   ['Nora', 'Understands voice notes and images in chat'],
-  ['Nora', 'Steps back when the owner replies to a customer'],
-  ['Nora', 'Quotes and lead capture for contractors'],
+  ['Nora', 'Cancel a whole day and every customer is told'],
+  ['Nora', 'Approve or reject bookings with one tap'],
   ['Pretzel', 'AI Policy Assistant in Pretzel Console'],
 ] as const
 
@@ -60,8 +60,8 @@ export default function HomePage() {
           Small AI products that take real work off your plate.
         </h1>
         <p className="m-0 max-w-[640px] text-pretty text-[19px] leading-[1.5] text-muted">
-          Two products, one company. Pretzel keeps company data out of AI tools. Nora answers your
-          customers on WhatsApp and books them straight into your calendar.
+          Two products, one company. Pretzel keeps company data out of AI tools. Nora books
+          your customers on WhatsApp, straight into your calendar.
         </p>
         <div className="mt-1.5 flex flex-wrap justify-center gap-2.5">
           <a href="#products" className="rounded-btn bg-btn px-6 py-3.5 text-[16px] font-medium text-btn-fg transition-opacity hover:opacity-90">
@@ -110,17 +110,17 @@ export default function HomePage() {
               <h2 className="m-0 text-[28px] font-semibold tracking-[-0.02em]">Nora</h2>
               <span className="rounded-btn bg-brand-soft px-2 py-1 font-mono text-[11px] text-brand">NEW</span>
             </div>
-            <span className="rounded-btn bg-fill px-2.5 py-1.5 font-mono text-[12px] text-muted">For small businesses</span>
+            <span className="rounded-btn bg-fill px-2.5 py-1.5 font-mono text-[12px] text-muted">For service businesses</span>
           </div>
           <p className="m-0 text-[18px] leading-[1.5] text-muted">
-            Your business&apos;s assistant on WhatsApp. Answers customers any time of day and books appointments into Google Calendar.
+            WhatsApp appointment, calendar and client management. Customers book any time of day, straight into your Google Calendar.
           </p>
           <div aria-hidden="true" className="rounded-token-sm bg-[#ece5dd] p-4">
             <ChatBubbles />
           </div>
           <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[16px]">
-            <Bullet>Answers customers on WhatsApp</Bullet>
-            <Bullet>Books straight into Google Calendar</Bullet>
+            <Bullet>Customers book, move and cancel in the chat</Bullet>
+            <Bullet>Syncs with Google Calendar</Bullet>
             <Bullet>Hebrew and English</Bullet>
           </ul>
           <div className="mt-auto flex flex-wrap items-center gap-3.5">
@@ -137,7 +137,7 @@ export default function HomePage() {
           <div className="flex flex-col gap-3.5">
             <div className="font-mono text-[13px] text-[#7fd08a]">Shipping log</div>
             <h2 className="m-0 text-[clamp(30px,3.4vw,40px)] font-semibold leading-[1.1] tracking-[-0.03em]">We ship every week. Here&apos;s what&apos;s new.</h2>
-            <p className="m-0 text-[17px] leading-[1.5] text-[#9aa0a6]">Nora is growing fast. Follow along as we add skills.</p>
+            <p className="m-0 text-[17px] leading-[1.5] text-[#9aa0a6]">Follow along as we add to both products.</p>
           </div>
           <ul className="m-0 flex list-none flex-col p-0">
             {SHIPPING_LOG.map(([product, item]) => (
