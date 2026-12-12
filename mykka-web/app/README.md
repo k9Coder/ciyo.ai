@@ -1,7 +1,7 @@
 ---
 status: active
 owner: mykka.ai marketing engineering
-verified_at: 2026-06-13
+verified_at: 2026-12-09
 sources:
   - layout.tsx
   - page.tsx
@@ -22,7 +22,9 @@ The `app/` directory owns public pages, route metadata, sitemap generation, robo
 
 | Route | Source | Notes |
 |---|---|---|
-| `/` | `page.tsx` | Homepage sections (hero demo, facts, how it works, four parts, industries, Discord, CTA). Primary CTA comes from `lib/cta.ts`: "Join the pilot" (`/pricing`) when `NEXT_PUBLIC_PILOT_MODE=true`, otherwise onboarding. |
+| `/` | `page.tsx` | mykka.ai company homepage: hero, one card per product (Pretzel, Nora), shipping log, contact. Holds the `Organization` JSON-LD node that product pages reference by `@id`. |
+| `/pretzel` | `pretzel/page.tsx` | Pretzel landing page (the former homepage): hero demo, facts, how it works, four parts, industries, Discord, CTA. Primary CTA comes from `lib/cta.ts`: "Join the pilot" (`/pricing`) when `NEXT_PUBLIC_PILOT_MODE=true`, otherwise onboarding. |
+| `/nora` | `nora/page.tsx`, `../components/hub/WhatsAppMock.tsx` | Nora product page: hero with WhatsApp mock, promo video (`public/videos/nora-promo.mp4`), skills, setup steps, audiences, "What's new" list, CTA. Nora CTAs come from `noraCta()` in `lib/cta.ts`: email until `NORA_LIVE` in `lib/config.ts` is flipped, then `NORA_URL` (`https://nora.mykka.ai`). |
 | `/product` | `product/page.tsx`, `../components/product/ProductMocks.tsx` | Four anchored sections (`#extension`, `#desktop`, `#console`, `#assistant`) with illustrative mock-ups, plus the Q&A cards and their FAQPage JSON-LD. |
 | `/pricing` | `pricing/page.tsx`, `pricing/PricingClient.tsx` | Client-side monthly/annual price toggle and plan claims. |
 | `/solutions` | `solutions/page.tsx` | Links to four supported industry slugs. |
@@ -39,7 +41,7 @@ The `app/` directory owns public pages, route metadata, sitemap generation, robo
 
 ## Shared layout and navigation
 
-`layout.tsx` loads the theme fonts (Familjen Grotesk + Geist Mono for light, Public Sans + JetBrains Mono for dark), applies global metadata defaults, `ThemeScript`, `Header`, and `Footer`. Colors are design tokens in `globals.css` (same set as `pretzel-console`); light is the default and `data-theme="dark"` on `<html>` switches to dark, persisted in `localStorage` key `mykka-theme`. Use token classes (`bg-surface`, `text-muted`, `bg-btn`, `border-line`, …) instead of hard-coded hex. The header exposes Product, Pricing, Solutions, Security, Blog, sign-in, and onboarding links. The footer adds company, legal, documentation, and solution links.
+`layout.tsx` loads the theme fonts (Familjen Grotesk + Geist Mono for light, Public Sans + JetBrains Mono for dark), applies global metadata defaults, `ThemeScript`, `Header`, and `Footer`. Colors are design tokens in `globals.css` (same set as `pretzel-console`); light is the default and `data-theme="dark"` on `<html>` switches to dark, persisted in `localStorage` key `mykka-theme`. Use token classes (`bg-surface`, `text-muted`, `bg-btn`, `border-line`, …) instead of hard-coded hex. The header exposes Pretzel, Nora, Product, Pricing, Solutions, Security, Blog, sign-in, and onboarding links. On `/nora` the header swaps Pretzel's Download/Sign in/CTA for Nora's CTA. The footer adds Pretzel, Nora, company, legal, documentation, and solution links.
 
 `lib/config.ts` is the canonical source for the app/console origin. It reads `NEXT_PUBLIC_APP_URL` and defaults to `https://pretzel-console.mykka.ai` (a value without a scheme gets `https://`).
 

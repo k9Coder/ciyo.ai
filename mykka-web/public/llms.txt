@@ -1,9 +1,11 @@
 # mykka.ai
 
-> mykka.ai builds Pretzel — on-device AI Data Loss Prevention (AI DLP) that prevents employees from sending sensitive organizational data to ChatGPT, Claude, and Gemini. Pretzel runs as a Chrome/Edge browser extension (with Pretzel Desktop for Windows and macOS outside the browser) and checks prompts before submission for PII, credentials, API keys, source code, and custom organizational terms. Security administrators configure, publish, and roll back organization-wide policies through Pretzel Console, including an optional AI Policy Assistant that proposes changes as reviewable diffs. Detection runs locally on the device — full prompt text is never transmitted to mykka.ai servers.
+> mykka.ai builds two AI products: Pretzel and Nora. Nora is a WhatsApp assistant for small businesses that answers customers, books appointments into Google Calendar, and works in Hebrew and English (https://mykka.ai/nora). Pretzel is on-device AI Data Loss Prevention (AI DLP) that prevents employees from sending sensitive organizational data to ChatGPT, Claude, and Gemini. Pretzel runs as a Chrome/Edge browser extension (with Pretzel Desktop for Windows and macOS outside the browser) and checks prompts before submission for PII, credentials, API keys, source code, and custom organizational terms. Security administrators configure, publish, and roll back organization-wide policies through Pretzel Console, including an optional AI Policy Assistant that proposes changes as reviewable diffs. Detection runs locally on the device — full prompt text is never transmitted to mykka.ai servers.
 
-## Product
+## Products
 
+- [Pretzel overview](https://mykka.ai/pretzel): Pretzel's product page.
+- [Nora](https://mykka.ai/nora): WhatsApp assistant for small businesses — appointment booking into Google Calendar, answers from the owner's FAQ, job quotes and lead capture, and a personal-assistant mode for the owner.
 - [Pretzel Browser Extension](https://mykka.ai/product#extension): Browser-native AI DLP extension for Chrome and Edge. Checks prompts on ChatGPT (`chatgpt.com`), Claude (`claude.ai`), and Gemini (`gemini.google.com`) before submission, supporting block-and-redact or warn actions.
 - [Pretzel Desktop](https://mykka.ai/product#desktop): Lightweight desktop app for Windows and macOS that monitors supported AI hosts outside the browser using the same organization policy.
 - [Pretzel Console](https://mykka.ai/product#console): Centralized admin dashboard for policy management, division/team scoping, member management, audit logs, analytics, and immutable policy publish/rollback.
