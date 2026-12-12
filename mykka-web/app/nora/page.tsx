@@ -1,17 +1,17 @@
 import type { Metadata } from 'next'
-import { CalendarDays, FileText, MessageCircle, Play, UserRound, type LucideIcon } from 'lucide-react'
+import { BellRing, CalendarCheck2, CalendarDays, MessageCircle, Play, type LucideIcon } from 'lucide-react'
 import { noraCta } from '@/lib/cta'
 import { buildSocialMetadata } from '@/lib/metadata'
 import { WhatsAppPhone } from '@/components/hub/WhatsAppMock'
 
 const DESCRIPTION =
-  'Nora by mykka.ai is a WhatsApp assistant for small businesses. It answers customers, books appointments straight into Google Calendar and keeps the owner in the loop, in Hebrew or English.'
+  'Nora by mykka.ai is a WhatsApp appointment, calendar and client management system for service businesses. Customers book, move and cancel in chat, and it all syncs with Google Calendar, in Hebrew or English.'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Nora by mykka.ai — WhatsApp assistant for small businesses' },
+  title: { absolute: 'Nora by mykka.ai — WhatsApp appointment system for service businesses' },
   description: DESCRIPTION,
   alternates: { canonical: 'https://mykka.ai/nora' },
-  ...buildSocialMetadata({ title: 'Nora — your business on WhatsApp, by mykka.ai', description: DESCRIPTION, path: '/nora' }),
+  ...buildSocialMetadata({ title: 'Nora — appointments on WhatsApp, by mykka.ai', description: DESCRIPTION, path: '/nora' }),
 }
 
 const jsonLd = {
@@ -27,28 +27,28 @@ const jsonLd = {
   publisher: { '@id': 'https://mykka.ai/#org' },
 }
 
-// Each card is one of Nora's tenant skills (Nora repo: calendar_booking, faq_knowledge,
-// quote_generator, personal_assistant). Keep in step with CONTENT_CLAIMS.md.
+// Appointment, calendar and client management only: Nora declines general AI requests, as Meta's
+// WhatsApp Business rules require. Keep in step with CONTENT_CLAIMS.md.
 const SKILLS: Array<{ Icon: LucideIcon; title: string; body: string }> = [
-  { Icon: CalendarDays, title: 'Books appointments', body: 'Offers only real free slots from your Google Calendar, so nobody gets double-booked.' },
-  { Icon: MessageCircle, title: 'Answers questions', body: 'Prices, hours and policies, from the answers you give it.' },
-  { Icon: FileText, title: 'Sends quotes', body: 'Gives price ranges for jobs and saves new leads for you to call back.' },
-  { Icon: UserRound, title: 'Your personal assistant', body: 'Message Nora yourself to add tasks, notes and events to your day.' },
+  { Icon: CalendarDays, title: 'Books, moves and cancels', body: 'Customers do it in the chat. Nora offers only real free slots from your Google Calendar, so nobody gets double-booked.' },
+  { Icon: MessageCircle, title: 'Answers about your business', body: 'Prices, hours and policies, from the answers you give it.' },
+  { Icon: BellRing, title: 'Reminds and follows up', body: 'A reminder goes out the day before. On the Pro plan, Nora also invites back customers who have not visited in a while, with an easy opt-out.' },
+  { Icon: CalendarCheck2, title: 'Runs your schedule by message', body: 'Check your day, approve bookings with one tap, or cancel a whole day and Nora tells every customer.' },
 ]
 
 const STEPS = [
-  ['Connect WhatsApp Business', 'Your number stays yours.'],
+  ['We set up your WhatsApp number', 'In the pilot, we connect a dedicated number for your business together with you.'],
   ['Connect Google Calendar', 'Set your services, hours and durations.'],
-  ['Nora takes it from there', 'Reply yourself any time and Nora steps back.'],
+  ['Nora takes the bookings', 'When a customer asks for a person, Nora alerts you and steps back.'],
 ] as const
 
-const MADE_FOR = ['Barbershops', 'Beauty clinics', 'Contractors', 'Busy owners']
+const MADE_FOR = ['Barbershops', 'Beauty clinics', 'Coaches', 'Dentists']
 
 // Newest first. Shipped features only — this list grows as Nora does.
 const WHATS_NEW = [
   'Understands voice notes and images',
-  'Steps back when you reply to a customer yourself',
-  'Quotes and lead capture for contractors',
+  'Cancel a whole day and every customer is told',
+  'Approve or reject bookings with one tap',
   'Hebrew and English, in your time zone',
 ]
 
@@ -62,14 +62,14 @@ export default function NoraPage() {
         <div className="flex flex-col gap-[22px]">
           <div className="flex items-center gap-2 font-mono text-[13px] text-brand">
             <span className="size-[7px] rounded-full bg-brand" />
-            WhatsApp assistant for small businesses
+            WhatsApp appointment, calendar and client management
           </div>
           <h1 className="m-0 text-balance text-[clamp(40px,5.4vw,64px)] font-semibold leading-[1.02] tracking-[-0.035em]">
             Your business answers on WhatsApp. Even at 2am.
           </h1>
           <p className="m-0 max-w-[540px] text-pretty text-[19px] leading-[1.5] text-muted">
-            Nora replies to your customers, books appointments straight into Google Calendar and keeps you
-            in the loop. In Hebrew or English.
+            Customers book, move and cancel appointments in the chat, with no app or link to open. It all
+            syncs with your Google Calendar. In Hebrew or English.
           </p>
           <div className="flex flex-wrap gap-2.5">
             <a href={cta.href} className="rounded-btn bg-btn px-[22px] py-[13px] text-[16px] font-medium text-btn-fg transition-opacity hover:opacity-90">
@@ -87,7 +87,7 @@ export default function NoraPage() {
       </section>
 
       <section id="video" className="mx-auto flex max-w-[1200px] scroll-mt-20 flex-col gap-6 px-6 pb-[72px] pt-6">
-        <h2 className="m-0 text-[clamp(30px,3.4vw,40px)] font-semibold tracking-[-0.03em]">See Nora in 30 seconds</h2>
+        <h2 className="m-0 text-[clamp(30px,3.4vw,40px)] font-semibold tracking-[-0.03em]">See Nora in action</h2>
         <video
           className="mx-auto aspect-video w-full max-w-[960px] rounded-token bg-[#18201c] object-contain"
           src="/videos/nora-promo.mp4"
@@ -104,7 +104,7 @@ export default function NoraPage() {
       <section className="mx-auto flex max-w-[1200px] flex-col gap-8 px-6 pb-[72px]">
         <div className="flex flex-col gap-2.5">
           <h2 className="m-0 text-[clamp(30px,3.4vw,40px)] font-semibold tracking-[-0.03em]">What Nora does</h2>
-          <p className="m-0 text-[18px] text-muted">Turn on only the skills your business needs.</p>
+          <p className="m-0 text-[18px] text-muted">Appointments, calendar and clients. Nothing else: Nora is not a general AI chatbot.</p>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {SKILLS.map(({ Icon, title, body }) => (
@@ -119,7 +119,7 @@ export default function NoraPage() {
 
       <section className="bg-brand-soft">
         <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-6 py-16">
-          <h2 className="m-0 text-[clamp(30px,3.4vw,40px)] font-semibold tracking-[-0.03em]">Live in three steps</h2>
+          <h2 className="m-0 text-[clamp(30px,3.4vw,40px)] font-semibold tracking-[-0.03em]">How the pilot works</h2>
           <ol className="m-0 grid list-none gap-8 p-0 md:grid-cols-3">
             {STEPS.map(([title, body], i) => (
               <li key={title} className="flex flex-col gap-2">
@@ -129,6 +129,9 @@ export default function NoraPage() {
               </li>
             ))}
           </ol>
+          <p className="m-0 max-w-[720px] text-[15px] leading-[1.5] text-muted">
+            Already use WhatsApp Business? Connecting your existing number is not available yet. It depends on Meta&apos;s approval.
+          </p>
         </div>
       </section>
 
@@ -145,7 +148,7 @@ export default function NoraPage() {
         <div className="mx-auto grid max-w-[1200px] items-start gap-10 px-6 py-16 md:grid-cols-2">
           <div className="flex flex-col gap-3.5">
             <div className="font-mono text-[13px] text-[#7fd08a]">What&apos;s new</div>
-            <h2 className="m-0 text-[clamp(30px,3.4vw,40px)] font-semibold leading-[1.1] tracking-[-0.03em]">Nora learns new skills every week.</h2>
+            <h2 className="m-0 text-[clamp(30px,3.4vw,40px)] font-semibold leading-[1.1] tracking-[-0.03em]">What we added lately.</h2>
           </div>
           <ul className="m-0 flex list-none flex-col p-0">
             {WHATS_NEW.map((item) => (
