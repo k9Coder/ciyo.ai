@@ -81,8 +81,11 @@ jobs:
         with:
           node-version: '20'
 
+      # Pinned: vercel@latest (65+) breaks `vercel build` on next/font/google
+      # ("Can't resolve @vercel/turbopack-next/internal/font/google/font").
+      # 64.0.2 was current at the last green deploy (2026-10-14).
       - name: Install Vercel CLI
-        run: npm i -g vercel@latest
+        run: npm i -g vercel@64.0.2
 
       # Run from the repo ROOT (not mykka-web) — the Vercel project has its Root
       # Directory set to "mykka-web", so vercel resolves the app from there;
