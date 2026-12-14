@@ -51,9 +51,13 @@ Since 2026-12-14 the site does not offer Pretzel. `NEXT_PUBLIC_SHOW_PRETZEL=true
 - `/privacy` and `/terms` are unchanged.
 - The header, footer, home page, default metadata, share image and `/llms.txt` (served from `public/llms-nora.txt`) mention only Nora.
 
+## Fonts
+
+Fonts are served from `public/fonts`, so builds do not call Google Fonts. `fonts.css` declares them and `../lib/fonts.ts` lists the ones to preload. File names contain a hash of their content because they are cached for a year: when a font changes, rename the file and update both places (`lib/fonts.test.ts` checks this). Keep `public/fonts/LICENSES.txt` in step with the fonts.
+
 ## Shared layout and navigation
 
-`layout.tsx` loads the theme fonts (Familjen Grotesk + Geist Mono for light, Public Sans + JetBrains Mono for dark), applies global metadata defaults, `ThemeScript`, `Header`, and `Footer`. Colors are design tokens in `globals.css` (same set as `pretzel-console`); light is the default and `data-theme="dark"` on `<html>` switches to dark, persisted in `localStorage` key `mykka-theme`. Use token classes (`bg-surface`, `text-muted`, `bg-btn`, `border-line`, …) instead of hard-coded hex. The header exposes Pretzel, Nora, Product, Pricing, Solutions, Security, Blog, sign-in, and onboarding links. On `/nora` the header swaps Pretzel's Download/Sign in/CTA for Nora's CTA. The footer adds Pretzel, Nora, company, legal, documentation, and solution links.
+`layout.tsx` loads the theme fonts (Familjen Grotesk + Geist Mono for light, Public Sans + JetBrains Mono for dark; IBM Plex Sans Hebrew on Hebrew pages) from `fonts.css`, applies global metadata defaults, `ThemeScript`, `Header`, and `Footer`. Colors are design tokens in `globals.css` (same set as `pretzel-console`); light is the default and `data-theme="dark"` on `<html>` switches to dark, persisted in `localStorage` key `mykka-theme`. Use token classes (`bg-surface`, `text-muted`, `bg-btn`, `border-line`, …) instead of hard-coded hex. The header exposes Pretzel, Nora, Product, Pricing, Solutions, Security, Blog, sign-in, and onboarding links. On `/nora` the header swaps Pretzel's Download/Sign in/CTA for Nora's CTA. The footer adds Pretzel, Nora, company, legal, documentation, and solution links.
 
 `lib/config.ts` is the canonical source for the app/console origin. It reads `NEXT_PUBLIC_APP_URL` and defaults to `https://pretzel-console.mykka.ai` (a value without a scheme gets `https://`).
 
