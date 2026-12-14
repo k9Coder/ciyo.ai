@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
-import { Familjen_Grotesk, Geist_Mono, JetBrains_Mono, Public_Sans } from 'next/font/google'
+import { Familjen_Grotesk, Geist_Mono, IBM_Plex_Sans_Hebrew, JetBrains_Mono, Public_Sans } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { LocaleRoot } from '@/components/layout/LocaleRoot'
+import { LocaleScript } from '@/components/layout/LocaleScript'
 import { ThemeScript } from '@/components/layout/ThemeScript'
 import { LogRocketInit } from '@/components/LogRocketInit'
 import { GoogleAnalytics } from '@/components/GoogleAnalytics'
@@ -15,6 +17,8 @@ const familjen = Familjen_Grotesk({ subsets: ['latin'], weight: ['400', '500', '
 const geistMono = Geist_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-geist-mono' })
 const publicSans = Public_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-public' })
 const jetbrains = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-jetbrains' })
+// Hebrew pages only. Not preloaded, so English pages never download it.
+const plexHebrew = IBM_Plex_Sans_Hebrew({ subsets: ['hebrew', 'latin'], weight: ['400', '500', '600', '700'], variable: '--font-plex-hebrew', preload: false })
 
 export const metadata: Metadata = {
   title: { default: 'Pretzel by mykka.ai — AI Prompt Data Loss Prevention', template: '%s | Pretzel' },
@@ -39,21 +43,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${familjen.variable} ${geistMono.variable} ${publicSans.variable} ${jetbrains.variable}`}
+      className={`${familjen.variable} ${geistMono.variable} ${publicSans.variable} ${jetbrains.variable} ${plexHebrew.variable}`}
       suppressHydrationWarning
     >
       <head>
         <ThemeScript />
+        <LocaleScript />
       </head>
       <body>
         <LogRocketInit />
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <LocaleRoot>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+          <CookieConsent />
+        </LocaleRoot>
         <Analytics />
         <GoogleAnalytics />
         <MetaPixel />
-        <CookieConsent />
       </body>
     </html>
   )

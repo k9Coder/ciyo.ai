@@ -1,12 +1,17 @@
 ---
 status: active
 owner: mykka.ai marketing and legal
-verified_at: 2026-12-12
+verified_at: 2026-12-14
 sources:
   - app/page.tsx
   - app/pretzel/page.tsx
   - app/nora/page.tsx
   - components/hub/WhatsAppMock.tsx
+  - app/he/page.tsx
+  - components/pages/HomePage.tsx
+  - components/pages/NoraPage.tsx
+  - components/sections/PretzelWalkthrough.tsx
+  - components/sections/WarningCard.tsx
   - app/product/page.tsx
   - app/pricing/PricingClient.tsx
   - app/security/page.tsx
@@ -170,3 +175,15 @@ Before publishing a claim change:
 3. Check the claim against current pricing, product entitlements, infrastructure, vendor inventory, and contracts.
 4. Remove or qualify universal and time-sensitive language when evidence is incomplete.
 5. Run `pnpm lint` and `pnpm build`, then manually inspect every affected route.
+
+## 2026-12-14: Hebrew pages
+
+The home, Nora and Pretzel page bodies moved to `components/pages/` and are now in English and Hebrew. The Hebrew text translates the English claims above and adds none; every claim listed for `app/page.tsx`, `app/nora/page.tsx`, `app/pretzel/page.tsx` and their sections applies to both languages.
+
+| Claim | Location | Evidence / limits |
+|---|---|---|
+| Hebrew Nora promo video | `public/videos/nora-promo-he.mp4` | Same script and timing as the English video, so the same evidence and limits apply. |
+| Warning picture: "Sensitive content detected", the two buttons, "Credit Card Number" and "AWS Access Key ID" as critical | `WarningCard.tsx` | Wording from `pretzel/src/content/overlay/WarningModal.tsx`. The Hebrew example prompt was run through `packages/detect` with the default policy on 2026-12-14: both values are found, critical, and blocked. The card is the standard test number and the key is the example from AWS's documentation. |
+| "IT sees the rule and the site, not the text" | `PretzelWalkthrough.tsx` | Same limits as "The admin sees the rule, site and time": a matched excerpt can reach the console for rules with `rich` reporting. |
+| The extension's warning is shown in English on Hebrew pages | `HeroDemo.tsx`, `PretzelWalkthrough.tsx` | `time-sensitive`: the extension has no Hebrew interface. Update when it does. |
+| No claim of Israeli ID detection | Hebrew demo prompts | There is no such rule in `packages/detect`. Do not use an Israeli ID as an example until there is. |

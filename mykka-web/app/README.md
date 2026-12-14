@@ -1,7 +1,7 @@
 ---
 status: active
 owner: mykka.ai marketing engineering
-verified_at: 2026-12-09
+verified_at: 2026-12-14
 sources:
   - layout.tsx
   - page.tsx
@@ -9,6 +9,8 @@ sources:
   - robots.ts
   - "blog/[slug]/page.tsx"
   - "solutions/[industry]/page.tsx"
+  - he/page.tsx
+  - ../lib/i18n.ts
   - ../lib/posts.ts
   - ../components/layout/Header.tsx
   - ../components/layout/Footer.tsx
@@ -23,8 +25,9 @@ The `app/` directory owns public pages, route metadata, sitemap generation, robo
 | Route | Source | Notes |
 |---|---|---|
 | `/` | `page.tsx` | mykka.ai company homepage: hero, one card per product (Pretzel, Nora), shipping log, contact. Holds the `Organization` JSON-LD node that product pages reference by `@id`. |
-| `/pretzel` | `pretzel/page.tsx` | Pretzel landing page (the former homepage): hero demo, facts, how it works, four parts, industries, Discord, CTA. Primary CTA comes from `lib/cta.ts`: "Join the pilot" (`/pricing`) when `NEXT_PUBLIC_PILOT_MODE=true`, otherwise onboarding. |
-| `/nora` | `nora/page.tsx`, `../components/hub/WhatsAppMock.tsx` | Nora product page: hero with WhatsApp mock, promo video (`public/videos/nora-promo.mp4`), skills, setup steps, audiences, "What's new" list, CTA. Nora CTAs come from `noraCta()` in `lib/cta.ts`: email until `NORA_LIVE` in `lib/config.ts` is flipped, then `NORA_URL` (`https://nora.mykka.ai`). |
+| `/pretzel` | `pretzel/page.tsx` | Pretzel landing page (the former homepage): hero demo, facts, four-step walkthrough (`PretzelWalkthrough.tsx`, `#video`), how it works, four parts, industries, Discord, CTA. Primary CTA comes from `lib/cta.ts`: "Join the pilot" (`/pricing`) when `NEXT_PUBLIC_PILOT_MODE=true`, otherwise onboarding. |
+| `/nora` | `nora/page.tsx`, `../components/hub/WhatsAppMock.tsx` | Nora product page: hero with WhatsApp mock, promo video with a moment list (`public/videos/nora-promo.mp4`, Hebrew: `nora-promo-he.mp4`), skills, setup steps, audiences, "What's new" list, CTA. Nora CTAs come from `noraCta()` in `lib/cta.ts`: email until `NORA_LIVE` in `lib/config.ts` is flipped, then `NORA_URL` (`https://nora.mykka.ai`). |
+| `/he`, `/he/nora`, `/he/pretzel` | `he/page.tsx`, `he/nora/page.tsx`, `he/pretzel/page.tsx` | Hebrew, right to left. Same page bodies as the English routes. Unknown `/he/*` addresses get the Hebrew 404 (`he/[...missing]`, `he/not-found.tsx`). |
 | `/product` | `product/page.tsx`, `../components/product/ProductMocks.tsx` | Four anchored sections (`#extension`, `#desktop`, `#console`, `#assistant`) with illustrative mock-ups, plus the Q&A cards and their FAQPage JSON-LD. |
 | `/pricing` | `pricing/page.tsx`, `pricing/PricingClient.tsx` | Client-side monthly/annual price toggle and plan claims. |
 | `/solutions` | `solutions/page.tsx` | Links to four supported industry slugs. |
@@ -44,6 +47,16 @@ The `app/` directory owns public pages, route metadata, sitemap generation, robo
 `layout.tsx` loads the theme fonts (Familjen Grotesk + Geist Mono for light, Public Sans + JetBrains Mono for dark), applies global metadata defaults, `ThemeScript`, `Header`, and `Footer`. Colors are design tokens in `globals.css` (same set as `pretzel-console`); light is the default and `data-theme="dark"` on `<html>` switches to dark, persisted in `localStorage` key `mykka-theme`. Use token classes (`bg-surface`, `text-muted`, `bg-btn`, `border-line`, …) instead of hard-coded hex. The header exposes Pretzel, Nora, Product, Pricing, Solutions, Security, Blog, sign-in, and onboarding links. On `/nora` the header swaps Pretzel's Download/Sign in/CTA for Nora's CTA. The footer adds Pretzel, Nora, company, legal, documentation, and solution links.
 
 `lib/config.ts` is the canonical source for the app/console origin. It reads `NEXT_PUBLIC_APP_URL` and defaults to `https://pretzel-console.mykka.ai` (a value without a scheme gets `https://`).
+
+## Languages
+
+English lives at the root and Hebrew under `/he`; the address decides the language, with no cookie or redirect. `lib/i18n.ts` holds the list of pages that exist in Hebrew (`HEBREW_PATHS`) and the helpers built on it.
+
+- Page bodies are in `components/pages/` and take a `locale`. Both languages sit side by side in the component: `t('English', 'עברית')`. Change them together.
+- The header switch leads to the same page in the other language, or to that language's home page when there is no translation. On Hebrew pages, links to English-only pages carry a small "EN" mark.
+- To translate another page: move its body to `components/pages/`, add the route under `app/he/`, and add its path to `HEBREW_PATHS`. The switch, links, `hreflang` and sitemap follow. A test checks that every listed path has a route.
+- Use direction-aware classes (`ms-`, `ps-`, `start-`, `text-start`), never `ml-`, `pl-`, `left-` or `text-left`, in anything shown in Hebrew.
+- Pretzel's extension has an English interface, so its warning stays English on the Hebrew pages. Translate it here only after the extension itself is translated.
 
 ## Dynamic content
 

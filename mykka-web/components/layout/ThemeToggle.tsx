@@ -1,4 +1,6 @@
 'use client'
+import { translator } from '@/lib/i18n'
+import { useLocale } from './LocaleRoot'
 import { THEME_STORAGE_KEY } from './ThemeScript'
 
 // The active pill is styled from data-theme on <html> (set before paint by ThemeScript),
@@ -11,15 +13,16 @@ function toggleTheme() {
 }
 
 export function ThemeToggle() {
+  const t = translator(useLocale())
   return (
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label="Switch theme"
+      aria-label={t('Switch theme', 'החלפת ערכת צבעים')}
       className="flex cursor-pointer rounded-btn border-0 bg-fill p-[3px] text-[13px] text-ink"
     >
-      <span className="pointer-events-none rounded-btn bg-surface px-[11px] py-[5px] [[data-theme=dark]_&]:bg-transparent">Light</span>
-      <span className="pointer-events-none rounded-btn bg-transparent px-[11px] py-[5px] [[data-theme=dark]_&]:bg-surface">Dark</span>
+      <span className="pointer-events-none rounded-btn bg-surface px-[11px] py-[5px] [[data-theme=dark]_&]:bg-transparent">{t('Light', 'בהיר')}</span>
+      <span className="pointer-events-none rounded-btn bg-transparent px-[11px] py-[5px] [[data-theme=dark]_&]:bg-surface">{t('Dark', 'כהה')}</span>
     </button>
   )
 }

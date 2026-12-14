@@ -1,7 +1,32 @@
 import { describe, it, expect } from 'vitest'
-import { DEMO_SCENARIOS, fullText, sentParts, redactedCount, sentNote } from './hero-demo'
+import { DEMO_SCENARIOS, DEMO_SCENARIOS_HE, demoScenarios, fullText, sentParts, redactedCount, sentNote } from './hero-demo'
 
 const byKey = (k: string) => DEMO_SCENARIOS.find((s) => s.key === k)!
+
+describe('Hebrew demo scenarios', () => {
+  it('are the same scenarios with the prompt in Hebrew and the warning in English', () => {
+    expect(demoScenarios('he').map((s) => [s.key, s.kind, s.title, s.primary])).toEqual(
+      demoScenarios('en').map((s) => [s.key, s.kind, s.title, s.primary]),
+    )
+    for (const s of DEMO_SCENARIOS_HE) {
+      expect(fullText(s)).toMatch(/[א-ת]/)
+      expect(s.reply).toMatch(/[א-ת]/)
+    }
+  })
+
+  it('can be redacted when blocked, and never show a real-looking credential', () => {
+    for (const s of DEMO_SCENARIOS_HE) {
+      const hits = s.parts.filter((p) => p.hit)
+      expect(hits.length).toBeGreaterThan(0)
+      expect(hits.every((p) => Boolean(p.redact) === (s.kind === 'block'))).toBe(true)
+      expect(fullText(s)).not.toMatch(/AKIA[0-9A-Z]{16}/)
+    }
+  })
+
+  it('words the sent note in Hebrew', () => {
+    expect(sentNote(DEMO_SCENARIOS_HE[0]!, 'he')).toBe('נשלח בלי 2 פרטים רגישים')
+  })
+})
 
 describe('hero demo scenarios', () => {
   it('has a block, a warn and a credentials scenario', () => {
