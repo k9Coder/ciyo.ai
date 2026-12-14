@@ -3,7 +3,7 @@ import { NORA_BUSINESS_SLUGS, noraBusinesses, noraFaq } from './nora-business'
 import { noraBusinessJsonLd, noraJsonLd } from './nora-jsonld'
 import { noraPlans } from './nora-pricing'
 
-const prices = noraPlans('en').map((p) => p.price)
+const prices = noraPlans('en').flatMap((p) => [p.price, p.pilotPrice])
 
 describe('Nora business pages', () => {
   for (const locale of ['en', 'he'] as const) {

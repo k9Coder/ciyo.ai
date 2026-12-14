@@ -5,7 +5,7 @@
 ## Nora
 
 - [Nora](https://mykka.ai/nora): For barbershops, beauty clinics, coaches, dentists and studios. Booking into Google Calendar, reminders, answers from the owner's FAQ, and schedule changes by message for the owner. Not a general-purpose AI assistant. Each business gets a dedicated WhatsApp number set up with mykka.ai; connecting an existing number is not available yet and depends on Meta's approval.
-- [Pricing](https://mykka.ai/pricing): Per business per month, before VAT, with no setup fee. Basic ₪199, Pro ₪349, Barbershops ₪399, Studios ₪399. Each package has a monthly limit on AI use.
+- [Pricing](https://mykka.ai/pricing): Per business per month, before VAT, with no setup fee and a 14-day free trial. Starter ₪149 (₪99 launch pilot), Growth ₪229 (₪149 launch pilot), Clinic & Team ₪349 (₪229 launch pilot, up to 3 staff calendars and group classes). Launch pilot pricing is locked for 6 months for the first 10 businesses. Each package includes a monthly fair-use allowance for AI and messages.
 - [Nora for barbershops](https://mykka.ai/nora/barbershops): Booking by service length, a calendar for each barber, waitlist, reminders.
 - [Nora for beauty clinics](https://mykka.ai/nora/beauty-clinics): Bookings, answers about prices and policies, cancellation rules. Not a medical records system.
 - [Nora for Pilates, yoga and fitness studios](https://mykka.ai/nora/studios): Class sign-up with a limit on places, waitlist, fixed weekly places, reminders. No memberships or payments.

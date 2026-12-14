@@ -2,65 +2,109 @@ import { translator, type Locale } from './i18n'
 import type { PricingFaqItem } from './pricing-faq'
 
 /**
- * Nora's packages. Prices and contents follow PLAN_DEFAULT_PRICE_NIS and PLAN_FEATURES in the Nora repo
- * (src/domain/types.ts). Monthly, in shekels, before VAT, no setup fee. Change them together.
+ * Toggle for the launch pilot banner and strikethrough prices.
+ * Flip to false once the first 10 founding pilot businesses are filled.
+ */
+export const NORA_PILOT_ACTIVE = true
+
+/**
+ * Nora's packages. Monthly, in shekels, before VAT, no setup fee.
+ * Keep in step with PLAN_DEFAULT_PRICE_NIS and PLAN_FEATURES in the Nora repo (src/domain/types.ts).
  */
 export interface NoraPlan {
-  id: 'basic' | 'pro' | 'barbers' | 'studios'
+  id: 'starter' | 'growth' | 'team'
   name: string
+  /** Standard monthly price (ILS, before VAT). */
   price: number
+  /** Launch pilot monthly price locked for 6 months (ILS, before VAT). */
+  pilotPrice: number
+  recommended?: boolean
   forWhom: string
   /** Shown above the list when the package builds on another one. */
   includes?: string
   features: readonly string[]
 }
 
+export interface NoraPilotOffer {
+  badge: string
+  headline: string
+  body: string
+}
+
+export function noraPilotOffer(locale: Locale): NoraPilotOffer {
+  const t = translator(locale)
+  return {
+    badge: t('Launch pilot · first 10 businesses', 'פיילוט השקה · 10 עסקים ראשונים'),
+    headline: t(
+      '14-day free trial + founder pricing locked for 6 months',
+      'שבועיים ניסיון חינם + מחיר מייסדים נעול ל-6 חודשים',
+    ),
+    body: t(
+      'No setup fee and no commitment. Launch rates apply to the first 10 businesses only.',
+      'בלי דמי הקמה ובלי התחייבות. מחירי ההשקה זמינים ל-10 העסקים הראשונים בלבד.',
+    ),
+  }
+}
+
+/** Active displayed price for structured data and summaries. */
+export function activePlanPrice(plan: Pick<NoraPlan, 'price' | 'pilotPrice'>): number {
+  return NORA_PILOT_ACTIVE ? plan.pilotPrice : plan.price
+}
+
 export function noraPlans(locale: Locale): NoraPlan[] {
   const t = translator(locale)
-  const voice = t('Understands voice notes', 'מבינה הודעות קוליות')
-  const report = t('Monthly report', 'דוח חודשי')
-  const review = t('Asks for a Google review, once per customer', 'מבקשת ביקורת בגוגל, פעם אחת לכל לקוח')
-  const staff = t('Several staff members, a calendar for each', 'כמה אנשי צוות, יומן לכל אחד')
   return [
     {
-      id: 'basic', name: t('Basic', 'בסיס'), price: 199,
-      forWhom: t('Bookings on WhatsApp, without the phone calls.', 'תורים בוואטסאפ, בלי טלפונים.'),
+      id: 'starter',
+      name: t('Starter', 'בסיס חכם'),
+      price: 149,
+      pilotPrice: 99,
+      forWhom: t(
+        'Bookings, voice notes and reminders on WhatsApp, without the phone calls.',
+        'תורים, הודעות קוליות ותזכורות בוואטסאפ, בלי טלפונים.',
+      ),
       features: [
         t('Books, moves and cancels at any hour, into Google Calendar', 'קובעת, מזיזה ומבטלת בכל שעה, ישר ליומן Google'),
-        t('Reminder the day before', 'תזכורת יום לפני'),
+        t('Understands voice notes and images', 'מבינה הודעות קוליות ותמונות'),
+        t('Day-before reminder with confirm or cancel buttons', 'תזכורת יום לפני עם כפתור אישור או ביטול'),
         t('Answers questions about prices, hours and policies', 'עונה על שאלות על מחירים, שעות ומדיניות'),
         t('Approve bookings with one tap', 'אישור תורים בלחיצה אחת'),
-        t('Morning summary, and your schedule by message', 'סיכום בוקר וניהול היומן בהודעה'),
+        t('Morning summary, dashboard and schedule by message', 'סיכום בוקר, דשבורד וניהול היומן בהודעה'),
       ],
     },
     {
-      id: 'pro', name: 'Pro', price: 349,
-      forWhom: t('Fills cancelled slots and brings customers back.', 'ממלאת תורים שהתבטלו ומחזירה לקוחות.'),
-      includes: t('Everything in Basic, plus:', 'כל מה שבבסיס, ועוד:'),
+      id: 'growth',
+      name: t('Growth', 'צמיחה'),
+      price: 229,
+      pilotPrice: 149,
+      recommended: true,
+      forWhom: t(
+        'Fills cancelled slots and brings customers back.',
+        'ממלאת תורים שהתבטלו ומחזירה לקוחות.',
+      ),
+      includes: t('Everything in Starter, plus:', 'כל מה שבבסיס חכם, ועוד:'),
       features: [
-        t('Customers confirm or cancel from the reminder', 'הלקוח מאשר או מבטל ישר מהתזכורת'),
         t('Waitlist: a freed slot is offered automatically', 'רשימת המתנה: תור שהתפנה מוצע אוטומטית'),
         t('Invites back customers who have not visited in a while', 'מזמינה חזרה לקוחות שלא ביקרו זמן מה'),
-        voice, report, review,
-      ],
-    },
-    {
-      id: 'barbers', name: t('Barbershops', 'מספרות'), price: 399,
-      forWhom: t('For a shop with more than one chair.', 'למספרה עם יותר מכיסא אחד.'),
-      includes: t('Everything in Pro, plus:', 'כל מה שב-Pro, ועוד:'),
-      features: [
-        staff,
+        t('Asks for a Google review, once per customer', 'מבקשת ביקורת בגוגל, פעם אחת לכל לקוח'),
         t('Deposit request with your own payment link (Bit, PayBox or Grow)', 'בקשת מקדמה עם קישור התשלום שלכם (ביט, פייבוקס או Grow)'),
+        t('Monthly ROI report', 'דוח ביצועים חודשי'),
       ],
     },
     {
-      id: 'studios', name: t('Studios', 'סטודיו'), price: 399,
-      forWhom: t('For group classes: Pilates, yoga, fitness.', 'לשיעורים קבוצתיים: פילאטיס, יוגה, כושר.'),
-      includes: t('Everything in Basic, plus:', 'כל מה שבבסיס, ועוד:'),
+      id: 'team',
+      name: t('Clinic & Team', 'צוות וקליניקה'),
+      price: 349,
+      pilotPrice: 229,
+      forWhom: t(
+        'For multi-staff clinics, barbershops and group class studios.',
+        'לקליניקות, מספרות צוות וסטודיו לשיעורים קבוצתיים.',
+      ),
+      includes: t('Everything in Growth, plus:', 'כל מה שבצמיחה, ועוד:'),
       features: [
-        t('Class sign-up by message, with a limit on places', 'הרשמה לשיעורים בהודעה, עם הגבלת מקומות'),
-        t('Class reminders and a waitlist for full classes', 'תזכורות לשיעור ורשימת המתנה לשיעור מלא'),
-        staff, voice, report, review,
+        t('Up to 3 staff calendars (+₪49 per extra staff member)', 'עד 3 יומני צוות (+₪49 לכל איש צוות נוסף)'),
+        t('Group classes: sign-up with place limits, waitlist and fixed weekly places', 'שיעורים קבוצתיים: הרשמה עם הגבלת מקומות, רשימת המתנה ומקומות קבועים'),
+        t('Priority WhatsApp support and guided FAQ setup', 'תמיכה אישית בוואטסאפ ואפיון מלא של השאלות הנפוצות'),
       ],
     },
   ]
@@ -70,8 +114,15 @@ export function noraPricingFaq(locale: Locale): PricingFaqItem[] {
   const t = translator(locale)
   return [
     {
+      question: t('How does the launch pilot work?', 'איך עובד פיילוט ההשקה?'),
+      answer: t(
+        'The first 10 businesses get a 14-day free trial with full setup, then lock in the launch rate (₪99, ₪149 or ₪229 a month) for 6 months with no commitment. After 6 months, standard rates apply (₪149, ₪229 or ₪349).',
+        '10 העסקים הראשונים מקבלים שבועיים ניסיון חינם כולל הקמה מלאה, ולאחר מכן מחיר השקה נעול ל-6 חודשים (₪99, ₪149 או ₪229 לחודש) בלי התחייבות. אחרי 6 חודשים עוברים למחיר הרגיל (₪149, ₪229 או ₪349).',
+      ),
+    },
+    {
       question: t('Is there a setup fee?', 'יש דמי הקמה?'),
-      answer: t('No. You pay only the monthly price.', 'לא. משלמים רק את המחיר החודשי.'),
+      answer: t('No. Setup is included and you pay only the monthly price.', 'לא. ההקמה כלולה ומשלמים רק את המחיר החודשי.'),
     },
     {
       question: t('Do the prices include VAT?', 'המחירים כוללים מע״מ?'),
@@ -80,19 +131,19 @@ export function noraPricingFaq(locale: Locale): PricingFaqItem[] {
     {
       question: t('Is there a usage limit?', 'יש הגבלת שימוש?'),
       answer: t(
-        'Each package has a monthly limit on AI use. If your business reaches it, Nora tells you, and until the next month or a higher limit your customers get a short fixed reply instead of a conversation.',
-        'לכל חבילה יש תקרה חודשית לשימוש ב-AI. אם העסק מגיע אליה, נורה מעדכנת אתכם, ועד החודש הבא או עד שמגדילים את התקרה הלקוחות מקבלים תשובה קצרה וקבועה במקום שיחה.',
+        'Each package includes a monthly fair-use allowance for AI and messages. If your business approaches it, Nora alerts you so we can raise the limit or switch packages without surprises.',
+        'לכל חבילה יש תקרת שימוש הוגן חודשית ל-AI ולהודעות. אם העסק מתקרב אליה, נורה מעדכנת אתכם מראש כדי שנגדיל תקרה או נעבור חבילה בלי הפתעות.',
       ),
     },
     {
-      question: t('Can I change packages?', 'אפשר להחליף חבילה?'),
-      answer: t('Yes. Write to us and we will switch it for you.', 'כן. כתבו לנו ונחליף לכם.'),
+      question: t('Can I change packages or cancel?', 'אפשר להחליף חבילה או לבטל?'),
+      answer: t('Yes. Write to us at any time to switch packages or cancel before the next month.', 'כן. כתבו לנו בכל שלב כדי להחליף חבילה או לבטל לפני החודש הבא.'),
     },
     {
       question: t('Can I use my existing WhatsApp Business number?', 'אפשר להשתמש במספר WhatsApp Business הקיים?'),
       answer: t(
-        "Not yet. We connect a dedicated number for your business. Using an existing number depends on Meta's approval.",
-        'עדיין לא. אנחנו מחברים מספר ייעודי לעסק. שימוש במספר קיים תלוי באישור של Meta.',
+        "Connecting a dedicated business number is included in setup. Connecting an existing WhatsApp Business number depends on Meta's approval and availability for your account.",
+        'חיבור מספר עסקי ייעודי כלול בהקמה. חיבור מספר WhatsApp Business קיים תלוי באישור וזמינות של Meta לחשבון שלכם.',
       ),
     },
   ]

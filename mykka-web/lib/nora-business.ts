@@ -43,13 +43,13 @@ export function noraBusinesses(locale: Locale): Record<NoraBusinessSlug, NoraBus
       name: t('Barbershops', 'מספרות'),
       metaTitle: t('Barbershop booking system on WhatsApp | Nora by mykka.ai', 'מערכת לניהול תורים למספרה בוואטסאפ | נורה'),
       metaDescription: t(
-        'Nora books haircuts on WhatsApp and puts them in Google Calendar. Reminders, a waitlist and a calendar for each barber. From ₪199 a month plus VAT.',
-        'נורה קובעת תורים למספרה בוואטסאפ ומכניסה אותם ליומן Google. תזכורות, רשימת המתנה ויומן לכל ספר. מ-₪199 לחודש בתוספת מע״מ.',
+        'Nora books haircuts on WhatsApp and puts them in Google Calendar. Reminders, waitlist and staff calendars. From ₪99/mo pilot (₪149 standard) + VAT.',
+        'נורה קובעת תורים למספרה בוואטסאפ ומכניסה אותם ליומן Google. תזכורות, רשימת המתנה ויומן לכל ספר. מ-₪99 בפיילוט (₪149 רגיל) + מע״מ.',
       ),
       headline: t('Barbershop bookings on WhatsApp, while you cut.', 'תורים למספרה בוואטסאפ, בזמן שאתם מספרים.'),
       answer: t(
-        'Nora is a booking system for barbershops that works inside WhatsApp. Customers write as they would to you, Nora offers the times that are free in your Google Calendar, and books. It costs from ₪199 a month plus VAT, with no setup fee.',
-        'נורה היא מערכת לניהול תורים למספרות שעובדת בתוך וואטסאפ. הלקוח כותב כמו שהיה כותב לכם, נורה מציעה שעות שפנויות ביומן Google שלכם וקובעת. המחיר מתחיל ב-₪199 לחודש בתוספת מע״מ, בלי דמי הקמה.',
+        'Nora is a booking system for barbershops that works inside WhatsApp. Customers write as they would to you, Nora offers the times that are free in your Google Calendar, and books. From ₪99 a month during launch pilot (₪149 standard) plus VAT, with a 14-day free trial and no setup fee.',
+        'נורה היא מערכת לניהול תורים למספרות שעובדת בתוך וואטסאפ. הלקוח כותב כמו שהיה כותב לכם, נורה מציעה שעות שפנויות ביומן Google שלכם וקובעת. החל מ-₪99 לחודש בפיילוט ההשקה (₪149 מחיר רגיל) בתוספת מע״מ, כולל 14 יום חינם ובלי דמי הקמה.',
       ),
       example: {
         business: t('Shalom Barbershop', 'מספרת שלום'),
@@ -64,27 +64,27 @@ export function noraBusinesses(locale: Locale): Record<NoraBusinessSlug, NoraBus
         },
         {
           title: t('Keeps a calendar for each barber', 'יומן נפרד לכל ספר'),
-          body: t("Customers say who they want, and Nora checks that barber's calendar. In the Barbershops package.", 'הלקוח אומר אצל מי הוא רוצה, ונורה בודקת את היומן של אותו ספר. בחבילת מספרות.'),
+          body: t("Customers say who they want, and Nora checks that barber's calendar. In the Clinic & Team package.", 'הלקוח אומר אצל מי הוא רוצה, ונורה בודקת את היומן של אותו ספר. בחבילת צוות וקליניקה.'),
         },
         {
           title: t('Fills cancelled times', 'ממלאת תורים שהתבטלו'),
-          body: t('When someone cancels, the time is offered to customers on the waitlist. In the Pro and Barbershops packages.', 'כשמישהו מבטל, התור מוצע ללקוחות שברשימת ההמתנה. בחבילות Pro ומספרות.'),
+          body: t('When someone cancels, the time is offered to customers on the waitlist. In the Growth and Clinic & Team packages.', 'כשמישהו מבטל, התור מוצע ללקוחות שברשימת ההמתנה. בחבילות צמיחה וצוות וקליניקה.'),
         },
         {
           title: t('Reminds and brings back', 'מזכירה ומחזירה לקוחות'),
-          body: t('A reminder goes out the day before. In the Pro and Barbershops packages, Nora also writes to customers who have not been in for a while.', 'תזכורת יוצאת יום לפני. בחבילות Pro ומספרות נורה גם כותבת ללקוחות שלא הגיעו זמן מה.'),
+          body: t('A reminder with confirm or cancel buttons goes out the day before. In Growth and Clinic & Team, Nora also writes to customers who have not been in for a while.', 'תזכורת עם כפתורי אישור או ביטול יוצאת יום לפני. בחבילות צמיחה וצוות וקליניקה נורה גם כותבת ללקוחות שלא הגיעו זמן מה.'),
         },
       ],
       plans: [
-        { id: 'basic', why: t('One barber who wants bookings off the phone.', 'לספר אחד שרוצה להוריד את התורים מהטלפון.') },
-        { id: 'pro', why: t('One barber who also wants a waitlist and returning customers.', 'לספר אחד שרוצה גם רשימת המתנה והחזרת לקוחות.') },
-        { id: 'barbers', why: t('Several barbers, each with a calendar, and deposit requests.', 'לכמה ספרים, יומן לכל אחד, ובקשת מקדמה.') },
+        { id: 'starter', why: t('One barber who wants bookings, voice notes and reminders off the phone.', 'לספר אחד שרוצה תורים, הודעות קוליות ותזכורות בלי טלפונים.') },
+        { id: 'growth', why: t('One barber who also wants a waitlist, returning customers and deposit links.', 'לספר אחד שרוצה גם רשימת המתנה, החזרת לקוחות ובקשת מקדמה.') },
+        { id: 'team', why: t('Up to 3 barbers, each with a calendar, plus priority support.', 'לעד 3 ספרים, יומן לכל אחד, ותמיכה אישית.') },
       ],
       faqTitle: t('Questions barbers ask', 'שאלות נפוצות של ספרים'),
       faq: [
         {
           question: t('How much does a barbershop booking system on WhatsApp cost?', 'כמה עולה מערכת תורים למספרה בוואטסאפ?'),
-          answer: t('Nora costs ₪199 a month for Basic, ₪349 for Pro and ₪399 for the Barbershops package, which covers several barbers. VAT is added, and there is no setup fee.', 'נורה עולה ₪199 לחודש בחבילת בסיס, ₪349 ב-Pro ו-₪399 בחבילת מספרות, שמתאימה לכמה ספרים. למחיר מתווסף מע״מ, ואין דמי הקמה.'),
+          answer: t('Nora starts at ₪149 a month for Starter (₪99 in the launch pilot), ₪229 for Growth (₪149 pilot) and ₪349 for Clinic & Team (₪229 pilot), which covers up to 3 barbers. VAT is added, with a 14-day free trial and no setup fee.', 'נורה מתחילה ב-₪149 לחודש לבסיס חכם (₪99 בפיילוט ההשקה), ₪229 לצמיחה (₪149 בפיילוט) ו-₪349 לצוות וקליניקה (₪229 בפיילוט), שכוללת עד 3 ספרים. למחיר מתווסף מע״מ, עם 14 יום חינם ובלי דמי הקמה.'),
         },
         {
           question: t('Do customers need an app?', 'הלקוחות צריכים להוריד אפליקציה?'),
@@ -101,13 +101,13 @@ export function noraBusinesses(locale: Locale): Record<NoraBusinessSlug, NoraBus
       name: t('Beauty clinics', 'קוסמטיקה וקליניקות'),
       metaTitle: t('WhatsApp booking for beauty clinics | Nora by mykka.ai', 'ניהול תורים לקוסמטיקאיות וקליניקות בוואטסאפ | נורה'),
       metaDescription: t(
-        'Nora books treatments on WhatsApp, answers questions about prices and policies, and syncs with Google Calendar. From ₪199 a month plus VAT.',
-        'נורה קובעת תורים לטיפולים בוואטסאפ, עונה על שאלות על מחירים ומדיניות ומסתנכרנת עם יומן Google. מ-₪199 לחודש בתוספת מע״מ.',
+        'Nora books treatments on WhatsApp, answers price and policy questions, and syncs with Google Calendar. From ₪99/mo pilot (₪149 standard) + VAT.',
+        'נורה קובעת תורים לטיפולים בוואטסאפ, עונה על מחירים ומדיניות ומסתנכרנת עם יומן Google. מ-₪99 בפיילוט (₪149 רגיל) + מע״מ.',
       ),
       headline: t("Clients book on WhatsApp, even when you're mid-treatment.", 'הלקוחות קובעות תור בוואטסאפ, גם כשאתן באמצע טיפול.'),
       answer: t(
-        'Nora is an appointment system for beauticians and beauty clinics that works inside WhatsApp. It answers questions about prices and policies from the answers you wrote, offers free times from Google Calendar, and books the treatment. It costs from ₪199 a month plus VAT, with no setup fee.',
-        'נורה היא מערכת לניהול תורים לקוסמטיקאיות ולקליניקות יופי שעובדת בתוך וואטסאפ. היא עונה על שאלות על מחירים ומדיניות לפי התשובות שכתבתן, מציעה שעות פנויות מיומן Google וקובעת את הטיפול. המחיר מתחיל ב-₪199 לחודש בתוספת מע״מ, בלי דמי הקמה.',
+        'Nora is an appointment system for beauticians, nail artists and beauty clinics that works inside WhatsApp. It answers questions about prices and policies from the answers you wrote, offers free times from Google Calendar, and books the treatment. From ₪99 a month in the launch pilot (₪149 standard) plus VAT, with a 14-day free trial and no setup fee.',
+        'נורה היא מערכת לניהול תורים לקוסמטיקאיות, בונות ציפורניים וקליניקות יופי שעובדת בתוך וואטסאפ. היא עונה על שאלות על מחירים ומדיניות לפי התשובות שכתבתן, מציעה שעות פנויות מיומן Google וקובעת את הטיפול. החל מ-₪99 לחודש בפיילוט ההשקה (₪149 רגיל) בתוספת מע״מ, עם 14 יום חינם ובלי דמי הקמה.',
       ),
       example: {
         business: t('Maya Beauty Clinic', 'הקליניקה של מאיה'),
@@ -142,12 +142,13 @@ export function noraBusinesses(locale: Locale): Record<NoraBusinessSlug, NoraBus
         },
         {
           title: t('Reminds, and asks who is coming', 'מזכירה ושואלת מי מגיעה'),
-          body: t('A reminder goes out the day before. In the Pro package, clients confirm or cancel from the reminder itself.', 'תזכורת יוצאת יום לפני. בחבילת Pro אפשר לאשר או לבטל ישר מהתזכורת.'),
+          body: t('A reminder goes out the day before, and clients confirm or cancel with one tap right from the reminder.', 'תזכורת יוצאת יום לפני, והלקוחות מאשרות או מבטלות בלחיצה אחת ישר מהתזכורת.'),
         },
       ],
       plans: [
-        { id: 'basic', why: t('Bookings, answers and reminders.', 'קביעת תורים, תשובות ותזכורות.') },
-        { id: 'pro', why: t('Also a waitlist, confirmation from the reminder, and invitations to clients who have not visited in a while.', 'גם רשימת המתנה, אישור הגעה מהתזכורת והזמנה חוזרת ללקוחות שלא ביקרו זמן מה.') },
+        { id: 'starter', why: t('Bookings, voice notes, FAQ answers and confirmable reminders.', 'קביעת תורים, הודעות קוליות, מענה על שאלות ותזכורות אישור הגעה.') },
+        { id: 'growth', why: t('Also automatic waitlist fill, deposit links, Google reviews and invitations to returning clients.', 'גם מילוי ביטולים מרשימת המתנה, בקשת מקדמה, ביקורות גוגל והחזרת לקוחות.') },
+        { id: 'team', why: t('Multi-room clinic with up to 3 practitioners, each with a separate calendar.', 'לקליניקה עם עד 3 מטפלות, יומן נפרד לכל אחת ותמיכה אישית.') },
       ],
       faqTitle: t('Questions clinics ask', 'שאלות נפוצות של קליניקות'),
       faq: [
@@ -170,13 +171,13 @@ export function noraBusinesses(locale: Locale): Record<NoraBusinessSlug, NoraBus
       name: t('Pilates, yoga and fitness studios', 'סטודיו לפילאטיס, יוגה וכושר'),
       metaTitle: t('Class sign-up on WhatsApp for studios | Nora by mykka.ai', 'מערכת ניהול סטודיו: הרשמה לשיעורים בוואטסאפ | נורה'),
       metaDescription: t(
-        'Trainees sign up for Pilates, yoga and fitness classes on WhatsApp. Nora handles places, the waitlist and reminders. ₪399 a month plus VAT.',
-        'המתאמנים נרשמים לשיעורי פילאטיס, יוגה וכושר בוואטסאפ. נורה שומרת על מספר המקומות, רשימת ההמתנה והתזכורות. ₪399 לחודש בתוספת מע״מ.',
+        'Trainees sign up for Pilates, yoga and fitness classes on WhatsApp. Places, waitlist and reminders. ₪229/mo pilot (₪349 standard) + VAT.',
+        'המתאמנים נרשמים לשיעורי פילאטיס, יוגה וכושר בוואטסאפ. מקומות, רשימת המתנה ותזכורות. ₪229 בפיילוט (₪349 רגיל) + מע״מ.',
       ),
       headline: t('Class sign-up in a WhatsApp message.', 'הרשמה לשיעורים בהודעת וואטסאפ.'),
       answer: t(
-        'Nora is a class sign-up system for Pilates, yoga and fitness studios that works inside WhatsApp. Trainees ask what is open, sign up and cancel in the chat. Nora keeps the limit on places, runs a waitlist for full classes and sends reminders. The Studios package costs ₪399 a month plus VAT.',
-        'נורה היא מערכת הרשמה לשיעורים לסטודיו לפילאטיס, יוגה וכושר שעובדת בתוך וואטסאפ. המתאמנים שואלים מה פתוח, נרשמים ומבטלים בצ׳אט. נורה שומרת על הגבלת המקומות, מנהלת רשימת המתנה לשיעור מלא ושולחת תזכורות. חבילת סטודיו עולה ₪399 לחודש בתוספת מע״מ.',
+        'Nora is a class sign-up system for Pilates, yoga and fitness studios that works inside WhatsApp. Trainees ask what is open, sign up and cancel in the chat. Nora keeps the limit on places, runs a waitlist for full classes and sends reminders. Included in Clinic & Team at ₪229 a month in the launch pilot (₪349 standard) plus VAT.',
+        'נורה היא מערכת הרשמה לשיעורים לסטודיו לפילאטיס, יוגה וכושר שעובדת בתוך וואטסאפ. המתאמנים שואלים מה פתוח, נרשמים ומבטלים בצ׳אט. נורה שומרת על הגבלת המקומות, מנהלת רשימת המתנה לשיעור מלא ושולחת תזכורות. כלול בחבילת צוות וקליניקה ב-₪229 לחודש בפיילוט ההשקה (₪349 רגיל) בתוספת מע״מ.',
       ),
       example: {
         business: t('Balance Studio', 'סטודיו איזון'),
@@ -215,7 +216,7 @@ export function noraBusinesses(locale: Locale): Record<NoraBusinessSlug, NoraBus
         },
       ],
       plans: [
-        { id: 'studios', why: t('Class sign-up, reminders, waitlist and several instructors.', 'הרשמה לשיעורים, תזכורות, רשימת המתנה וכמה מדריכים.') },
+        { id: 'team', why: t('Class sign-up, reminders, waitlist, fixed weekly places and up to 3 instructors.', 'הרשמה לשיעורים, תזכורות, רשימת המתנה, מקומות קבועים ועד 3 מדריכים.') },
       ],
       faqTitle: t('Questions studios ask', 'שאלות נפוצות של סטודיו'),
       faq: [
@@ -225,7 +226,7 @@ export function noraBusinesses(locale: Locale): Record<NoraBusinessSlug, NoraBus
         },
         {
           question: t('How much does it cost for a studio?', 'כמה זה עולה לסטודיו?'),
-          answer: t('The Studios package is ₪399 a month plus VAT, with no setup fee. It includes several instructors.', 'חבילת סטודיו עולה ₪399 לחודש בתוספת מע״מ, בלי דמי הקמה. היא כוללת כמה מדריכים.'),
+          answer: t('Group classes are included in the Clinic & Team package: ₪229 a month in the launch pilot (₪349 standard) plus VAT, with a 14-day free trial and no setup fee. Includes up to 3 instructors.', 'שיעורים קבוצתיים כלולים בחבילת צוות וקליניקה: ₪229 לחודש בפיילוט ההשקה (₪349 מחיר רגיל) בתוספת מע״מ, עם 14 יום חינם ובלי דמי הקמה. כוללת עד 3 מדריכים.'),
         },
         {
           question: t('Does Nora manage memberships and payments?', 'נורה מנהלת מנויים ותשלומים?'),
@@ -258,8 +259,8 @@ export function noraFaq(locale: Locale): PricingFaqItem[] {
     {
       question: t('How much does Nora cost?', 'כמה עולה נורה?'),
       answer: t(
-        'From ₪199 a month for Basic. Pro is ₪349, and the packages for barbershops and for studios are ₪399 each. VAT is added, and there is no setup fee.',
-        'מ-₪199 לחודש בחבילת בסיס. חבילת Pro עולה ₪349, והחבילות למספרות ולסטודיו עולות ₪399 כל אחת. למחיר מתווסף מע״מ, ואין דמי הקמה.',
+        'Starter is ₪149 a month (₪99 in the launch pilot), Growth is ₪229 (₪149 pilot), and Clinic & Team is ₪349 (₪229 pilot). VAT is added, with a 14-day free trial and no setup fee.',
+        'בסיס חכם עולה ₪149 לחודש (₪99 בפיילוט ההשקה), צמיחה עולה ₪229 (₪149 בפיילוט) וצוות וקליניקה עולה ₪349 (₪229 בפיילוט). למחיר מתווסף מע״מ, כולל 14 יום ניסיון חינם ובלי דמי הקמה.',
       ),
     },
     {
