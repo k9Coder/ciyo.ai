@@ -14,7 +14,7 @@ function content(locale: Locale) {
   const skills: Array<{ Icon: LucideIcon; title: string; body: string }> = [
     { Icon: CalendarDays, title: t('Books, moves and cancels', 'קובעת, מזיזה ומבטלת'), body: t('Customers do it in the chat. Nora offers only real free slots from your Google Calendar, so nobody gets double-booked.', 'הלקוחות עושים הכול בצ׳אט. נורה מציעה רק שעות שבאמת פנויות ביומן Google שלכם, כך שאין כפילויות.') },
     { Icon: MessageCircle, title: t('Answers about your business', 'עונה על שאלות על העסק'), body: t('Prices, hours and policies, from the answers you give it.', 'מחירים, שעות ומדיניות, לפי התשובות שנתתם לה.') },
-    { Icon: BellRing, title: t('Reminds and follows up', 'מזכירה ושומרת על קשר'), body: t('A reminder goes out the day before. On the Pro plan, Nora also invites back customers who have not visited in a while, with an easy opt-out.', 'תזכורת יוצאת יום לפני. במסלול Pro נורה גם מזמינה חזרה לקוחות שלא ביקרו זמן מה, עם הסרה קלה.') },
+    { Icon: BellRing, title: t('Reminds and follows up', 'מזכירה ושומרת על קשר'), body: t('A reminder with confirm or cancel buttons goes out the day before. On the Growth plan, Nora also invites back customers who have not visited in a while, with an easy opt-out.', 'תזכורת עם כפתור אישור או ביטול יוצאת יום לפני. במסלול צמיחה נורה גם מזמינה חזרה לקוחות שלא ביקרו זמן מה, עם הסרה קלה.') },
     { Icon: CalendarCheck2, title: t('Runs your schedule by message', 'מנהלת את היומן בהודעה'), body: t('Check your day, approve bookings with one tap, or cancel a whole day and Nora tells every customer.', 'בודקים מה יש היום, מאשרים תורים בלחיצה, או מבטלים יום שלם ונורה מודיעה לכל הלקוחות.') },
   ]
   const steps = [
@@ -36,7 +36,7 @@ function content(locale: Locale) {
   const madeFor = t(['Coaches', 'Dentists'], ['מאמנים', 'רופאי שיניים'])
   // Newest first. Shipped features only — this list grows as Nora does.
   const whatsNew = [
-    t('Understands images, and voice notes in every package above Basic', 'מבינה תמונות, ובכל חבילה מעל בסיס גם הודעות קוליות'),
+    t('Understands images and voice notes across all packages', 'מבינה תמונות והודעות קוליות בכל החבילות'),
     t('Cancel a whole day and every customer is told', 'מבטלים יום שלם, וכל הלקוחות מקבלים הודעה'),
     t('Approve or reject bookings with one tap', 'מאשרים או דוחים תורים בלחיצה אחת'),
     t('Hebrew and English, in your time zone', 'עברית ואנגלית, באזור הזמן שלכם'),
