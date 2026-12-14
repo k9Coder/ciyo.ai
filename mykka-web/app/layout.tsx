@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import { Familjen_Grotesk, Geist_Mono, IBM_Plex_Sans_Hebrew, JetBrains_Mono, Public_Sans } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import './fonts.css'
 import './globals.css'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
@@ -12,15 +12,8 @@ import { GoogleAnalytics } from '@/components/GoogleAnalytics'
 import { MetaPixel } from '@/components/MetaPixel'
 import { CookieConsent } from '@/components/CookieConsent'
 import { PRETZEL_VISIBLE } from '@/lib/config'
+import { PRELOADED_FONTS } from '@/lib/fonts'
 import { DEFAULT_OG_IMAGE } from '@/lib/metadata'
-
-// Light theme = Familjen Grotesk + Geist Mono, dark theme = Public Sans + JetBrains Mono.
-const familjen = Familjen_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-familjen' })
-const geistMono = Geist_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-geist-mono' })
-const publicSans = Public_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-public' })
-const jetbrains = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-jetbrains' })
-// Hebrew pages only. Not preloaded, so English pages never download it.
-const plexHebrew = IBM_Plex_Sans_Hebrew({ subsets: ['hebrew', 'latin'], weight: ['400', '500', '600', '700'], variable: '--font-plex-hebrew', preload: false })
 
 export const metadata: Metadata = {
   title: PRETZEL_VISIBLE
@@ -41,12 +34,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${familjen.variable} ${geistMono.variable} ${publicSans.variable} ${jetbrains.variable} ${plexHebrew.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {PRELOADED_FONTS.map((href) => (
+          <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
+        ))}
         <ThemeScript />
         <LocaleScript />
       </head>
