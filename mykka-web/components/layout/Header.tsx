@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { ChevronDown, Code, CreditCard, Download, Globe, Menu, Scale, Stethoscope, X, type LucideIcon } from 'lucide-react'
-import { APP_URL } from '@/lib/config'
+import { APP_URL, PRETZEL_VISIBLE } from '@/lib/config'
 import { noraCta, primaryCta } from '@/lib/cta'
 import { env } from '@/lib/env'
 import { localeFromPath, localizedPath, stripLocale, switchPath, translator, type Locale } from '@/lib/i18n'
@@ -21,9 +21,15 @@ const solutions = (locale: Locale): Array<{ Icon: LucideIcon; name: string; blur
   ]
 }
 
-// mykka.ai has two products. Pretzel's own pages (Product, Solutions, Pricing, Security) follow.
+// Nora only while Pretzel is hidden. Otherwise both products, then Pretzel's own pages.
 const navItems = (locale: Locale): Array<{ href: string; label: string; menu?: boolean }> => {
   const t = translator(locale)
+  if (!PRETZEL_VISIBLE) {
+    return [
+      { href: '/nora',    label: t('Nora', 'נורה') },
+      { href: '/pricing', label: t('Pricing', 'מחירים') },
+    ]
+  }
   return [
     { href: '/pretzel',   label: 'Pretzel' },
     { href: '/nora',      label: t('Nora', 'נורה') },
@@ -48,8 +54,8 @@ export function Header() {
   const t = translator(locale)
   const NAV = navItems(locale)
   const SOLUTIONS = solutions(locale)
-  // On Nora's page the header points at Nora; everywhere else it keeps Pretzel's actions.
-  const onNora = isActive(pathname, '/nora')
+  // On Nora's page the header points at Nora; elsewhere it has Pretzel's actions, unless Pretzel is hidden.
+  const onNora = !PRETZEL_VISIBLE || isActive(pathname, '/nora')
   const cta = onNora ? noraCta(locale) : primaryCta(locale)
 
   const linkClass = (href: string) =>
@@ -145,6 +151,7 @@ export function Header() {
             </div>
           ))}
           <div className="flex py-2 sm:hidden"><ThemeToggle /></div>
+          {PRETZEL_VISIBLE && (<>
           <LocaleLink href="/download" locale={locale} onClick={() => setOpen(false)}
             className="block py-2 text-[15px] text-muted hover:text-ink">
             {t('Download', 'הורדה')}
@@ -153,6 +160,7 @@ export function Header() {
             className="mt-2 block border-t border-line pt-3 text-[15px] font-medium text-ink">
             {t('Sign in to Console', 'כניסה לקונסולה')}
           </a>
+          </>)}
         </div>
       )}
     </header>

@@ -3,6 +3,10 @@ import { env } from './env'
 export const APP_URL       = env.NEXT_PUBLIC_APP_URL
 export const IS_PILOT_MODE = env.NEXT_PUBLIC_PILOT_MODE === 'true'
 
+// Pretzel is not offered on the site for now. When hidden, its menus and links are gone and its
+// marketing pages redirect home (next.config.ts). Set NEXT_PUBLIC_SHOW_PRETZEL=true to bring it back.
+export const PRETZEL_VISIBLE = env.NEXT_PUBLIC_SHOW_PRETZEL === 'true'
+
 // Pretzel Desktop downloads are off unless an environment opts in. When off, the site offers only
 // the Chrome extension: /download drops the Windows/Mac installers and nothing links to them.
 // /api/desktop-version keeps answering so already-installed apps can still check for updates.

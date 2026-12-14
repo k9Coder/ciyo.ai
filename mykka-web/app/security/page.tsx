@@ -1,10 +1,13 @@
 import type { Metadata } from 'next'
 import { SecurityPage } from '@/components/pages/SecurityPage'
+import { PRETZEL_VISIBLE } from '@/lib/config'
 import { languageAlternates } from '@/lib/i18n'
 import { buildSocialMetadata } from '@/lib/metadata'
 import { securityFaq } from '@/lib/security-content'
 
 export const metadata: Metadata = {
+  // Open to existing Pretzel users, but kept out of search while Pretzel is hidden.
+  ...(!PRETZEL_VISIBLE && { robots: { index: false } }),
   title: 'AI DLP Security Architecture — How Pretzel Handles Your Data',
   description: 'Pretzel runs detection locally on the device — full prompt text never reaches mykka.ai servers. Here is exactly what is stored, where, and what we have not done yet.',
   alternates: { canonical: 'https://mykka.ai/security', languages: languageAlternates('/security') },

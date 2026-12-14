@@ -173,6 +173,19 @@ Home page rebuilt again from the updated design: scripted three-scenario demo, b
 4. ~~Industry statistics name reports without direct citations or evidence artifacts in this package.~~ Resolved 2026-12-14: the three statistics were removed.
 5. Blog posts make regulatory and product-template assertions without an evidence trail.
 
+## 2026-12-14 Nora pricing, Pretzel hidden
+
+Pretzel pages are off the site (see `app/README.md`, "Pretzel is hidden"). Their entries above apply again if `NEXT_PUBLIC_SHOW_PRETZEL` is turned on.
+
+| Claim | Location | Status |
+|---|---|---|
+| Basic ₪199, Pro ₪349, Barbershops ₪399, Studios ₪399 a month; no setup fee; VAT is added | `lib/nora-pricing.ts`, `public/llms-nora.txt`, `/pricing` JSON-LD | Confirmed by the owner 2026-12-14. Same amounts as `PLAN_DEFAULT_PRICE_NIS` in the Nora repo (`src/domain/types.ts`). `time-sensitive`. |
+| What each package includes | `lib/nora-pricing.ts` | Code-backed: `PLAN_FEATURES` and the group classes skill in the Nora repo. The Studios package has no win-back, deposit or appointment waitlist. |
+| Monthly limit on AI use, owner is told, customers get a short fixed reply | `lib/nora-pricing.ts` FAQ | Code-backed default: `TenantAiBudgetSchema` and `src/application/aiBudget.ts` in the Nora repo. It can be changed per business. |
+| Dedicated WhatsApp number per business; an existing number depends on Meta | `lib/nora-pricing.ts` FAQ, `NoraPage.tsx` | Unchanged claim; the word "pilot" was removed because prices are now shown. |
+
+Open: `/privacy` and `/terms` describe Pretzel only. Nora's app has its own privacy page, but mykka.ai does not link to one for Nora. **Legal review required.**
+
 ## Release checklist
 
 Before publishing a claim change:
