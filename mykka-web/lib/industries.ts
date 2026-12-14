@@ -14,6 +14,7 @@ export interface Industry {
   problem: string
   solution: string
   rules: readonly string[]
+  /** Only with evidence recorded in CONTENT_CLAIMS.md. */
   stat?: { num: string; label: string; source: string }
   cta: string
   ctaHref: string
@@ -30,7 +31,6 @@ const EN: Record<IndustrySlug, Industry> = {
     problem: 'Healthcare employees use ChatGPT to draft patient communications, summarize clinical notes, and research treatments. Without guardrails, PHI — names, DOBs, diagnoses — ends up in AI training data.',
     solution: "Pretzel's Healthcare starter template detects SSNs and common PHI keywords (patient name, date of birth, medical record, diagnosis) out of the box. Extend it to any PHI category with custom keyword, pattern, or entropy rules — or describe what to catch in plain English to the Pretzel Console AI assistant, which proposes ready-to-approve rules for you to review.",
     rules: ['Starter template: SSN detection + PHI keywords, active in minutes', 'Extend to any PHI category with custom keyword, pattern, or entropy rules', 'AI assistant turns a plain-English request into a ready-to-approve rule', 'Rules scoped to your team or org-wide'],
-    stat: { num: '94%', label: 'of healthcare organizations reported at least one AI-related data concern in 2025', source: 'American Medical Association AI Survey, 2025' },
     cta: 'Read the HIPAA AI Policy Guide',
     ctaHref: '/blog/hipaa-ai-policy-template',
   },
@@ -44,7 +44,6 @@ const EN: Record<IndustrySlug, Industry> = {
     problem: 'Associates use AI to draft contracts, research case law, and summarize depositions. Pasting privileged communications into a public AI service can waive attorney-client privilege.',
     solution: "Pretzel's Legal starter template detects attorney-client privilege markers and SSNs out of the box. Add client-name, matter-number, or filing-keyword detection as custom rules — describe them to the Console AI assistant and approve what it proposes, or write the rules yourself.",
     rules: ['Starter template: privilege markers + SSN detection, active in minutes', 'Add client-name or matter-number detection as custom rules', 'AI assistant turns a plain-English request into a ready-to-approve rule', 'Scope rules to the legal team only'],
-    stat: { num: '67%', label: 'of Am Law 200 firms lacked a formal AI usage policy as of early 2026', source: 'Thomson Reuters Legal AI Report, 2026' },
     cta: 'Read the Legal AI Usage Policy Guide',
     ctaHref: '/blog/legal-ai-usage-policy',
   },
@@ -58,7 +57,6 @@ const EN: Record<IndustrySlug, Industry> = {
     problem: 'Finance teams use AI to analyze transactions, draft reports, and model portfolios. Card numbers, account details, and non-public financial information must never reach a third-party AI.',
     solution: "Pretzel detects Luhn-validated credit card numbers out of the box, for every user. IBAN formats, MNPI language, and AML terms aren't pre-built — define them as custom rules, or describe what to catch to the Console AI assistant and approve the rules it proposes.",
     rules: ['Luhn-validated credit card detection — on by default', 'IBAN, account-number, or MNPI patterns as custom rules', 'AI assistant turns "flag insider-trading language" into a ready-to-approve rule', 'Block or warn per team'],
-    stat: { num: '$4.5B', label: 'in global financial regulatory fines tied to information security failures in 2025', source: 'BCG Financial Regulatory Fines Report, 2025' },
     cta: 'Read the Fintech AI Risk Guide',
     ctaHref: '/blog/fintech-ai-risk-template',
   },
