@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { IS_PILOT_MODE } from '@/lib/config'
 import { pilotTerms, primaryCta } from '@/lib/cta'
-import { translator, type Locale } from '@/lib/i18n'
+import { localizedPath, translator, type Locale } from '@/lib/i18n'
 
 export function CTABanner({ locale = 'en' }: { locale?: Locale }) {
   const t = translator(locale)
@@ -17,7 +17,7 @@ export function CTABanner({ locale = 'en' }: { locale?: Locale }) {
           </h2>
           <span className="text-[16px] text-muted">
             {IS_PILOT_MODE && <>{t('Free during the pilot', 'חינם בתקופת הפיילוט')}: {pilotTerms(locale)}. </>}
-            <Link href="/security" className="text-ink underline underline-offset-[3px]">{t('Read how we handle data', 'איך אנחנו מטפלים במידע (באנגלית)')}</Link>.
+            <Link href={localizedPath('/security', locale)} className="text-ink underline underline-offset-[3px]">{t('Read how we handle data', 'איך אנחנו מטפלים במידע')}</Link>.
           </span>
         </div>
         <div className="flex flex-wrap gap-2.5">

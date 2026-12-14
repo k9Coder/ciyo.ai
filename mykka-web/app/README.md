@@ -27,9 +27,9 @@ The `app/` directory owns public pages, route metadata, sitemap generation, robo
 | `/` | `page.tsx` | mykka.ai company homepage: hero, one card per product (Pretzel, Nora), shipping log, contact. Holds the `Organization` JSON-LD node that product pages reference by `@id`. |
 | `/pretzel` | `pretzel/page.tsx` | Pretzel landing page (the former homepage): hero demo, facts, four-step walkthrough (`PretzelWalkthrough.tsx`, `#video`), how it works, four parts, industries, Discord, CTA. Primary CTA comes from `lib/cta.ts`: "Join the pilot" (`/pricing`) when `NEXT_PUBLIC_PILOT_MODE=true`, otherwise onboarding. |
 | `/nora` | `nora/page.tsx`, `../components/hub/WhatsAppMock.tsx` | Nora product page: hero with WhatsApp mock, promo video with a moment list (`public/videos/nora-promo.mp4`, Hebrew: `nora-promo-he.mp4`), skills, setup steps, audiences, "What's new" list, CTA. Nora CTAs come from `noraCta()` in `lib/cta.ts`: email until `NORA_LIVE` in `lib/config.ts` is flipped, then `NORA_URL` (`https://nora.mykka.ai`). |
-| `/he`, `/he/nora`, `/he/pretzel` | `he/page.tsx`, `he/nora/page.tsx`, `he/pretzel/page.tsx` | Hebrew, right to left. Same page bodies as the English routes. Unknown `/he/*` addresses get the Hebrew 404 (`he/[...missing]`, `he/not-found.tsx`). |
+| `/he`, `/he/nora`, `/he/pretzel`, `/he/product`, `/he/solutions`, `/he/solutions/[industry]`, `/he/pricing`, `/he/security` | `he/**/page.tsx` | Hebrew, right to left. Same page bodies as the English routes. Unknown `/he/*` addresses get the Hebrew 404 (`he/[...missing]`, `he/not-found.tsx`). |
 | `/product` | `product/page.tsx`, `../components/product/ProductMocks.tsx` | Four anchored sections (`#extension`, `#desktop`, `#console`, `#assistant`) with illustrative mock-ups, plus the Q&A cards and their FAQPage JSON-LD. |
-| `/pricing` | `pricing/page.tsx`, `pricing/PricingClient.tsx` | Client-side monthly/annual price toggle and plan claims. |
+| `/pricing` | `pricing/page.tsx`, `../components/pages/PricingPage.tsx` | Client-side monthly/annual price toggle and plan claims. |
 | `/solutions` | `solutions/page.tsx` | Links to four supported industry slugs. |
 | `/solutions/[industry]` | `solutions/[industry]/page.tsx` | Static params: `healthcare`, `legal`, `fintech`, `engineering`; unknown slugs return 404. |
 | `/security` | `security/page.tsx`, `../components/sections/FAQ.tsx` | Security, compliance, data handling, and response-time claims; visible FAQ accordion and matching FAQPage JSON-LD. |
@@ -60,10 +60,10 @@ English lives at the root and Hebrew under `/he`; the address decides the langua
 
 ## Dynamic content
 
-Industry solution content is defined inline in `solutions/[industry]/page.tsx`. Adding an industry requires updating:
+Industry solution content is defined in `lib/industries.ts`. The Hebrew text describes the rules of the guided setup for Hebrew and Israel (`backend/src/onboarding/catalog.ts`), so it is not a translation of the English text. Adding an industry requires updating:
 
-1. the `INDUSTRIES` object;
-2. the `/solutions` listing;
+1. `INDUSTRY_SLUGS` and both languages in `lib/industries.ts`;
+2. `HEBREW_PATHS` in `lib/i18n.ts`;
 3. `sitemap.ts`; and
 4. claim evidence in [../CONTENT_CLAIMS.md](../CONTENT_CLAIMS.md).
 

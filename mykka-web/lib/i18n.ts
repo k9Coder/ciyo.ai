@@ -3,7 +3,19 @@ import { SITE_URL } from './metadata'
 export type Locale = 'en' | 'he'
 
 /** English paths that also have a Hebrew page under `app/he`. Add a path here when its page is translated. */
-export const HEBREW_PATHS: readonly string[] = ['/', '/nora', '/pretzel']
+export const HEBREW_PATHS: readonly string[] = [
+  '/',
+  '/nora',
+  '/pretzel',
+  '/product',
+  '/solutions',
+  '/solutions/healthcare',
+  '/solutions/legal',
+  '/solutions/fintech',
+  '/solutions/engineering',
+  '/pricing',
+  '/security',
+]
 
 /** Both languages side by side, so a copy change is always made next to its translation. */
 export function translator(locale: Locale) {

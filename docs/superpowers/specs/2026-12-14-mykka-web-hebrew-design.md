@@ -17,7 +17,7 @@ The site a visitor sees today in English, in Hebrew, one click away. Nora and Pr
 ## Constraints
 
 - The Pretzel extension's interface is English only. Hebrew pages show its warning in English and say so.
-- Examples may only show data the extension really detects. It has no Israeli ID rule, so examples use a card number and an AWS key.
+- Examples may only show data the extension really detects. The default policy has no Israeli ID rule, so examples use a card number and an AWS key. (The guided setup does have Israeli rules; see `CONTENT_CLAIMS.md`.)
 - Hebrew text makes the same claims as the English text, no more. `CONTENT_CLAIMS.md` covers both.
 
 ## Approaches

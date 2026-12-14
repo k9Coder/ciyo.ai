@@ -13,7 +13,14 @@ sources:
   - components/sections/PretzelWalkthrough.tsx
   - components/sections/WarningCard.tsx
   - app/product/page.tsx
-  - app/pricing/PricingClient.tsx
+  - components/pages/PricingPage.tsx
+  - components/pages/ProductPage.tsx
+  - components/pages/SecurityPage.tsx
+  - components/pages/SolutionPage.tsx
+  - lib/industries.ts
+  - lib/product-faq.ts
+  - lib/pricing-faq.ts
+  - lib/security-content.ts
   - app/security/page.tsx
   - "app/solutions/[industry]/page.tsx"
   - app/privacy/page.tsx
@@ -186,4 +193,17 @@ The home, Nora and Pretzel page bodies moved to `components/pages/` and are now 
 | Warning picture: "Sensitive content detected", the two buttons, "Credit Card Number" and "AWS Access Key ID" as critical | `WarningCard.tsx` | Wording from `pretzel/src/content/overlay/WarningModal.tsx`. The Hebrew example prompt was run through `packages/detect` with the default policy on 2026-12-14: both values are found, critical, and blocked. The card is the standard test number and the key is the example from AWS's documentation. |
 | "IT sees the rule and the site, not the text" | `PretzelWalkthrough.tsx` | Same limits as "The admin sees the rule, site and time": a matched excerpt can reach the console for rules with `rich` reporting. |
 | The extension's warning is shown in English on Hebrew pages | `HeroDemo.tsx`, `PretzelWalkthrough.tsx` | `time-sensitive`: the extension has no Hebrew interface. Update when it does. |
-| No claim of Israeli ID detection | Hebrew demo prompts | There is no such rule in `packages/detect`. Do not use an Israeli ID as an example until there is. |
+| ~~No claim of Israeli ID detection~~ | ~~Hebrew demo prompts~~ | Corrected below: the rule exists in the guided setup, not in the default policy of `packages/detect`. |
+
+### Product, Solutions, Pricing and Security in Hebrew
+
+Pricing and Security translate the English claims and add none, except that Security also says data cannot be stored in Israel (the database is in `us-east-1`). Product and Solutions describe the guided setup with Hebrew and Israel selected.
+
+| Claim | Location | Evidence / limits |
+|---|---|---|
+| Setup offers Hebrew and an Israel region with rules for ID numbers, passports, company numbers and bank, branch and account details, plus Hebrew terms per field | `lib/product-faq.ts`, `lib/industries.ts`, `components/pages/SolutionsPage.tsx` | Code-backed: `backend/src/onboarding/catalog.ts`, the same on `master` and `staging`. On 2026-12-14 a policy composed for Hebrew and Israel was run through `bridgePolicy` and `detectPrompt`; examples of each were found. |
+| An Israeli ID number is found when it follows a label | `lib/product-faq.ts`, `lib/industries.ts` | The pattern needs a label directly before the number. A bare number, or "הת״ז שלה 123456782", is not found. Do not drop the condition. |
+| Custom Hebrew words are found, including with a prefix letter | `lib/product-faq.ts` | Code-backed: `packages/detect/src/detection/layer3-dictionary/exact.ts`. |
+| Entropy and score detection | Not claimed in Hebrew, except as plan features in the paid pricing table | `packages/detect/src/policy/bridge.ts` on `staging` records these rules without enforcing them. The English Product, Solutions and Security copy still says entropy detection catches or blocks keys: **product owner to correct it before that code reaches production.** |
+| 94%, 67% and $4.5B statistics | Not shown in Hebrew | Still unverified on the English pages, see "External evidence required". |
+| The warning window and the console are in English | `lib/product-faq.ts`, `ProductPage.tsx` | `time-sensitive`. The setup screens do have Hebrew. |
