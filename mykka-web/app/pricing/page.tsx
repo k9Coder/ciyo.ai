@@ -1,20 +1,21 @@
 import type { Metadata } from 'next'
+import { JsonLd } from '@/components/JsonLd'
 import { NoraPricingPage } from '@/components/pages/NoraPricingPage'
 import { PricingPage } from '@/components/pages/PricingPage'
 import { IS_PILOT_MODE, PRETZEL_VISIBLE } from '@/lib/config'
 import { languageAlternates } from '@/lib/i18n'
 import { buildSocialMetadata } from '@/lib/metadata'
-import { noraPlans, noraPricingFaq } from '@/lib/nora-pricing'
+import { noraPricingJsonLd } from '@/lib/nora-jsonld'
 import { pilotFaq } from '@/lib/pricing-faq'
 
 const NORA_DESCRIPTION =
   'Nora books appointments on WhatsApp for service businesses, from ₪199 a month plus VAT, with no setup fee. Packages for barbershops and studios too.'
 
 const noraMetadata: Metadata = {
-  title: { absolute: 'Nora pricing — from ₪199 a month | mykka.ai' },
+  title: { absolute: 'Nora pricing: WhatsApp booking from ₪199 a month | mykka.ai' },
   description: NORA_DESCRIPTION,
   alternates: { canonical: 'https://mykka.ai/pricing', languages: languageAlternates('/pricing') },
-  ...buildSocialMetadata({ title: 'Nora pricing — from ₪199 a month', description: NORA_DESCRIPTION, path: '/pricing' }),
+  ...buildSocialMetadata({ title: 'Nora pricing: WhatsApp booking from ₪199 a month', description: NORA_DESCRIPTION, path: '/pricing' }),
 }
 
 const pretzelMetadata: Metadata = IS_PILOT_MODE
@@ -140,41 +141,12 @@ const pilotJsonLd = {
   ],
 }
 
-const noraJsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Product',
-      name: 'Nora',
-      brand: { '@type': 'Organization', '@id': 'https://mykka.ai/#org', name: 'mykka.ai' },
-      description: NORA_DESCRIPTION,
-      offers: noraPlans('en').map(({ name, price }) => ({
-        '@type': 'Offer',
-        name,
-        price: String(price),
-        priceCurrency: 'ILS',
-        url: 'https://mykka.ai/pricing',
-        priceSpecification: { '@type': 'UnitPriceSpecification', price: String(price), priceCurrency: 'ILS', unitCode: 'MON', valueAddedTaxIncluded: false },
-      })),
-    },
-    {
-      '@type': 'FAQPage',
-      url: 'https://mykka.ai/pricing',
-      mainEntity: noraPricingFaq('en').map(({ question, answer }) => ({
-        '@type': 'Question',
-        name: question,
-        acceptedAnswer: { '@type': 'Answer', text: answer },
-      })),
-    },
-  ],
-}
-
-const jsonLd = !PRETZEL_VISIBLE ? noraJsonLd : IS_PILOT_MODE ? pilotJsonLd : paidJsonLd
+const jsonLd = !PRETZEL_VISIBLE ? noraPricingJsonLd('en', NORA_DESCRIPTION) : IS_PILOT_MODE ? pilotJsonLd : paidJsonLd
 
 export default function Page() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       {PRETZEL_VISIBLE ? <PricingPage locale="en" /> : <NoraPricingPage locale="en" />}
     </>
   )

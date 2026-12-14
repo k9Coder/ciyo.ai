@@ -1,35 +1,24 @@
 import type { Metadata } from 'next'
+import { JsonLd } from '@/components/JsonLd'
 import { NoraPage } from '@/components/pages/NoraPage'
 import { languageAlternates } from '@/lib/i18n'
 import { buildSocialMetadata } from '@/lib/metadata'
+import { noraJsonLd } from '@/lib/nora-jsonld'
 
 const DESCRIPTION =
-  'Nora by mykka.ai is a WhatsApp appointment, calendar and client management system for service businesses. Customers book, move and cancel in chat, and it all syncs with Google Calendar, in Hebrew or English.'
+  'Nora books, moves and cancels appointments on WhatsApp for you, and syncs with Google Calendar. For barbershops, clinics, studios and other service businesses.'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Nora by mykka.ai — WhatsApp appointment system for service businesses' },
+  title: { absolute: 'Nora: WhatsApp appointment booking for businesses | mykka.ai' },
   description: DESCRIPTION,
   alternates: { canonical: 'https://mykka.ai/nora', languages: languageAlternates('/nora') },
-  ...buildSocialMetadata({ title: 'Nora — appointments on WhatsApp, by mykka.ai', description: DESCRIPTION, path: '/nora' }),
-}
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  '@id': 'https://mykka.ai/#nora',
-  name: 'Nora',
-  alternateName: 'Nora by mykka.ai',
-  applicationCategory: 'BusinessApplication',
-  operatingSystem: 'WhatsApp',
-  description: DESCRIPTION,
-  url: 'https://mykka.ai/nora',
-  publisher: { '@id': 'https://mykka.ai/#org' },
+  ...buildSocialMetadata({ title: 'Nora: WhatsApp appointment booking for businesses', description: DESCRIPTION, path: '/nora' }),
 }
 
 export default function Page() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={noraJsonLd('en', DESCRIPTION)} />
       <NoraPage locale="en" />
     </>
   )

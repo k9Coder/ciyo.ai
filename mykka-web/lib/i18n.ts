@@ -6,6 +6,9 @@ export type Locale = 'en' | 'he'
 export const HEBREW_PATHS: readonly string[] = [
   '/',
   '/nora',
+  '/nora/barbershops',
+  '/nora/beauty-clinics',
+  '/nora/studios',
   '/pretzel',
   '/product',
   '/solutions',
