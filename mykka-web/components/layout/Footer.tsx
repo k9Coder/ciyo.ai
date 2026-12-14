@@ -45,17 +45,17 @@ export function Footer() {
       <div className="mx-auto flex max-w-[1200px] flex-col gap-9 px-6 pb-9 pt-12">
         <div className="grid grid-cols-2 gap-7 md:grid-cols-5">
           {links.map(([group, items]) => (
-            <div key={group} className="flex flex-col gap-[9px]">
+            <div key={group} className="flex flex-col md:gap-[9px]">
               <p className="m-0 text-[14px] font-semibold text-ink">{group}</p>
               {items.map(([label, href]) => (
                 <LocaleLink key={`${label}-${href}`} href={href} locale={locale}
-                  className="text-[14px] text-muted transition-colors hover:text-ink">
+                  className="py-2.5 text-[14px] text-muted transition-colors hover:text-ink md:py-0">
                   {label}
                 </LocaleLink>
               ))}
               {group === discordGroup && (
                 <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-[14px] text-ink">
+                  className="flex items-center gap-1.5 py-2.5 text-[14px] text-ink md:py-0">
                   <span className="size-[7px] rounded-full bg-[#5865F2]" aria-hidden="true" />
                   {t('Discord community', 'קהילת Discord')} ↗
                 </a>
@@ -65,7 +65,7 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5 text-[13px] text-muted">
           <span>mykka.ai · {PRETZEL_VISIBLE ? t('Pretzel and Nora', 'Pretzel ונורה') : t('Nora', 'נורה')} · © {new Date().getFullYear()}</span>
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center gap-x-5 md:gap-y-5 [&>*]:py-2.5 md:[&>*]:py-0">
             <LocaleLink locale={locale} href="/privacy" className="hover:text-ink">{t('Privacy', 'פרטיות')}</LocaleLink>
             <LocaleLink locale={locale} href="/terms" className="hover:text-ink">{t('Terms', 'תנאי שימוש')}</LocaleLink>
             <Link href="/accessibility" className="hover:text-ink">{t('Accessibility', 'נגישות')}</Link>

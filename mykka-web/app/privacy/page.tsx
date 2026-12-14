@@ -88,8 +88,8 @@ export default function PrivacyPage() {
             <p className="mb-4">
               We share data with the following sub-processors as necessary to deliver the Service:
             </p>
-            <div className="overflow-hidden rounded-xl border border-line">
-              <table className="w-full text-[13px]">
+            <div role="region" aria-label="Sub-processors" tabIndex={0} className="overflow-x-auto rounded-xl border border-line">
+              <table className="w-full text-[13px] max-[359px]:text-[12px] max-[359px]:[&_td]:px-2 max-[359px]:[&_th]:px-2">
                 <thead>
                   <tr className="border-b border-line bg-fill">
                     <th className="px-4 py-3 text-left font-semibold text-ink">Processor</th>
