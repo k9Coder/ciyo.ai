@@ -5,6 +5,7 @@
  * Light = direction 1b: Familjen Grotesk / Geist Mono, deep green brand, pill buttons. Default.
  * Dark  = direction 1c: Public Sans / JetBrains Mono, near-black neutrals, mint accent, square-ish.
  * Theme is chosen by data-theme on <html>; see components/layout/ThemeScript.tsx.
+ * The theme sets --font-latin / --mono-latin; --font / --mono follow the language (see [lang] below).
  */
 :root {
   --bg:         #f6f7f5;
@@ -29,8 +30,10 @@
   --r-sm:  10px;
   --r-btn: 999px;
 
-  --font: var(--font-familjen), system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: var(--font-geist-mono), ui-monospace, 'Courier New', monospace;
+  --font-latin: var(--font-familjen), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono-latin: var(--font-geist-mono), ui-monospace, 'Courier New', monospace;
+  --font: var(--font-latin);
+  --mono: var(--mono-latin);
 
   --logo-bg:  #1f6b4f;
   --logo-bd:  0px;
@@ -65,8 +68,8 @@
   --r-sm:  4px;
   --r-btn: 4px;
 
-  --font: var(--font-public), system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: var(--font-jetbrains), ui-monospace, 'Courier New', monospace;
+  --font-latin: var(--font-public), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono-latin: var(--font-jetbrains), ui-monospace, 'Courier New', monospace;
 
   --logo-bg:  transparent;
   --logo-bd:  2px;
@@ -111,6 +114,15 @@ body {
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s;
 }
+
+/*
+ * Language. The theme fonts have no Hebrew letters, so Hebrew text uses IBM Plex Sans Hebrew in both
+ * themes, including where English uses the mono font. English inside Hebrew (lang="en") switches back.
+ */
+[lang="en"] { --font: var(--font-latin); --mono: var(--mono-latin); font-family: var(--font); }
+[lang="he"] { --font: var(--font-plex-hebrew), var(--font-latin); --mono: var(--font); font-family: var(--font); }
+/* The tight tracking and leading of the Latin headings make Hebrew letters collide. */
+:is(h1, h2, h3):lang(he) { letter-spacing: 0; line-height: 1.15; }
 
 /* Blinking text caret in the home-page demo (components/sections/HeroDemo.tsx). */
 @keyframes caret { 50% { opacity: 0; } }

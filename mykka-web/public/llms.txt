@@ -13,6 +13,12 @@
 - [Download](https://mykka.ai/download): Install Pretzel from the Chrome Web Store (and Pretzel Desktop when enabled).
 - [Pricing & Pilot](https://mykka.ai/pricing): Free during the pilot — up to 50 members per organization, no cap on scans, all rule kinds included. Pricing will be announced with notice before anything changes.
 
+## Hebrew pages
+
+- [mykka.ai in Hebrew](https://mykka.ai/he): Company homepage.
+- [Nora in Hebrew](https://mykka.ai/he/nora): Nora's product page, with a Hebrew video.
+- [Pretzel in Hebrew](https://mykka.ai/he/pretzel): Pretzel's product page. Pretzel's own interface is in English.
+
 ## Solutions by Industry
 
 - [Healthcare AI Security](https://mykka.ai/solutions/healthcare): Starter template for SSNs and common PHI keywords, extensible with custom rules or the AI assistant.

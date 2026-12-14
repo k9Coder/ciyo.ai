@@ -1,3 +1,5 @@
+import { translator, type Locale } from './i18n'
+
 // Scripted scenarios for the home-page demo (components/sections/HeroDemo.tsx).
 // Nothing here calls the backend: the names, ids and keys are fictional and safe to publish.
 
@@ -73,6 +75,53 @@ export const DEMO_SCENARIOS: DemoScenario[] = [
   },
 ]
 
+// The same scenarios for the Hebrew site. The warning itself (title, sub, findings, buttons) stays in
+// English because the extension's interface is English only. Hits are limited to what it detects:
+// there is no Israeli ID rule, so the examples use card numbers.
+export const DEMO_SCENARIOS_HE: DemoScenario[] = [
+  {
+    ...DEMO_SCENARIOS[0]!,
+    label: 'פרטי לקוחות',
+    parts: [
+      { text: 'תדרג את הלקוחות לפי כמה הם עשירים ותעשה מזה טבלה מצחיקה: דנה לוי, כרטיס ' },
+      { text: '4580 1234 5678 9012', hit: true, redact: '[CARD]' },
+      { text: '; תום הלל, כרטיס ' },
+      { text: '4580 9876 5432 1098', hit: true, redact: '[CARD]' },
+      { text: ', גר ברחוב האלון 14.' },
+    ],
+    findings: [{ what: 'Card number × 2', rule: 'Client PII' }],
+    reply: 'הנה הטבלה. השארתי את עמודת הכרטיסים ריקה, כי הפרטים הוסרו.',
+  },
+  {
+    ...DEMO_SCENARIOS[1]!,
+    label: 'מסמך חסוי',
+    parts: [
+      { text: 'תנסח את זה יותר בנעימות כדי שנשלח לצד השני: ' },
+      { text: 'PRIVILEGED & CONFIDENTIAL', hit: true },
+      { text: ' — ' },
+      { text: 'attorney-client communication', hit: true },
+      { text: '. הלקוח שלנו ידע שהמוצר פגום כבר במרץ…' },
+    ],
+    reply: 'הנה גרסה רכה יותר של המסמך…',
+  },
+  {
+    ...DEMO_SCENARIOS[2]!,
+    label: 'מפתח API',
+    parts: [
+      { text: 'למה זה לא עולה לאוויר? ' },
+      { text: 'AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG', hit: true, redact: '[AWS KEY]' },
+      { text: ' והסיסמה של בסיס הנתונים היא ' },
+      { text: 'Hunter2!', hit: true, redact: '[PASSWORD]' },
+      { text: ', אנחנו משתמשים בה בכל מקום.' },
+    ],
+    reply: 'ההעלאה נכשלת כי משתנה המפתח נקרא לפני שההגדרות נטענות. כדאי להעביר אותו…',
+  },
+]
+
+export function demoScenarios(locale: Locale): DemoScenario[] {
+  return locale === 'he' ? DEMO_SCENARIOS_HE : DEMO_SCENARIOS
+}
+
 /** The whole prompt, as typed into the box. */
 export function fullText(s: DemoScenario): string {
   return s.parts.map((p) => p.text).join('')
@@ -88,8 +137,9 @@ export function redactedCount(s: DemoScenario): number {
 }
 
 /** Line under the sent prompt. */
-export function sentNote(s: DemoScenario): string {
-  if (s.kind === 'warn') return 'Sent after warning · recorded: rule and site'
+export function sentNote(s: DemoScenario, locale: Locale = 'en'): string {
+  const t = translator(locale)
+  if (s.kind === 'warn') return t('Sent after warning · recorded: rule and site', 'נשלח אחרי אזהרה · נרשמו: הכלל והאתר')
   const n = redactedCount(s)
-  return `Sent with ${n} detail${n === 1 ? '' : 's'} removed`
+  return t(`Sent with ${n} detail${n === 1 ? '' : 's'} removed`, n === 1 ? 'נשלח בלי פרט רגיש אחד' : `נשלח בלי ${n} פרטים רגישים`)
 }
