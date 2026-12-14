@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import { PRETZEL_VISIBLE } from '@/lib/config'
 
 export const metadata: Metadata = {
   title: 'Page not found',
@@ -19,9 +20,9 @@ export default function NotFound() {
             className="rounded-xl bg-btn px-7 py-3 text-[14px] font-bold text-btn-fg transition hover:opacity-90">
             Back to home
           </Link>
-          <Link href="/solutions"
+          <Link href={PRETZEL_VISIBLE ? '/solutions' : '/nora'}
             className="rounded-xl border border-line bg-fill px-7 py-3 text-[14px] font-semibold text-ink transition hover:bg-line">
-            Browse solutions →
+            {PRETZEL_VISIBLE ? 'Browse solutions' : 'Meet Nora'} →
           </Link>
         </div>
       </div>

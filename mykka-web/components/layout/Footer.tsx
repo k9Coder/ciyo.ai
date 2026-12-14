@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { CookieSettingsButton } from '@/components/CookieConsent'
-import { DESKTOP_DOWNLOADS_ENABLED, DISCORD_URL } from '@/lib/config'
+import { DESKTOP_DOWNLOADS_ENABLED, DISCORD_URL, PRETZEL_VISIBLE } from '@/lib/config'
 import { noraCta } from '@/lib/cta'
 import { translator, type Locale } from '@/lib/i18n'
 import { LocaleLink } from './LocaleLink'
@@ -12,6 +12,12 @@ type FooterLink = readonly [label: string, href: string]
 function footerLinks(locale: Locale): ReadonlyArray<readonly [group: string, links: readonly FooterLink[]]> {
   const t = translator(locale)
   const nora = noraCta(locale)
+  if (!PRETZEL_VISIBLE) {
+    return [
+      [t('Nora', 'נורה'), [[t('Overview', 'סקירה'), '/nora'], [t('Pricing', 'מחירים'), '/pricing'], [t('Watch the video', 'לצפייה בסרטון'), '/nora#video'], [t("What's new", 'מה חדש'), '/nora#new'], [nora.label, nora.href]]],
+      [t('Company', 'החברה'), [[t('Contact', 'יצירת קשר'), 'mailto:hello@mykka.ai']]],
+    ]
+  }
   return [
     ['Pretzel', [[t('Overview', 'סקירה'), '/pretzel'], [t('Browser extension', 'תוסף לדפדפן'), '/product#extension'], [t('Desktop app', 'אפליקציה למחשב'), '/product#desktop'], [t('Admin console', 'קונסולת ניהול'), '/product#console'], [t('Assistant', 'עוזר'), '/product#assistant']]],
     [t('Nora', 'נורה'), [[t('Overview', 'סקירה'), '/nora'], [t('Watch the video', 'לצפייה בסרטון'), '/nora#video'], [t("What's new", 'מה חדש'), '/nora#new'], [nora.label, nora.href]]],
@@ -56,7 +62,7 @@ export function Footer() {
           ))}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5 text-[13px] text-muted">
-          <span>mykka.ai · {t('Pretzel and Nora', 'Pretzel ונורה')} · © {new Date().getFullYear()}</span>
+          <span>mykka.ai · {PRETZEL_VISIBLE ? t('Pretzel and Nora', 'Pretzel ונורה') : t('Nora', 'נורה')} · © {new Date().getFullYear()}</span>
           <div className="flex flex-wrap items-center gap-5">
             <LocaleLink locale={locale} href="/privacy" className="hover:text-ink">{t('Privacy', 'פרטיות')}</LocaleLink>
             <LocaleLink locale={locale} href="/terms" className="hover:text-ink">{t('Terms', 'תנאי שימוש')}</LocaleLink>
