@@ -199,6 +199,16 @@ Pretzel pages are off the site (see `app/README.md`, "Pretzel is hidden"). Their
 
 Open: `/privacy` and `/terms` describe Pretzel only. Nora's app has its own privacy page, but mykka.ai does not link to one for Nora. **Legal review required.**
 
+## 2026-12-14 Nora pages per business, search and AI answers
+
+| Claim | Location | Status |
+|---|---|---|
+| Service length, break between appointments, hours of notice for cancelling | `lib/nora-business.ts` | Code-backed in the Nora repo: `durationMinutes`, `bufferBetweenAppointmentsMinutes`, `cancellationNoticeHours` (`calendarBookingSkill.ts`). |
+| Customer chooses a staff member, a calendar for each | `lib/nora-business.ts` (barbershops) | Code-backed: `multiStaff`. Barbershops and Studios packages only. |
+| Class sign-up, limit on places, waitlist with offers, fixed weekly places the owner approves, message when a class is cancelled | `lib/nora-business.ts` (studios) | Code-backed: `groupClassesSkill.ts`, `classService.ts`. No write of class sign-ups to Google Calendar was found, so the studio page does not claim it. |
+| Not a medical records system; no memberships or payments | `lib/nora-business.ts` | Limits, stated on purpose. Remove only if the product changes. |
+| Not one of the other products called Nora | `lib/nora-business.ts` FAQ, `public/llms-nora.txt` | Other companies use the name (seen in Google results 2026-12-14). Trademark position not checked: **legal review advised**. |
+
 ## Release checklist
 
 Before publishing a claim change:

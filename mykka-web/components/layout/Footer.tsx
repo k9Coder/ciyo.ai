@@ -4,6 +4,7 @@ import { CookieSettingsButton } from '@/components/CookieConsent'
 import { DESKTOP_DOWNLOADS_ENABLED, DISCORD_URL, PRETZEL_VISIBLE } from '@/lib/config'
 import { noraCta } from '@/lib/cta'
 import { translator, type Locale } from '@/lib/i18n'
+import { NORA_BUSINESS_SLUGS, noraBusinesses } from '@/lib/nora-business'
 import { LocaleLink } from './LocaleLink'
 import { useLocale } from './LocaleRoot'
 
@@ -15,6 +16,7 @@ function footerLinks(locale: Locale): ReadonlyArray<readonly [group: string, lin
   if (!PRETZEL_VISIBLE) {
     return [
       [t('Nora', 'נורה'), [[t('Overview', 'סקירה'), '/nora'], [t('Pricing', 'מחירים'), '/pricing'], [t('Watch the video', 'לצפייה בסרטון'), '/nora#video'], [t("What's new", 'מה חדש'), '/nora#new'], [nora.label, nora.href]]],
+      [t('Nora for', 'נורה לעסקים'), NORA_BUSINESS_SLUGS.map((slug) => [noraBusinesses(locale)[slug].name, `/nora/${slug}`] as const)],
       [t('Company', 'החברה'), [[t('Contact', 'יצירת קשר'), 'mailto:hello@mykka.ai']]],
     ]
   }

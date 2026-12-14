@@ -1,8 +1,11 @@
+import Link from 'next/link'
 import { BellRing, CalendarCheck2, CalendarDays, MessageCircle, Play, type LucideIcon } from 'lucide-react'
 import { WhatsAppPhone } from '@/components/hub/WhatsAppMock'
+import { FAQ } from '@/components/sections/FAQ'
 import { NoraPlans } from '@/components/sections/NoraPlans'
 import { noraCta } from '@/lib/cta'
-import { translator, type Locale } from '@/lib/i18n'
+import { localizedPath, translator, type Locale } from '@/lib/i18n'
+import { NORA_BUSINESS_SLUGS, noraBusinesses, noraFaq } from '@/lib/nora-business'
 
 // Appointment, calendar and client management only: Nora declines general AI requests, as Meta's
 // WhatsApp Business rules require. Keep in step with CONTENT_CLAIMS.md.
@@ -29,7 +32,8 @@ function content(locale: Locale) {
     ['0:28', t('Sick day? Cancel it all, every customer is told', 'חולים? מבטלים יום שלם, וכל הלקוחות מקבלים הודעה')],
     ['0:35', t('Prefer to approve yourself? One tap', 'רוצים לאשר כל תור לבד? בלחיצה אחת')],
   ] as const
-  const madeFor = t(['Barbershops', 'Beauty clinics', 'Coaches', 'Dentists'], ['מספרות', 'קליניקות יופי', 'מאמנים', 'רופאי שיניים'])
+  // Businesses without a page of their own. The ones with a page come from noraBusinesses().
+  const madeFor = t(['Coaches', 'Dentists'], ['מאמנים', 'רופאי שיניים'])
   // Newest first. Shipped features only — this list grows as Nora does.
   const whatsNew = [
     t('Understands images, and voice notes in every package above Basic', 'מבינה תמונות, ובכל חבילה מעל בסיס גם הודעות קוליות'),
@@ -50,15 +54,15 @@ export function NoraPage({ locale }: { locale: Locale }) {
         <div className="flex flex-col gap-[22px]">
           <div className="flex items-center gap-2 font-mono text-[13px] text-brand">
             <span className="size-[7px] rounded-full bg-brand" />
-            {t('WhatsApp appointment, calendar and client management', 'ניהול תורים, יומן ולקוחות בוואטסאפ')}
+            {t('Appointment booking on WhatsApp for service businesses', 'מערכת לניהול תורים בוואטסאפ לעסקים')}
           </div>
           <h1 className="m-0 text-balance text-[clamp(40px,5.4vw,64px)] font-semibold leading-[1.02] tracking-[-0.035em]">
             {t('Your business answers on WhatsApp. Even at 2am.', 'העסק שלכם עונה בוואטסאפ. גם בשתיים בלילה.')}
           </h1>
           <p className="m-0 max-w-[540px] text-pretty text-[19px] leading-[1.5] text-muted">
             {t(
-              'Customers book, move and cancel appointments in the chat, with no app or link to open. It all syncs with your Google Calendar. In Hebrew or English.',
-              'הלקוחות קובעים, מזיזים ומבטלים תורים בצ׳אט, בלי אפליקציה ובלי קישור. הכול מסתנכרן עם יומן Google שלכם. בעברית או באנגלית.',
+              'Nora is an AI assistant that books for you. Customers book, move and cancel appointments in the chat, with no app or link to open. It all syncs with your Google Calendar. In Hebrew or English.',
+              'נורה היא עוזרת AI שקובעת תורים במקומכם. הלקוחות קובעים, מזיזים ומבטלים בצ׳אט, בלי אפליקציה ובלי קישור. הכול מסתנכרן עם יומן Google שלכם. בעברית או באנגלית.',
             )}
           </p>
           <div className="flex flex-wrap gap-2.5">
@@ -71,7 +75,7 @@ export function NoraPage({ locale }: { locale: Locale }) {
             </a>
           </div>
         </div>
-        <div className="flex justify-center">
+        <div className="flex min-w-0 justify-center">
           <WhatsAppPhone locale={locale} />
         </div>
       </section>
@@ -143,6 +147,13 @@ export function NoraPage({ locale }: { locale: Locale }) {
       <section className="mx-auto flex max-w-[1200px] flex-col gap-6 px-6 py-[72px]">
         <h2 className="m-0 text-[clamp(30px,3.4vw,40px)] font-semibold tracking-[-0.03em]">{t('Made for', 'למי זה מתאים')}</h2>
         <ul className="m-0 flex list-none flex-wrap gap-3 p-0 text-[18px]">
+          {NORA_BUSINESS_SLUGS.map((slug) => (
+            <li key={slug}>
+              <Link href={localizedPath(`/nora/${slug}`, locale)} className="block rounded-btn border border-line bg-surface px-5 py-3 hover:border-brand">
+                {noraBusinesses(locale)[slug].name} <span className="text-brand" aria-hidden="true">{t('→', '←')}</span>
+              </Link>
+            </li>
+          ))}
           {madeFor.map((who) => (
             <li key={who} className="rounded-btn border border-line bg-surface px-5 py-3">{who}</li>
           ))}
@@ -152,6 +163,7 @@ export function NoraPage({ locale }: { locale: Locale }) {
       <section id="pricing" className="mx-auto flex max-w-[1200px] scroll-mt-16 flex-col gap-6 px-6 pb-[72px]">
         <h2 className="m-0 text-[clamp(30px,3.4vw,40px)] font-semibold tracking-[-0.03em]">{t('Pricing', 'מחירים')}</h2>
         <NoraPlans locale={locale} />
+        <div className="max-w-[800px]"><FAQ title={t('Common questions', 'שאלות נפוצות')} items={noraFaq(locale)} /></div>
       </section>
 
       <section id="new" className="bg-[#18201c] text-[#f6f7f5]">
