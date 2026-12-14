@@ -1,5 +1,6 @@
 import { BellRing, CalendarCheck2, CalendarDays, MessageCircle, Play, type LucideIcon } from 'lucide-react'
 import { WhatsAppPhone } from '@/components/hub/WhatsAppMock'
+import { NoraPlans } from '@/components/sections/NoraPlans'
 import { noraCta } from '@/lib/cta'
 import { translator, type Locale } from '@/lib/i18n'
 
@@ -14,7 +15,7 @@ function content(locale: Locale) {
     { Icon: CalendarCheck2, title: t('Runs your schedule by message', 'מנהלת את היומן בהודעה'), body: t('Check your day, approve bookings with one tap, or cancel a whole day and Nora tells every customer.', 'בודקים מה יש היום, מאשרים תורים בלחיצה, או מבטלים יום שלם ונורה מודיעה לכל הלקוחות.') },
   ]
   const steps = [
-    [t('We set up your WhatsApp number', 'מחברים לכם מספר וואטסאפ'), t('In the pilot, we connect a dedicated number for your business together with you.', 'בפיילוט אנחנו מחברים יחד איתכם מספר ייעודי לעסק.')],
+    [t('We set up your WhatsApp number', 'מחברים לכם מספר וואטסאפ'), t('We connect a dedicated number for your business together with you.', 'אנחנו מחברים יחד איתכם מספר ייעודי לעסק.')],
     [t('Connect Google Calendar', 'מחברים את יומן Google'), t('Set your services, hours and durations.', 'מגדירים שירותים, שעות ומשך לכל תור.')],
     [t('Nora takes the bookings', 'נורה קובעת את התורים'), t('When a customer asks for a person, Nora alerts you and steps back.', 'כשלקוח מבקש לדבר עם בן אדם, נורה מעדכנת אתכם ומפנה את מקומה.')],
   ] as const
@@ -31,7 +32,7 @@ function content(locale: Locale) {
   const madeFor = t(['Barbershops', 'Beauty clinics', 'Coaches', 'Dentists'], ['מספרות', 'קליניקות יופי', 'מאמנים', 'רופאי שיניים'])
   // Newest first. Shipped features only — this list grows as Nora does.
   const whatsNew = [
-    t('Understands voice notes and images', 'מבינה הודעות קוליות ותמונות'),
+    t('Understands images, and voice notes in every package above Basic', 'מבינה תמונות, ובכל חבילה מעל בסיס גם הודעות קוליות'),
     t('Cancel a whole day and every customer is told', 'מבטלים יום שלם, וכל הלקוחות מקבלים הודעה'),
     t('Approve or reject bookings with one tap', 'מאשרים או דוחים תורים בלחיצה אחת'),
     t('Hebrew and English, in your time zone', 'עברית ואנגלית, באזור הזמן שלכם'),
@@ -120,7 +121,7 @@ export function NoraPage({ locale }: { locale: Locale }) {
 
       <section className="bg-brand-soft">
         <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-6 py-16">
-          <h2 className="m-0 text-[clamp(30px,3.4vw,40px)] font-semibold tracking-[-0.03em]">{t('How the pilot works', 'איך הפיילוט עובד')}</h2>
+          <h2 className="m-0 text-[clamp(30px,3.4vw,40px)] font-semibold tracking-[-0.03em]">{t('How to get started', 'איך מתחילים')}</h2>
           <ol className="m-0 grid list-none gap-8 p-0 md:grid-cols-3">
             {steps.map(([title, body], i) => (
               <li key={title} className="flex flex-col gap-2">
@@ -146,6 +147,11 @@ export function NoraPage({ locale }: { locale: Locale }) {
             <li key={who} className="rounded-btn border border-line bg-surface px-5 py-3">{who}</li>
           ))}
         </ul>
+      </section>
+
+      <section id="pricing" className="mx-auto flex max-w-[1200px] scroll-mt-16 flex-col gap-6 px-6 pb-[72px]">
+        <h2 className="m-0 text-[clamp(30px,3.4vw,40px)] font-semibold tracking-[-0.03em]">{t('Pricing', 'מחירים')}</h2>
+        <NoraPlans locale={locale} />
       </section>
 
       <section id="new" className="bg-[#18201c] text-[#f6f7f5]">

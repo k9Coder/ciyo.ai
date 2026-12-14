@@ -1,0 +1,18 @@
+# mykka.ai
+
+> mykka.ai builds focused AI products. Nora is a WhatsApp appointment, calendar and client management system for service businesses. Customers book, move and cancel in chat, and it all syncs with Google Calendar, in Hebrew and English.
+
+## Nora
+
+- [Nora](https://mykka.ai/nora): For barbershops, beauty clinics, coaches, dentists and studios. Booking into Google Calendar, reminders, answers from the owner's FAQ, and schedule changes by message for the owner. Not a general-purpose AI assistant. Each business gets a dedicated WhatsApp number set up with mykka.ai; connecting an existing number is not available yet and depends on Meta's approval.
+- [Pricing](https://mykka.ai/pricing): Per business per month, before VAT, with no setup fee. Basic ₪199, Pro ₪349, Barbershops ₪399, Studios ₪399. Each package has a monthly limit on AI use.
+
+## Hebrew pages
+
+- [mykka.ai in Hebrew](https://mykka.ai/he)
+- [Nora in Hebrew](https://mykka.ai/he/nora)
+- [Pricing in Hebrew](https://mykka.ai/he/pricing)
+
+## Contact
+
+- hello@mykka.ai

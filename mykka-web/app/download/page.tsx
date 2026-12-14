@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { DESKTOP_DOWNLOADS_ENABLED } from '@/lib/config'
+import { DESKTOP_DOWNLOADS_ENABLED, PRETZEL_VISIBLE } from '@/lib/config'
 import { buildSocialMetadata } from '@/lib/metadata'
 import { DownloadClient } from './DownloadClient'
 import { getDownloads, type Downloads } from './getDownloads'
@@ -12,6 +12,8 @@ const NO_DOWNLOADS: Downloads = { version: null, macArm: null, macIntel: null, w
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
+  // Open to existing Pretzel users, but kept out of search while Pretzel is hidden.
+  ...(!PRETZEL_VISIBLE && { robots: { index: false } }),
   title: DESKTOP_DOWNLOADS_ENABLED
     ? 'Download Pretzel — Chrome extension and desktop app'
     : 'Download Pretzel — Chrome extension',

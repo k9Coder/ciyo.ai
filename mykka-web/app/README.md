@@ -29,7 +29,7 @@ The `app/` directory owns public pages, route metadata, sitemap generation, robo
 | `/nora` | `nora/page.tsx`, `../components/hub/WhatsAppMock.tsx` | Nora product page: hero with WhatsApp mock, promo video with a moment list (`public/videos/nora-promo.mp4`, Hebrew: `nora-promo-he.mp4`), skills, setup steps, audiences, "What's new" list, CTA. Nora CTAs come from `noraCta()` in `lib/cta.ts`: email until `NORA_LIVE` in `lib/config.ts` is flipped, then `NORA_URL` (`https://nora.mykka.ai`). |
 | `/he`, `/he/nora`, `/he/pretzel`, `/he/product`, `/he/solutions`, `/he/solutions/[industry]`, `/he/pricing`, `/he/security` | `he/**/page.tsx` | Hebrew, right to left. Same page bodies as the English routes. Unknown `/he/*` addresses get the Hebrew 404 (`he/[...missing]`, `he/not-found.tsx`). |
 | `/product` | `product/page.tsx`, `../components/product/ProductMocks.tsx` | Four anchored sections (`#extension`, `#desktop`, `#console`, `#assistant`) with illustrative mock-ups, plus the Q&A cards and their FAQPage JSON-LD. |
-| `/pricing` | `pricing/page.tsx`, `../components/pages/PricingPage.tsx` | Client-side monthly/annual price toggle and plan claims. |
+| `/pricing` | `pricing/page.tsx`, `../components/pages/NoraPricingPage.tsx`, `../components/pages/PricingPage.tsx` | Nora's packages (`../lib/nora-pricing.ts`, also on `/nora#pricing`) while Pretzel is hidden; Pretzel's plans when it is shown. |
 | `/solutions` | `solutions/page.tsx` | Links to four supported industry slugs. |
 | `/solutions/[industry]` | `solutions/[industry]/page.tsx` | Static params: `healthcare`, `legal`, `fintech`, `engineering`; unknown slugs return 404. |
 | `/security` | `security/page.tsx`, `../components/sections/FAQ.tsx` | Security, compliance, data handling, and response-time claims; visible FAQ accordion and matching FAQPage JSON-LD. |
@@ -41,6 +41,15 @@ The `app/` directory owns public pages, route metadata, sitemap generation, robo
 | `/accessibility` | `accessibility/page.tsx` | Hebrew and English accessibility statement. |
 | `/robots.txt` | `robots.ts` | Allows all user agents and points to the sitemap. |
 | `/sitemap.xml` | `sitemap.ts` | Static route list plus every blog post. |
+
+## Pretzel is hidden
+
+Since 2026-12-14 the site does not offer Pretzel. `NEXT_PUBLIC_SHOW_PRETZEL=true` at build time brings it back. While it is off:
+
+- `/pretzel`, `/product`, `/solutions`, `/about`, `/blog`, `/feed.xml` and `/themis`, with everything under them and their `/he` versions, redirect (temporarily) to the home page of the same language. The list is in `lib/pretzel-paths.ts`.
+- `/security` and `/download` stay open for existing Pretzel users, because the console and the desktop app link to them. They are out of the menus and the sitemap, and `noindex`.
+- `/privacy` and `/terms` are unchanged.
+- The header, footer, home page, default metadata, share image and `/llms.txt` (served from `public/llms-nora.txt`) mention only Nora.
 
 ## Shared layout and navigation
 
