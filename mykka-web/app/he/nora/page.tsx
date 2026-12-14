@@ -6,7 +6,7 @@ import { buildSocialMetadata } from '@/lib/metadata'
 import { noraJsonLd } from '@/lib/nora-jsonld'
 
 const DESCRIPTION =
-  'נורה קובעת, מזיזה ומבטלת תורים בוואטסאפ במקומכם, ומסתנכרנת עם יומן Google. למספרות, קליניקות, סטודיו ועסקים נותני שירות. מ-₪199 לחודש בתוספת מע״מ.'
+  'נורה קובעת, מזיזה ומבטלת תורים בוואטסאפ במקומכם, ומסתנכרנת עם יומן Google. למספרות, קוסמטיקאיות, קליניקות וסטודיו. 14 יום חינם, מ-₪99 בפיילוט (₪149 רגיל).'
 
 export const metadata: Metadata = {
   title: { absolute: 'נורה: מערכת לקביעת תורים בוואטסאפ לעסקים | mykka.ai' },
