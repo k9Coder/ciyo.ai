@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { BellRing, CalendarCheck2, CalendarDays, MessageCircle, Play, type LucideIcon } from 'lucide-react'
 import { WhatsAppPhone } from '@/components/hub/WhatsAppMock'
 import { FAQ } from '@/components/sections/FAQ'
+import { NoraDashboard } from '@/components/sections/NoraDashboard'
 import { NoraPlans } from '@/components/sections/NoraPlans'
 import { noraCta } from '@/lib/cta'
 import { localizedPath, translator, type Locale } from '@/lib/i18n'
@@ -122,6 +123,8 @@ export function NoraPage({ locale }: { locale: Locale }) {
           ))}
         </div>
       </section>
+
+      <NoraDashboard locale={locale} />
 
       <section className="bg-brand-soft">
         <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-6 py-16">
