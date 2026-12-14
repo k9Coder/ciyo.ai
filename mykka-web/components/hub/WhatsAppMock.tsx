@@ -6,6 +6,14 @@ import { translator, type Locale } from '@/lib/i18n'
 // The WhatsApp colours are deliberately fixed, not theme tokens, so it reads as WhatsApp in both themes.
 type Message = { from: 'customer' | 'nora'; text: string }
 
+/** Another business's conversation. Without `messages`, the barbershop one is shown. */
+export interface Example {
+  business: string
+  label: string
+  note: string
+  messages?: Message[]
+}
+
 const SHORT: Record<Locale, Message[]> = {
   en: [
     { from: 'customer', text: 'Hi, any slot tomorrow for a haircut + beard?' },
@@ -36,10 +44,10 @@ const FULL: Record<Locale, Message[]> = {
   ],
 }
 
-export function ChatBubbles({ full = false, locale = 'en' }: { full?: boolean; locale?: Locale }) {
+export function ChatBubbles({ full = false, locale = 'en', messages }: { full?: boolean; locale?: Locale; messages?: Message[] }) {
   return (
     <div className="flex flex-col gap-2 text-[15px] leading-[1.4] text-[#111b21]">
-      {(full ? FULL : SHORT)[locale].map((m, i) => (
+      {(messages ?? (full ? FULL : SHORT)[locale]).map((m, i) => (
         <div key={i}
           className={`max-w-[80%] whitespace-pre-line rounded-[10px] px-3 py-2 ${m.from === 'customer' ? 'self-end bg-[#d9fdd3]' : 'self-start bg-white'}`}>
           {m.text}
@@ -49,25 +57,25 @@ export function ChatBubbles({ full = false, locale = 'en' }: { full?: boolean; l
   )
 }
 
-export function WhatsAppPhone({ locale = 'en' }: { locale?: Locale }) {
+export function WhatsAppPhone({ locale = 'en', example }: { locale?: Locale; example?: Example }) {
   const t = translator(locale)
   return (
-    <div role="img" aria-label={t('Example: Nora books a haircut appointment for a customer on WhatsApp', 'דוגמה: נורה קובעת ללקוח תור לתספורת בוואטסאפ')}
+    <div role="img" aria-label={example?.label ?? t('Example: Nora books a haircut appointment for a customer on WhatsApp', 'דוגמה: נורה קובעת ללקוח תור לתספורת בוואטסאפ')}
       className="w-[340px] max-w-full rounded-[40px] bg-[#18201c] p-3 shadow-(--shadow)">
       <div className="overflow-hidden rounded-[30px] bg-[#ece5dd]">
         <div className="flex items-center gap-2.5 bg-[#1f6b4f] px-[18px] py-4 text-white">
           <Image src="/images/nora-icon.png" alt="" width={36} height={36} className="rounded-full" />
           <div className="flex flex-col">
-            <span className="text-[16px] font-semibold">{t('Shalom Barbershop', 'מספרת שלום')}</span>
+            <span className="text-[16px] font-semibold">{example?.business ?? t('Shalom Barbershop', 'מספרת שלום')}</span>
             <span className="text-[12px] text-[#cfe5d9]">{t('Business account', 'חשבון עסקי')}</span>
           </div>
         </div>
         <div className="flex min-h-[380px] flex-col gap-2 p-4">
-          <ChatBubbles full locale={locale} />
+          <ChatBubbles full locale={locale} messages={example?.messages} />
           <div
             className="mt-2.5 flex items-center gap-2.5 self-center rounded-xl bg-white px-3.5 py-2.5 text-[13px] text-[#111b21] shadow-[0_4px_14px_rgba(24,32,28,0.1)]">
             <CalendarCheck size={18} className="text-[#1f6b4f]" aria-hidden="true" />
-            {t('Nora added a booking to the calendar', 'נורה הוסיפה תור ליומן')}
+            {example?.note ?? t('Nora added a booking to the calendar', 'נורה הוסיפה תור ליומן')}
           </div>
         </div>
       </div>
