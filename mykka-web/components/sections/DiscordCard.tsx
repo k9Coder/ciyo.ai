@@ -1,6 +1,8 @@
 import { DISCORD_URL } from '@/lib/config'
+import { translator, type Locale } from '@/lib/i18n'
 
-export function DiscordCard() {
+export function DiscordCard({ locale = 'en' }: { locale?: Locale }) {
+  const t = translator(locale)
   return (
     <section className="mx-auto max-w-[1200px] px-6 pb-6">
       <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer"
@@ -12,13 +14,16 @@ export function DiscordCard() {
         </span>
         <span className="flex min-w-0 flex-col gap-1.5">
           <span className="text-[clamp(20px,2.2vw,26px)] font-semibold leading-[1.2] tracking-[-0.02em]">
-            Join the pilot community on Discord
+            {t('Join the pilot community on Discord', 'הצטרפו לקהילת הפיילוט ב-Discord')}
           </span>
           <span className="text-[16px] leading-[1.5] text-muted">
-            Talk to the team building Pretzel, share the rules that work for you, and vote on what we build next.
+            {t(
+              'Talk to the team building Pretzel, share the rules that work for you, and vote on what we build next.',
+              'מדברים עם הצוות שבונה את Pretzel, משתפים כללים שעובדים לכם ומצביעים על מה שנבנה הלאה.',
+            )}
           </span>
         </span>
-        <span className="whitespace-nowrap rounded-btn bg-btn px-5 py-3 text-[16px] font-medium text-btn-fg">Join Discord ↗</span>
+        <span className="whitespace-nowrap rounded-btn bg-btn px-5 py-3 text-[16px] font-medium text-btn-fg">{t('Join Discord', 'הצטרפות ל-Discord')} ↗</span>
       </a>
     </section>
   )

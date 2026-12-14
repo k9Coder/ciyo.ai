@@ -1,3 +1,4 @@
+import { HEBREW_PATHS, languageAlternates } from '@/lib/i18n'
 import { getAllPosts } from '@/lib/posts'
 import type { MetadataRoute } from 'next'
 
@@ -5,9 +6,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Static routes with approximate last-modified dates to avoid unnecessary recrawling.
   // Update the date here when a page's content changes significantly.
   const staticRoutes: Array<{ url: string; lastModified: Date }> = [
-    { url: 'https://mykka.ai/',                              lastModified: new Date('2026-12-09') },
-    { url: 'https://mykka.ai/pretzel',                       lastModified: new Date('2026-12-09') },
-    { url: 'https://mykka.ai/nora',                          lastModified: new Date('2026-12-09') },
+    { url: 'https://mykka.ai/',                              lastModified: new Date('2026-12-14') },
+    { url: 'https://mykka.ai/pretzel',                       lastModified: new Date('2026-12-14') },
+    { url: 'https://mykka.ai/nora',                          lastModified: new Date('2026-12-14') },
     { url: 'https://mykka.ai/product',                       lastModified: new Date('2026-12-06') },
     { url: 'https://mykka.ai/download',                      lastModified: new Date('2026-12-06') },
     { url: 'https://mykka.ai/pricing',                       lastModified: new Date('2026-12-06') },
@@ -30,5 +31,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(p.date),
   }))
 
-  return [...staticRoutes, ...posts]
+  // Pages in both languages are listed once per language, each pointing at the other.
+  const bilingual = HEBREW_PATHS.map((path) => ({ path, languages: languageAlternates(path) }))
+  const english = staticRoutes.map((route) => {
+    const languages = bilingual.find((b) => b.languages.en === route.url)?.languages
+    return languages ? { ...route, alternates: { languages } } : route
+  })
+  const hebrew = bilingual.map(({ languages }) => ({
+    url: languages.he,
+    lastModified: new Date('2026-12-14'),
+    alternates: { languages },
+  }))
+
+  return [...english, ...hebrew, ...posts]
 }
