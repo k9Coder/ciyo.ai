@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { Locale } from './i18n'
 
 export const SITE_URL = 'https://mykka.ai'
 
@@ -14,6 +15,7 @@ interface SocialMetadataInput {
   description: string
   path?: string
   type?: 'website' | 'article'
+  locale?: Locale
 }
 
 /**
@@ -26,12 +28,13 @@ export function buildSocialMetadata({
   description,
   path = '/',
   type = 'website',
+  locale = 'en',
 }: SocialMetadataInput): Pick<Metadata, 'openGraph' | 'twitter'> {
   const url = path === '/' ? SITE_URL : `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`
   return {
     openGraph: {
       type,
-      locale: 'en_US',
+      locale: locale === 'he' ? 'he_IL' : 'en_US',
       siteName: 'mykka.ai',
       url,
       title,
