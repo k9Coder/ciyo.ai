@@ -1,7 +1,7 @@
 import { localizedPath, translator, type Locale } from './i18n'
 import { SITE_URL } from './metadata'
 import { noraBusinesses, noraFaq, type NoraBusinessSlug } from './nora-business'
-import { noraPlans, noraPricingFaq } from './nora-pricing'
+import { activePlanPrice, noraPlans, noraPricingFaq } from './nora-pricing'
 import type { PricingFaqItem } from './pricing-faq'
 
 /** Structured data for search engines and AI assistants. Both languages describe the same company and product. */
@@ -34,14 +34,17 @@ function nora(locale: Locale, description: string, planIds?: readonly string[]) 
     description,
     url: pageUrl('/nora', locale),
     publisher: { '@type': 'Organization', '@id': ORG_ID, name: 'mykka.ai', url: SITE_URL },
-    offers: noraPlans(locale).filter(({ id }) => !planIds || planIds.includes(id)).map(({ name, price }) => ({
-      '@type': 'Offer',
-      name,
-      price: String(price),
-      priceCurrency: 'ILS',
-      url: pageUrl('/pricing', locale),
-      priceSpecification: { '@type': 'UnitPriceSpecification', price: String(price), priceCurrency: 'ILS', unitCode: 'MON', valueAddedTaxIncluded: false },
-    })),
+    offers: noraPlans(locale).filter(({ id }) => !planIds || planIds.includes(id)).map((plan) => {
+      const offerPrice = activePlanPrice(plan)
+      return {
+        '@type': 'Offer',
+        name: plan.name,
+        price: String(offerPrice),
+        priceCurrency: 'ILS',
+        url: pageUrl('/pricing', locale),
+        priceSpecification: { '@type': 'UnitPriceSpecification', price: String(offerPrice), priceCurrency: 'ILS', unitCode: 'MON', valueAddedTaxIncluded: false },
+      }
+    }),
   }
 }
 

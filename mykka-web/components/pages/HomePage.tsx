@@ -12,7 +12,7 @@ function shippingLog(locale: Locale) {
   const t = translator(locale)
   const nora = t('Nora', 'נורה')
   return [
-    [nora, t('Understands images, and voice notes in every package above Basic', 'מבינה תמונות, ובכל חבילה מעל בסיס גם הודעות קוליות')],
+    [nora, t('Understands images and voice notes across all packages', 'מבינה תמונות והודעות קוליות בכל החבילות')],
     [nora, t('Cancel a whole day and every customer is told', 'מבטלים יום שלם, וכל הלקוחות מקבלים הודעה')],
     [nora, t('Approve or reject bookings with one tap', 'מאשרים או דוחים תורים בלחיצה אחת')],
     ...(PRETZEL_VISIBLE ? [['Pretzel', t('AI Policy Assistant in Pretzel Console', 'עוזר מדיניות AI ב-Pretzel Console')] as const] : []),

@@ -9,13 +9,13 @@ import { noraPricingJsonLd } from '@/lib/nora-jsonld'
 import { pilotFaq } from '@/lib/pricing-faq'
 
 const NORA_DESCRIPTION =
-  'Nora books appointments on WhatsApp for service businesses, from ₪199 a month plus VAT, with no setup fee. Packages for barbershops and studios too.'
+  'Nora books appointments on WhatsApp for service businesses. 14-day free trial, from ₪99/mo in launch pilot (₪149 standard) plus VAT, no setup fee.'
 
 const noraMetadata: Metadata = {
-  title: { absolute: 'Nora pricing: WhatsApp booking from ₪199 a month | mykka.ai' },
+  title: { absolute: 'Nora pricing: WhatsApp booking from ₪99/mo pilot | mykka.ai' },
   description: NORA_DESCRIPTION,
   alternates: { canonical: 'https://mykka.ai/pricing', languages: languageAlternates('/pricing') },
-  ...buildSocialMetadata({ title: 'Nora pricing: WhatsApp booking from ₪199 a month', description: NORA_DESCRIPTION, path: '/pricing' }),
+  ...buildSocialMetadata({ title: 'Nora pricing: WhatsApp booking from ₪99/mo pilot', description: NORA_DESCRIPTION, path: '/pricing' }),
 }
 
 const pretzelMetadata: Metadata = IS_PILOT_MODE

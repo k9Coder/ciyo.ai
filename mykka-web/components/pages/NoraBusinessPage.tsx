@@ -6,7 +6,7 @@ import { noraCta } from '@/lib/cta'
 import { localizedPath, translator, type Locale } from '@/lib/i18n'
 import { NORA_BUSINESS_SLUGS, noraBusinesses, type NoraBusinessSlug } from '@/lib/nora-business'
 import { noraBusinessJsonLd } from '@/lib/nora-jsonld'
-import { noraPlans } from '@/lib/nora-pricing'
+import { NORA_PILOT_ACTIVE, noraPlans } from '@/lib/nora-pricing'
 
 const H2 = 'm-0 text-[clamp(30px,3.4vw,40px)] font-semibold tracking-[-0.03em]'
 
@@ -56,7 +56,17 @@ export function NoraBusinessPage({ locale, business }: { locale: Locale; busines
           {plans.flatMap((plan) => b.plans.filter(({ id }) => id === plan.id).map(({ id, why }) => (
             <li key={id} className="grid gap-x-6 gap-y-1 border-t border-line py-5 last:border-b sm:grid-cols-[160px_220px_1fr] sm:items-baseline">
               <h3 className="m-0 text-[19px] font-semibold">{plan.name}</h3>
-              <p className="m-0 text-[16px]"><span dir="ltr" className="font-semibold">₪{plan.price}</span> {t('a month + VAT', 'לחודש + מע״מ')}</p>
+              <p className="m-0 text-[16px]">
+                {NORA_PILOT_ACTIVE ? (
+                  <>
+                    <span dir="ltr" className="font-semibold">₪{plan.pilotPrice}</span>{' '}
+                    <span dir="ltr" className="text-[14px] text-muted line-through">₪{plan.price}</span>{' '}
+                  </>
+                ) : (
+                  <><span dir="ltr" className="font-semibold">₪{plan.price}</span>{' '}</>
+                )}
+                {t('a month + VAT', 'לחודש + מע״מ')}
+              </p>
               <p className="m-0 text-[16px] text-muted">{why}</p>
             </li>
           )))}
