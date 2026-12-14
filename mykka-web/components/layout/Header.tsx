@@ -82,7 +82,7 @@ export function Header() {
                 <div className="absolute start-0 top-full z-30 pt-2">
                   <div className="flex min-w-[260px] flex-col rounded-token border border-line bg-surface p-2 shadow-(--shadow)">
                     {SOLUTIONS.map(({ Icon, name, blurb, href: to }) => (
-                      <Link key={to} href={to} onClick={() => setSolOpen(false)}
+                      <Link key={to} href={localizedPath(to, locale)} onClick={() => setSolOpen(false)}
                         className="flex items-start gap-3 rounded-[calc(var(--r)-6px)] px-3 py-2.5 text-ink hover:bg-fill">
                         <Icon size={20} strokeWidth={1.5} className="mt-px shrink-0" aria-hidden="true" />
                         <span className="flex flex-col gap-0.5">
@@ -137,7 +137,7 @@ export function Header() {
                 {label}
               </LocaleLink>
               {menu && SOLUTIONS.map(({ name, href: to }) => (
-                <Link key={to} href={to} onClick={() => setOpen(false)}
+                <Link key={to} href={localizedPath(to, locale)} onClick={() => setOpen(false)}
                   className="block py-1.5 ps-4 text-[14px] text-muted hover:text-ink">
                   {name}
                 </Link>

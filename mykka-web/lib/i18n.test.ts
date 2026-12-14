@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { HEBREW_PATHS, hasHebrew, languageAlternates, localeFromPath, localizedPath, stripLocale, switchPath, translator } from './i18n'
+import { INDUSTRY_SLUGS } from './industries'
 
 describe('localeFromPath', () => {
   it('reads Hebrew only from the /he segment', () => {
@@ -27,7 +28,7 @@ describe('localizedPath', () => {
   })
 
   it('leaves untranslated pages, other sites and in-page links alone', () => {
-    expect(localizedPath('/pricing', 'he')).toBe('/pricing')
+    expect(localizedPath('/about', 'he')).toBe('/about')
     expect(localizedPath('mailto:hello@mykka.ai', 'he')).toBe('mailto:hello@mykka.ai')
     expect(localizedPath('#video', 'he')).toBe('#video')
     expect(localizedPath('/nora', 'en')).toBe('/nora')
@@ -61,13 +62,18 @@ describe('languageAlternates', () => {
 describe('HEBREW_PATHS', () => {
   it('only lists pages that exist under app/he', () => {
     for (const p of HEBREW_PATHS) {
-      expect(existsSync(path.join(__dirname, '../app/he', p, 'page.tsx')), p).toBe(true)
+      const file = p.replace(/^\/solutions\/.+/, '/solutions/[industry]')
+      expect(existsSync(path.join(__dirname, '../app/he', file, 'page.tsx')), p).toBe(true)
     }
   })
 
   it('ignores the hash when checking a link', () => {
     expect(hasHebrew('/nora#video')).toBe(true)
-    expect(hasHebrew('/product#extension')).toBe(false)
+    expect(hasHebrew('/download#enterprise')).toBe(false)
+  })
+
+  it('has every industry, so none is missing from the sitemap and the menus', () => {
+    for (const slug of INDUSTRY_SLUGS) expect(hasHebrew(`/solutions/${slug}`), slug).toBe(true)
   })
 })
 

@@ -17,7 +17,8 @@
 
 - [mykka.ai in Hebrew](https://mykka.ai/he): Company homepage.
 - [Nora in Hebrew](https://mykka.ai/he/nora): Nora's product page, with a Hebrew video.
-- [Pretzel in Hebrew](https://mykka.ai/he/pretzel): Pretzel's product page. Pretzel's own interface is in English.
+- [Pretzel in Hebrew](https://mykka.ai/he/pretzel): Pretzel's product page. Setup supports Hebrew and Israeli identifiers; the warning window and console are in English.
+- [Product](https://mykka.ai/he/product), [Solutions](https://mykka.ai/he/solutions), [Pricing](https://mykka.ai/he/pricing) and [Security](https://mykka.ai/he/security) in Hebrew.
 
 ## Solutions by Industry
 

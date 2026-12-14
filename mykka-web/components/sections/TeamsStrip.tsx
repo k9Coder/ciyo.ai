@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { Code, CreditCard, Scale, Stethoscope, type LucideIcon } from 'lucide-react'
-import { translator, type Locale } from '@/lib/i18n'
+import { localizedPath, translator, type Locale } from '@/lib/i18n'
 import { H2 } from './H2'
 
 // Slugs match app/solutions/[industry] (finance is the "fintech" page).
@@ -20,11 +20,11 @@ export function TeamsStrip({ locale = 'en' }: { locale?: Locale }) {
     <section className="mx-auto grid max-w-[1200px] items-start gap-12 px-6 py-24 lg:grid-cols-2">
       <div className="flex flex-col gap-4">
         <H2>{t("Built for teams that handle other people's data", 'לצוותים שמחזיקים מידע של אחרים')}</H2>
-        <Link href="/solutions" className="text-[16px] text-ink underline underline-offset-4">{t('All solutions', 'כל הפתרונות (באנגלית)')}</Link>
+        <Link href={localizedPath('/solutions', locale)} className="text-[16px] text-ink underline underline-offset-4">{t('All solutions', 'כל הפתרונות')}</Link>
       </div>
       <div className="flex flex-col">
         {industries(locale).map(({ Icon, name, blurb, slug }) => (
-          <Link key={slug} href={`/solutions/${slug}`}
+          <Link key={slug} href={localizedPath(`/solutions/${slug}`, locale)}
             className="flex justify-between gap-4 border-b border-line py-[18px] text-ink transition-colors hover:text-brand">
             <span className="flex items-center gap-3 text-[19px] font-medium">
               <Icon size={22} strokeWidth={1.5} className="shrink-0" aria-hidden="true" />{name}

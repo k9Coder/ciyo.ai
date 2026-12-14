@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
-import PricingClient from './PricingClient'
+import { PricingPage } from '@/components/pages/PricingPage'
 import { IS_PILOT_MODE } from '@/lib/config'
+import { languageAlternates } from '@/lib/i18n'
 import { buildSocialMetadata } from '@/lib/metadata'
-import { PILOT_FAQ } from '@/lib/pricing-faq'
+import { pilotFaq } from '@/lib/pricing-faq'
 
 export const metadata: Metadata = IS_PILOT_MODE
   ? {
       title: 'Pricing — Pretzel AI DLP | Free during early access',
       description: 'Pretzel is free during early access (up to 50 people, no cap on scans). Pricing will be announced with notice before anything changes.',
-      alternates: { canonical: 'https://mykka.ai/pricing' },
+      alternates: { canonical: 'https://mykka.ai/pricing', languages: languageAlternates('/pricing') },
       ...buildSocialMetadata({
         title: 'Pricing — Pretzel AI DLP | Free during early access',
         description: 'All features free during early access (up to 50 people, no cap on scans). Pricing will be announced with notice before anything changes.',
@@ -18,7 +19,7 @@ export const metadata: Metadata = IS_PILOT_MODE
   : {
       title: 'Pricing — Pretzel AI DLP | Free to $15/user/mo',
       description: 'Transparent pricing for AI prompt data loss prevention. Free tier for individuals, $49/mo flat for small teams, $15/user/mo for full team protection.',
-      alternates: { canonical: 'https://mykka.ai/pricing' },
+      alternates: { canonical: 'https://mykka.ai/pricing', languages: languageAlternates('/pricing') },
       ...buildSocialMetadata({
         title: 'Pricing — Pretzel AI DLP | Free to $15/user/mo',
         description: 'Start free. Scale when you need it. No surprise invoices.',
@@ -115,7 +116,7 @@ const pilotJsonLd = {
     {
       '@type': 'FAQPage',
       url: 'https://mykka.ai/pricing',
-      mainEntity: PILOT_FAQ.map(({ question, answer }) => ({
+      mainEntity: pilotFaq('en').map(({ question, answer }) => ({
         '@type': 'Question',
         name: question,
         acceptedAnswer: { '@type': 'Answer', text: answer },
@@ -126,11 +127,11 @@ const pilotJsonLd = {
 
 const jsonLd = IS_PILOT_MODE ? pilotJsonLd : paidJsonLd
 
-export default function PricingPage() {
+export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PricingClient />
+      <PricingPage locale="en" />
     </>
   )
 }

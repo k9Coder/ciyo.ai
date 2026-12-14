@@ -120,6 +120,8 @@ body {
  * themes, including where English uses the mono font. English inside Hebrew (lang="en") switches back.
  */
 [lang="en"] { --font: var(--font-latin); --mono: var(--mono-latin); font-family: var(--font); }
+/* Hebrew is not letter-spaced. */
+[lang="he"] .tracking-widest { letter-spacing: normal; }
 [lang="he"] { --font: var(--font-plex-hebrew), var(--font-latin); --mono: var(--font); font-family: var(--font); }
 /* The tight tracking and leading of the Latin headings make Hebrew letters collide. */
 :is(h1, h2, h3):lang(he) { letter-spacing: 0; line-height: 1.15; }
