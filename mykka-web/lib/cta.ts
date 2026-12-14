@@ -1,4 +1,4 @@
-import { translator, type Locale } from './i18n'
+import { localizedPath, translator, type Locale } from './i18n'
 import { APP_URL, IS_PILOT_MODE, NORA_CONTACT, NORA_LIVE, NORA_URL } from './config'
 
 // Primary call to action across the site. During the pilot people join through the pricing page
@@ -6,7 +6,7 @@ import { APP_URL, IS_PILOT_MODE, NORA_CONTACT, NORA_LIVE, NORA_URL } from './con
 export function primaryCta(locale: Locale = 'en'): { label: string; href: string } {
   const t = translator(locale)
   return IS_PILOT_MODE
-    ? { label: t('Join the pilot', 'הצטרפות לפיילוט'), href: '/pricing' }
+    ? { label: t('Join the pilot', 'הצטרפות לפיילוט'), href: localizedPath('/pricing', locale) }
     : { label: t('Start free', 'להתחיל בחינם'), href: `${APP_URL}/onboarding` }
 }
 
