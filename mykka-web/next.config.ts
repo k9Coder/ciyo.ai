@@ -56,6 +56,12 @@ const nextConfig: NextConfig = {
         destination: 'https://mykka.ai/:path*',
         permanent: true,
       },
+      // Nora's weekly dashboard links are short (mykka.ai/nora/d/<code>); the dashboard itself runs on nora.mykka.ai.
+      {
+        source: '/nora/d/:code([A-Za-z0-9]{10})',
+        destination: 'https://nora.mykka.ai/d/:code',
+        permanent: false,
+      },
       ...pretzelRedirects(),
     ];
   },
