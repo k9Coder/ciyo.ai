@@ -1,5 +1,6 @@
 import { HEBREW_PATHS, languageAlternates } from '@/lib/i18n'
 import { getAllPosts } from '@/lib/posts'
+import { isListed } from '@/lib/pretzel-paths'
 import type { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -26,14 +27,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: 'https://mykka.ai/accessibility',                 lastModified: new Date('2026-06-08') },
   ]
 
-  const posts = getAllPosts().map(p => ({
+  const posts = (isListed('/blog') ? getAllPosts() : []).map(p => ({
     url: `https://mykka.ai/blog/${p.slug}`,
     lastModified: new Date(p.date),
   }))
 
   // Pages in both languages are listed once per language, each pointing at the other.
-  const bilingual = HEBREW_PATHS.map((path) => ({ path, languages: languageAlternates(path) }))
-  const english = staticRoutes.map((route) => {
+  const bilingual = HEBREW_PATHS.filter((path) => isListed(path)).map((path) => ({ path, languages: languageAlternates(path) }))
+  const english = staticRoutes.filter((route) => isListed(new URL(route.url).pathname)).map((route) => {
     const languages = bilingual.find((b) => b.languages.en === route.url)?.languages
     return languages ? { ...route, alternates: { languages } } : route
   })

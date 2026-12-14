@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
+import { PRETZEL_VISIBLE } from './config'
 import type { Locale } from './i18n'
 
 export const SITE_URL = 'https://mykka.ai'
 
 export const DEFAULT_OG_IMAGE = {
-  url: '/images/og-default.png',
+  url: PRETZEL_VISIBLE ? '/images/og-default.png' : '/images/og-nora.png',
   width: 1200,
   height: 630,
-  alt: 'Pretzel by mykka.ai — AI Data Loss Prevention',
-} as const
+  alt: PRETZEL_VISIBLE ? 'Pretzel by mykka.ai — AI Data Loss Prevention' : 'Nora by mykka.ai — appointments on WhatsApp',
+}
 
 interface SocialMetadataInput {
   title: string

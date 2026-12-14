@@ -102,6 +102,7 @@ const schema = z.object({
   NEXT_PUBLIC_GA_MEASUREMENT_ID: gaMeasurementIdSchema,
   NEXT_PUBLIC_DESKTOP_DOWNLOADS: optionalTrimmed,
   NEXT_PUBLIC_META_PIXEL_ID: metaPixelIdSchema,
+  NEXT_PUBLIC_SHOW_PRETZEL: optionalTrimmed,
 })
 
 export type RawEnv = Record<string, string | undefined>
@@ -117,6 +118,7 @@ export function parseEnv(raw: RawEnv) {
     NEXT_PUBLIC_GA_MEASUREMENT_ID: raw.NEXT_PUBLIC_GA_MEASUREMENT_ID,
     NEXT_PUBLIC_DESKTOP_DOWNLOADS: raw.NEXT_PUBLIC_DESKTOP_DOWNLOADS,
     NEXT_PUBLIC_META_PIXEL_ID: raw.NEXT_PUBLIC_META_PIXEL_ID,
+    NEXT_PUBLIC_SHOW_PRETZEL: raw.NEXT_PUBLIC_SHOW_PRETZEL,
   })
 
   if (!parsed.success) {
@@ -141,4 +143,5 @@ export const env = parseEnv({
   NEXT_PUBLIC_GA_MEASUREMENT_ID: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
   NEXT_PUBLIC_DESKTOP_DOWNLOADS: process.env.NEXT_PUBLIC_DESKTOP_DOWNLOADS,
   NEXT_PUBLIC_META_PIXEL_ID: process.env.NEXT_PUBLIC_META_PIXEL_ID,
+  NEXT_PUBLIC_SHOW_PRETZEL: process.env.NEXT_PUBLIC_SHOW_PRETZEL,
 })

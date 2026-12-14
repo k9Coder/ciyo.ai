@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 import { withSentryConfig } from "@sentry/nextjs";
+import { PRETZEL_VISIBLE } from "./lib/config";
+import { pretzelRedirects } from "./lib/pretzel-paths";
 
 // Shared across Vercel and Docker standalone runtimes.
 // Note: `script-src 'unsafe-inline'` is retained so marketing pages remain statically prerendered
@@ -45,7 +47,16 @@ const nextConfig: NextConfig = {
         destination: 'https://mykka.ai/:path*',
         permanent: true,
       },
+      ...pretzelRedirects(),
     ];
+  },
+  async rewrites() {
+    // public/llms.txt describes Pretzel; serve the Nora-only text while Pretzel is hidden.
+    return {
+      beforeFiles: PRETZEL_VISIBLE ? [] : [{ source: '/llms.txt', destination: '/llms-nora.txt' }],
+      afterFiles: [],
+      fallback: [],
+    };
   },
 };
 
