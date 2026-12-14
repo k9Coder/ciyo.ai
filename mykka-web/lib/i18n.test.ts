@@ -3,6 +3,7 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { HEBREW_PATHS, hasHebrew, languageAlternates, localeFromPath, localizedPath, stripLocale, switchPath, translator } from './i18n'
 import { INDUSTRY_SLUGS } from './industries'
+import { NORA_BUSINESS_SLUGS } from './nora-business'
 
 describe('localeFromPath', () => {
   it('reads Hebrew only from the /he segment', () => {
@@ -62,7 +63,7 @@ describe('languageAlternates', () => {
 describe('HEBREW_PATHS', () => {
   it('only lists pages that exist under app/he', () => {
     for (const p of HEBREW_PATHS) {
-      const file = p.replace(/^\/solutions\/.+/, '/solutions/[industry]')
+      const file = p.replace(/^\/solutions\/.+/, '/solutions/[industry]').replace(/^\/nora\/.+/, '/nora/[business]')
       expect(existsSync(path.join(__dirname, '../app/he', file, 'page.tsx')), p).toBe(true)
     }
   })
@@ -70,6 +71,10 @@ describe('HEBREW_PATHS', () => {
   it('ignores the hash when checking a link', () => {
     expect(hasHebrew('/nora#video')).toBe(true)
     expect(hasHebrew('/download#enterprise')).toBe(false)
+  })
+
+  it('has every Nora business page', () => {
+    for (const slug of NORA_BUSINESS_SLUGS) expect(hasHebrew(`/nora/${slug}`), slug).toBe(true)
   })
 
   it('has every industry, so none is missing from the sitemap and the menus', () => {

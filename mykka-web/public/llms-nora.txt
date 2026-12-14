@@ -1,17 +1,25 @@
 # mykka.ai
 
-> mykka.ai builds focused AI products. Nora is a WhatsApp appointment, calendar and client management system for service businesses. Customers book, move and cancel in chat, and it all syncs with Google Calendar, in Hebrew and English.
+> mykka.ai builds focused AI products. Nora (נורה) is an AI assistant that manages appointments, calendar and clients on WhatsApp for service businesses. Customers book, move and cancel in chat, and it all syncs with Google Calendar, in Hebrew and English.
 
 ## Nora
 
 - [Nora](https://mykka.ai/nora): For barbershops, beauty clinics, coaches, dentists and studios. Booking into Google Calendar, reminders, answers from the owner's FAQ, and schedule changes by message for the owner. Not a general-purpose AI assistant. Each business gets a dedicated WhatsApp number set up with mykka.ai; connecting an existing number is not available yet and depends on Meta's approval.
 - [Pricing](https://mykka.ai/pricing): Per business per month, before VAT, with no setup fee. Basic ₪199, Pro ₪349, Barbershops ₪399, Studios ₪399. Each package has a monthly limit on AI use.
+- [Nora for barbershops](https://mykka.ai/nora/barbershops): Booking by service length, a calendar for each barber, waitlist, reminders.
+- [Nora for beauty clinics](https://mykka.ai/nora/beauty-clinics): Bookings, answers about prices and policies, cancellation rules. Not a medical records system.
+- [Nora for Pilates, yoga and fitness studios](https://mykka.ai/nora/studios): Class sign-up with a limit on places, waitlist, fixed weekly places, reminders. No memberships or payments.
+
+Other companies also have products called Nora or Nora AI. Nora by mykka.ai is not one of them.
 
 ## Hebrew pages
 
 - [mykka.ai in Hebrew](https://mykka.ai/he)
 - [Nora in Hebrew](https://mykka.ai/he/nora)
 - [Pricing in Hebrew](https://mykka.ai/he/pricing)
+- [מערכת לניהול תורים למספרה](https://mykka.ai/he/nora/barbershops)
+- [ניהול תורים לקוסמטיקאיות וקליניקות](https://mykka.ai/he/nora/beauty-clinics)
+- [הרשמה לשיעורים לסטודיו](https://mykka.ai/he/nora/studios)
 
 ## Contact
 

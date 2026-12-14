@@ -27,7 +27,8 @@ The `app/` directory owns public pages, route metadata, sitemap generation, robo
 | `/` | `page.tsx` | mykka.ai company homepage: hero, one card per product (Pretzel, Nora), shipping log, contact. Holds the `Organization` JSON-LD node that product pages reference by `@id`. |
 | `/pretzel` | `pretzel/page.tsx` | Pretzel landing page (the former homepage): hero demo, facts, four-step walkthrough (`PretzelWalkthrough.tsx`, `#video`), how it works, four parts, industries, Discord, CTA. Primary CTA comes from `lib/cta.ts`: "Join the pilot" (`/pricing`) when `NEXT_PUBLIC_PILOT_MODE=true`, otherwise onboarding. |
 | `/nora` | `nora/page.tsx`, `../components/hub/WhatsAppMock.tsx` | Nora product page: hero with WhatsApp mock, promo video with a moment list (`public/videos/nora-promo.mp4`, Hebrew: `nora-promo-he.mp4`), skills, setup steps, audiences, "What's new" list, CTA. Nora CTAs come from `noraCta()` in `lib/cta.ts`: email until `NORA_LIVE` in `lib/config.ts` is flipped, then `NORA_URL` (`https://nora.mykka.ai`). |
-| `/he`, `/he/nora`, `/he/pretzel`, `/he/product`, `/he/solutions`, `/he/solutions/[industry]`, `/he/pricing`, `/he/security` | `he/**/page.tsx` | Hebrew, right to left. Same page bodies as the English routes. Unknown `/he/*` addresses get the Hebrew 404 (`he/[...missing]`, `he/not-found.tsx`). |
+| `/nora/[business]` | `nora/[business]/page.tsx`, `../components/pages/NoraBusinessPage.tsx` | One page per type of business, in both languages, from `../lib/nora-business.ts`: `barbershops`, `beauty-clinics`, `studios`. A new one also goes in `HEBREW_PATHS` (a test checks) and `public/llms-nora.txt`. |
+| `/he`, `/he/nora`, `/he/nora/[business]`, `/he/pretzel`, `/he/product`, `/he/solutions`, `/he/solutions/[industry]`, `/he/pricing`, `/he/security` | `he/**/page.tsx` | Hebrew, right to left. Same page bodies as the English routes. Unknown `/he/*` addresses get the Hebrew 404 (`he/[...missing]`, `he/not-found.tsx`). |
 | `/product` | `product/page.tsx`, `../components/product/ProductMocks.tsx` | Four anchored sections (`#extension`, `#desktop`, `#console`, `#assistant`) with illustrative mock-ups, plus the Q&A cards and their FAQPage JSON-LD. |
 | `/pricing` | `pricing/page.tsx`, `../components/pages/NoraPricingPage.tsx`, `../components/pages/PricingPage.tsx` | Nora's packages (`../lib/nora-pricing.ts`, also on `/nora#pricing`) while Pretzel is hidden; Pretzel's plans when it is shown. |
 | `/solutions` | `solutions/page.tsx` | Links to four supported industry slugs. |
@@ -50,6 +51,10 @@ Since 2026-12-14 the site does not offer Pretzel. `NEXT_PUBLIC_SHOW_PRETZEL=true
 - `/security` and `/download` stay open for existing Pretzel users, because the console and the desktop app link to them. They are out of the menus and the sitemap, and `noindex`.
 - `/privacy` and `/terms` are unchanged.
 - The header, footer, home page, default metadata, share image and `/llms.txt` (served from `public/llms-nora.txt`) mention only Nora.
+
+## Structured data
+
+`../lib/nora-jsonld.ts` builds the JSON-LD for the home, Nora, business and pricing pages in both languages, from the same data the pages show.
 
 ## Fonts
 

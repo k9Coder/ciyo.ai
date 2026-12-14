@@ -1,4 +1,5 @@
 import { HEBREW_PATHS, languageAlternates } from '@/lib/i18n'
+import { NORA_BUSINESS_SLUGS } from '@/lib/nora-business'
 import { getAllPosts } from '@/lib/posts'
 import { isListed } from '@/lib/pretzel-paths'
 import type { MetadataRoute } from 'next'
@@ -10,9 +11,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: 'https://mykka.ai/',                              lastModified: new Date('2026-12-14') },
     { url: 'https://mykka.ai/pretzel',                       lastModified: new Date('2026-12-14') },
     { url: 'https://mykka.ai/nora',                          lastModified: new Date('2026-12-14') },
+    ...NORA_BUSINESS_SLUGS.map((slug) => ({ url: `https://mykka.ai/nora/${slug}`, lastModified: new Date('2026-12-14') })),
     { url: 'https://mykka.ai/product',                       lastModified: new Date('2026-12-06') },
     { url: 'https://mykka.ai/download',                      lastModified: new Date('2026-12-06') },
-    { url: 'https://mykka.ai/pricing',                       lastModified: new Date('2026-12-06') },
+    { url: 'https://mykka.ai/pricing',                       lastModified: new Date('2026-12-14') },
     { url: 'https://mykka.ai/solutions',                     lastModified: new Date('2026-12-06') },
     { url: 'https://mykka.ai/solutions/healthcare',          lastModified: new Date('2026-12-06') },
     { url: 'https://mykka.ai/solutions/legal',               lastModified: new Date('2026-12-06') },
