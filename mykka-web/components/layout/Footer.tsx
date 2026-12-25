@@ -47,7 +47,12 @@ export function Footer() {
           {links.map(([group, items]) => (
             <div key={group} className="flex flex-col md:gap-[9px]">
               <p className="m-0 text-[14px] font-semibold text-ink">{group}</p>
-              {items.map(([label, href]) => (
+              {items.map(([label, href]) => href.startsWith('https://') ? (
+                <a key={`${label}-${href}`} href={href} target="_blank" rel="noopener noreferrer"
+                  className="py-2.5 text-[14px] text-muted transition-colors hover:text-ink md:py-0">
+                  {label}
+                </a>
+              ) : (
                 <LocaleLink key={`${label}-${href}`} href={href} locale={locale}
                   className="py-2.5 text-[14px] text-muted transition-colors hover:text-ink md:py-0">
                   {label}

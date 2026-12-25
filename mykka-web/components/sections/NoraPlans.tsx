@@ -1,5 +1,4 @@
-import { noraCta } from '@/lib/cta'
-import { NORA_CONTACT, NORA_LIVE } from '@/lib/config'
+import { noraPlanHref } from '@/lib/cta'
 import { translator, type Locale } from '@/lib/i18n'
 import { NORA_PILOT_ACTIVE, noraPilotOffer, noraPlans } from '@/lib/nora-pricing'
 
@@ -18,7 +17,9 @@ export function NoraPlans({ locale }: { locale: Locale }) {
             <p className="m-0 text-[15px] text-muted">{pilot.body}</p>
           </div>
           <a
-            href={NORA_LIVE ? noraCta(locale).href : `${NORA_CONTACT}%20-%20pilot`}
+            href={noraPlanHref(locale)}
+            target="_blank"
+            rel="noopener noreferrer"
             className="rounded-btn bg-btn px-5 py-3 text-[15px] font-medium text-btn-fg transition-opacity hover:opacity-90"
           >
             {t('Claim a pilot spot', 'לשריון מקום בפיילוט')}
@@ -81,7 +82,9 @@ export function NoraPlans({ locale }: { locale: Locale }) {
             </div>
 
             <a
-              href={NORA_LIVE ? noraCta(locale).href : `${NORA_CONTACT}%20-%20${id}`}
+              href={noraPlanHref(locale, name)}
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label={t(`Start 14-day free trial on ${name}`, `להתחיל 14 יום חינם בחבילת ${name}`)}
               className="rounded-btn bg-btn px-5 py-3 text-center text-[15px] font-medium text-btn-fg transition-opacity hover:opacity-90"
             >

@@ -24,7 +24,8 @@ export const CHROME_WEB_STORE_URL = `https://chromewebstore.google.com/detail/pr
 
 // Nora — mykka.ai's WhatsApp appointment, calendar and client management system (separate app, separate repo).
 // NORA_URL is where the Nora app will live. Until its DNS record exists, NORA_LIVE stays false and
-// Nora CTAs go to email instead of a dead link. Flip it once https://nora.mykka.ai responds.
+// Nora CTAs open a WhatsApp chat instead of a dead link. Flip it once https://nora.mykka.ai responds.
 export const NORA_URL = 'https://nora.mykka.ai'
 export const NORA_LIVE = false
-export const NORA_CONTACT = 'mailto:hello@mykka.ai?subject=Nora'
+export const NORA_WHATSAPP_NUMBER = '972552817086'
+export const NORA_CONTACT = `https://wa.me/${NORA_WHATSAPP_NUMBER}`
