@@ -1,7 +1,7 @@
 ---
 status: active
 owner: mykka.ai marketing and legal
-verified_at: 2026-12-14
+verified_at: 2026-12-25
 sources:
   - app/page.tsx
   - app/pretzel/page.tsx
@@ -184,6 +184,7 @@ Pretzel pages are off the site (see `app/README.md`, "Pretzel is hidden"). Their
 | What each package includes (Starter includes voice notes and confirmable reminders; Growth adds waitlist, win-back, Google review requests, deposit link, monthly report; Clinic & Team adds up to 3 staff calendars, group classes, and guided FAQ setup) | `lib/nora-pricing.ts`, `components/pages/NoraPage.tsx`, `components/pages/HomePage.tsx` | Code-backed capabilities in the Nora repo (`FEATURE_KEYS`, `group_classes` skill). Update `PLAN_FEATURES` in the Nora repo (`src/domain/types.ts`) to keep entitlements in sync. |
 | Monthly limit on AI use, owner is told, customers get a short fixed reply | `lib/nora-pricing.ts` FAQ | Code-backed default: `TenantAiBudgetSchema` and `src/application/aiBudget.ts` in the Nora repo. It can be changed per business. |
 | Dedicated WhatsApp number per business; an existing number depends on Meta | `lib/nora-pricing.ts` FAQ, `NoraPage.tsx` | Unchanged claim; the word "pilot" was removed because prices are now shown. |
+| Nora CTAs open a pre-filled WhatsApp chat on `+972552817086` until `NORA_LIVE` is true | `lib/config.ts`, `lib/cta.ts`, `components/sections/NoraPlans.tsx`, `components/pages/NoraPage.tsx`, `components/pages/NoraBusinessPage.tsx`, `components/pages/HomePage.tsx` | Owner-supplied sales WhatsApp Business number (2026-12-25). Flip `NORA_LIVE` once `https://nora.mykka.ai` is live. `time-sensitive`. |
 
 Open: `/privacy` and `/terms` describe Pretzel only. Nora's app has its own privacy page, but mykka.ai does not link to one for Nora. **Legal review required.**
 

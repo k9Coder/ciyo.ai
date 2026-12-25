@@ -124,10 +124,17 @@ export function Header() {
             {t('Sign in', 'כניסה')}
           </a>
           </>)}
-          <Link href={cta.href}
-            className="whitespace-nowrap rounded-btn bg-btn px-3 py-[9px] text-[15px] sm:px-4 font-medium text-btn-fg transition-opacity hover:opacity-90">
-            {cta.label}
-          </Link>
+          {cta.href.startsWith('https://') ? (
+            <a href={cta.href} target="_blank" rel="noopener noreferrer"
+              className="whitespace-nowrap rounded-btn bg-btn px-3 py-[9px] text-[15px] sm:px-4 font-medium text-btn-fg transition-opacity hover:opacity-90">
+              {cta.label}
+            </a>
+          ) : (
+            <Link href={cta.href}
+              className="whitespace-nowrap rounded-btn bg-btn px-3 py-[9px] text-[15px] sm:px-4 font-medium text-btn-fg transition-opacity hover:opacity-90">
+              {cta.label}
+            </Link>
+          )}
           <button type="button" className="-mx-2.5 -my-1 flex h-11 w-10 shrink-0 items-center justify-center md:hidden" onClick={() => setOpen(!open)} aria-label={t('Toggle menu', 'תפריט')} aria-expanded={open}>
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
