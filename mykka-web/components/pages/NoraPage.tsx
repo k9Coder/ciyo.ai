@@ -67,7 +67,7 @@ export function NoraPage({ locale }: { locale: Locale }) {
             )}
           </p>
           <div className="flex flex-wrap gap-2.5">
-            <a href={cta.href} className="rounded-btn bg-btn px-[22px] py-[13px] text-[16px] font-medium text-btn-fg transition-opacity hover:opacity-90">
+            <a href={cta.href} target="_blank" rel="noopener noreferrer" className="rounded-btn bg-btn px-[22px] py-[13px] text-[16px] font-medium text-btn-fg transition-opacity hover:opacity-90">
               {cta.label}
             </a>
             <a href="#video" className="flex items-center gap-2 rounded-btn bg-fill px-[22px] py-[13px] text-[16px] text-ink">
@@ -186,7 +186,7 @@ export function NoraPage({ locale }: { locale: Locale }) {
       <section className="mx-auto max-w-[1200px] px-6 py-[72px]">
         <div className="flex flex-wrap items-center justify-between gap-6 rounded-token bg-[#1f6b4f] p-8 text-white sm:p-12">
           <h2 className="m-0 text-[clamp(26px,3vw,34px)] font-semibold tracking-[-0.03em]">{t('Let Nora answer your next customer.', 'תנו לנורה לענות ללקוח הבא.')}</h2>
-          <a href={cta.href} className="rounded-btn bg-white px-6 py-3.5 text-[16px] font-medium text-[#1f6b4f]">
+          <a href={cta.href} target="_blank" rel="noopener noreferrer" className="rounded-btn bg-white px-6 py-3.5 text-[16px] font-medium text-[#1f6b4f]">
             {cta.label} {t('→', '←')}
           </a>
         </div>
