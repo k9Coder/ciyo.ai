@@ -50,7 +50,13 @@ export function HomePage({ locale }: { locale: Locale }) {
           <a href="#products" className="rounded-btn bg-btn px-6 py-3.5 text-[16px] font-medium text-btn-fg transition-opacity hover:opacity-90">
             {PRETZEL_VISIBLE ? t('See our products', 'למוצרים שלנו') : t('Meet Nora', 'להכיר את נורה')}
           </a>
-          <a href="mailto:hello@mykka.ai" className="rounded-btn bg-fill px-6 py-3.5 text-[16px] text-ink">{t('Talk to us', 'דברו איתנו')}</a>
+          <a
+            href={PRETZEL_VISIBLE ? 'mailto:hello@mykka.ai' : nora.href}
+            {...(!PRETZEL_VISIBLE ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            className="rounded-btn bg-fill px-6 py-3.5 text-[16px] text-ink"
+          >
+            {t('Talk to us', 'דברו איתנו')}
+          </a>
         </div>
       </section>
 
@@ -143,7 +149,13 @@ export function HomePage({ locale }: { locale: Locale }) {
             {PRETZEL_VISIBLE && <Link href="/about" className="text-[16px]">{t('More about mykka.ai', 'עוד על mykka.ai (באנגלית)')} {arrow}</Link>}
           </div>
           <div className="flex flex-wrap gap-2.5">
-            <a href="mailto:hello@mykka.ai" className="rounded-btn bg-btn px-6 py-3.5 text-[16px] font-medium text-btn-fg">{t('Contact us', 'יצירת קשר')}</a>
+            <a
+              href={PRETZEL_VISIBLE ? 'mailto:hello@mykka.ai' : nora.href}
+              {...(!PRETZEL_VISIBLE ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              className="rounded-btn bg-btn px-6 py-3.5 text-[16px] font-medium text-btn-fg"
+            >
+              {t('Contact us', 'יצירת קשר')}
+            </a>
             <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="rounded-btn bg-surface px-6 py-3.5 text-[16px] text-ink">{t('Join Discord', 'הצטרפות ל-Discord')} ↗</a>
           </div>
         </div>

@@ -29,7 +29,7 @@ export function NoraBusinessPage({ locale, business }: { locale: Locale; busines
           <h1 className="m-0 text-balance text-[clamp(36px,4.6vw,54px)] font-semibold leading-[1.06] tracking-[-0.035em]">{b.headline}</h1>
           <p className="m-0 max-w-[560px] text-pretty text-[18px] leading-[1.55] text-muted">{b.answer}</p>
           <div className="flex flex-wrap gap-2.5">
-            <a href={cta.href} className="rounded-btn bg-btn px-[22px] py-[13px] text-[16px] font-medium text-btn-fg transition-opacity hover:opacity-90">{cta.label}</a>
+            <a href={cta.href} target="_blank" rel="noopener noreferrer" className="rounded-btn bg-btn px-[22px] py-[13px] text-[16px] font-medium text-btn-fg transition-opacity hover:opacity-90">{cta.label}</a>
             <Link href={localizedPath('/nora#video', locale)} className="rounded-btn bg-fill px-[22px] py-[13px] text-[16px] text-ink">{t('Watch the video', 'לצפייה בסרטון')}</Link>
           </div>
         </div>
